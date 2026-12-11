@@ -4,212 +4,295 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#183a3b">
-<meta name="description" content="Prototipo del calendario operativo per i volontari di Protezione Civile.">
-<title>Presenza — Coordinamento volontari</title>
+<meta name="description" content="Accesso riservato ai volontari di Protezione Civile.">
+<title>Accedi — Presenza</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#183a3b;--muted:#71817f;--paper:#f5f6f2;--white:#fff;--line:#e1e7e1;--orange:#d96832;--green:#287c59;--radius:16px}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #d96832;outline-offset:3px}button{transition:background .2s,transform .2s}button:active{transform:scale(.97)}h1,h2,h3,.brand{font-family:'Manrope',sans-serif}svg{vertical-align:middle;flex-shrink:0}a{color:inherit}.layout{display:grid;grid-template-columns:238px 1fr;min-height:100vh}.sidebar{background:var(--ink);color:#fff;padding:33px 23px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{font-size:25px;font-weight:800;display:flex;align-items:center;gap:10px;letter-spacing:-1px}.mark{width:32px;height:36px;background:#ef9361;clip-path:polygon(50% 0,100% 20%,90% 74%,50% 100%,10% 74%,0 20%);display:grid;place-items:center;color:var(--ink);font-size:24px}.brand-sub{color:#9fb8b2;font-size:10px;letter-spacing:1.7px;margin:10px 0 42px;text-transform:uppercase}.nav-label{color:#9fb8b2;font-size:10px;letter-spacing:1.5px;margin:0 12px 12px}.nav-item{padding:14px 12px;display:flex;gap:12px;align-items:center;border-radius:9px;text-decoration:none;color:#c7d6d2;margin:4px 0}.nav-item.active{background:#315151;color:white}.nav-item svg{width:19px;height:19px}.sidebar-note{margin-top:auto;border-top:1px solid #426160;padding-top:24px;color:#b4c9c2;font-size:12px;line-height:1.7}.sidebar-note strong{display:block;color:white;font-size:14px;margin-bottom:4px}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#92c5a4;margin-right:6px}.main{min-width:0}.topbar{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 38px;background:#ffffff90}.breadcrumb{color:var(--muted);font-size:12px}.breadcrumb span{color:var(--ink);margin-left:12px}.profile{display:flex;align-items:center;gap:11px}.avatar{width:36px;height:36px;background:#e5eadf;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px}.profile small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.content{max-width:1450px;margin:auto;padding:35px 38px}.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:11px}.heading{display:flex;justify-content:space-between;align-items:center;gap:20px}.heading h1{margin:0;font-size:clamp(25px,3vw,37px);letter-spacing:-1.4px;font-weight:800}.heading p{color:var(--muted);margin:10px 0 0;line-height:1.6}.button{border:0;border-radius:9px;padding:12px 17px;font-weight:600;display:inline-flex;gap:9px;align-items:center;justify-content:center;background:var(--ink);color:white;text-decoration:none;white-space:nowrap}.button:hover{background:#2c5553}.button.secondary{background:#f0f3ed;color:var(--ink);border:1px solid var(--line)}.button.secondary:hover{background:#e1e8df}.button.orange{background:var(--orange)}.button.orange:hover{background:#bd5527}.overview{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}.stat{padding:0 24px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat-top{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#9ba8af;flex-shrink:0}.dot.incomplete{background:#da8b41}.dot.complete{background:#418668}.dot.done{background:#7c889d}.stat strong{font-family:'Manrope',sans-serif;font-size:29px;display:block;margin-top:7px;letter-spacing:-1px}.stat strong small{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:8px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}.calendar-panel{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;padding:23px 22px;gap:10px}.month-switch{display:flex;align-items:center;gap:12px}.month-switch h2{font-size:18px;margin:0;letter-spacing:-.5px;min-width:135px}.icon-button{border:1px solid var(--line);background:white;border-radius:7px;width:29px;height:29px;display:grid;place-items:center;color:var(--ink)}.icon-button:hover{background:var(--paper)}.view-switch{display:flex;background:var(--paper);padding:3px;border-radius:8px}.view-switch button{background:none;border:0;padding:7px 10px;border-radius:6px;color:var(--muted);font-size:11px}.view-switch button.active{background:white;box-shadow:0 1px 4px #183a3b12;color:var(--ink);font-weight:700}.calendar-subbar{padding:0 22px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}.today-button{border:0;color:var(--ink);background:none;padding:0;font-size:12px;text-decoration:underline;text-underline-offset:4px}.calendar-subbar small{color:var(--muted);font-size:11px}.weekdays{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);background:#fafbf8;padding:12px 0;color:var(--muted);text-transform:uppercase;font-size:10px;letter-spacing:.8px;text-align:center}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.day{border:0;border-right:1px solid var(--line);border-top:1px solid var(--line);background:white;min-height:105px;padding:9px 7px;text-align:left;color:var(--ink);position:relative;display:flex;flex-direction:column;gap:5px;overflow:hidden}.day:nth-child(7n){border-right:0}.day:hover{background:#f6f8f0}.day.other{background:#fafbf9;color:#b4bfba}.day.selected{background:#f0f4e9;box-shadow:inset 0 0 0 2px var(--ink);z-index:1}.day-number{width:25px;height:25px;display:grid;place-items:center;font-weight:600;font-size:12px;border-radius:50%;margin-bottom:2px}.day.today .day-number{background:var(--ink);color:white}.event-chip{font-size:9px;line-height:1.4;padding:4px 5px;border-radius:4px;background:#edf0f3;color:#57636b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;border-left:2px solid #97a4ad}.event-chip.incomplete{background:#fcf1e3;color:#965921;border-color:#da8b41}.event-chip.complete{background:#eaf4ec;color:#397459;border-color:#418668}.event-chip.done{background:#edf0f6;color:#677386;border-color:#7c889d}.more{font-size:9px;color:var(--muted)}.legend{padding:17px 20px;display:flex;flex-wrap:wrap;gap:14px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:6px}.day-panel{animation:reveal .5s both .2s}.panel-date{display:flex;justify-content:space-between;align-items:center;margin:3px 0 7px}.panel-date h2{font-size:19px;letter-spacing:-.5px;margin:0}.date-icon{color:var(--muted)}.panel-subtitle{color:var(--muted);font-size:12px;margin:0 0 20px}.service{background:white;border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:18px;transition:transform .2s,box-shadow .2s}.service:hover{transform:translateY(-2px);box-shadow:0 8px 25px #183a3b08}.service-top{display:flex;align-items:center;justify-content:space-between;gap:6px}.badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;color:#57636b;background:#eef1f3;padding:5px 7px;border-radius:4px}.badge.incomplete{background:#fcf1e3;color:#965921}.badge.complete{background:#eaf4ec;color:#397459}.badge.done{background:#edf0f6;color:#677386}.service-id{color:#94a09b;font-size:10px}.service h3{font-size:16px;line-height:1.4;letter-spacing:-.3px;margin:14px 0 12px}.meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px;margin:8px 0}.meta svg{width:14px;height:14px}.capacity{margin-top:17px;font-size:11px;display:flex;justify-content:space-between}.capacity strong{font-weight:600}.progress{height:4px;background:#edf0e9;border-radius:5px;margin:9px 0 16px;overflow:hidden}.progress span{display:block;height:100%;background:#d59656;border-radius:5px}.progress.complete span{background:#418668}.service .button{width:100%;font-size:12px;padding:10px}.helper{margin-top:23px;border-left:2px solid #d5dfcf;padding-left:14px;color:var(--muted);font-size:11px;line-height:1.8}.helper strong{color:var(--ink);display:block;font-weight:600;margin-bottom:4px}.footer{display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px;line-height:1.6;margin-top:28px}.empty{padding:28px 20px;border:1px dashed #ced8ce;border-radius:12px;color:var(--muted);line-height:1.7}.demo-label{display:inline-flex;gap:6px;align-items:center;background:#eaf0e4;color:#547151;border-radius:20px;font-size:10px;padding:5px 9px;margin-left:10px}.reveal{animation:reveal .6s both}.overview{animation-delay:.1s}.workspace{animation-delay:.2s}@keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}dialog{border:1px solid var(--line);padding:0;border-radius:18px;max-width:520px;width:calc(100% - 32px);color:var(--ink);box-shadow:0 30px 100px #102f3a30}dialog::backdrop{background:#12312e66;backdrop-filter:blur(4px)}.modal-head{padding:24px 26px 17px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.modal-head h2{margin:0;font-size:21px;letter-spacing:-.6px}.modal-head p{margin:7px 0 0;font-size:12px;color:var(--muted)}.modal-body{padding:22px 26px}.field{display:block;margin-bottom:16px;font-size:12px;font-weight:600}.field input,.field textarea,.field select{display:block;width:100%;border:1px solid #ccd7ce;border-radius:8px;padding:11px;margin-top:7px;background:#fafbf8;color:var(--ink);outline-color:var(--green);font-weight:400}.field textarea{resize:vertical;min-height:85px}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.notice{font-size:11px;line-height:1.7;color:var(--muted);background:var(--paper);padding:12px;border-radius:8px}.check{display:flex;gap:9px;align-items:flex-start;line-height:1.6;font-size:12px;margin-bottom:15px}.check input{accent-color:var(--ink);margin-top:4px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:14px 22px;border-radius:10px;box-shadow:0 8px 30px #183a3b30;z-index:10;max-width:90%;font-size:13px;display:none}.mobile-brand{display:none}
-@media(min-width:1450px){.day{min-height:125px}}
-@media(max-width:1150px){.layout{grid-template-columns:195px 1fr}.sidebar{padding:30px 18px}.content{padding:28px 24px}.topbar{padding:0 24px}.workspace{grid-template-columns:minmax(0,1fr) 285px;gap:16px}.calendar-toolbar{padding:18px 13px;flex-wrap:wrap}.day{min-height:100px;padding:7px 4px}.event-chip{font-size:8px}.stat{padding:0 15px}.stat strong small{display:block;margin:2px 0 0}}
-@media(max-width:950px){.layout{grid-template-columns:1fr}.sidebar{display:none}.mobile-brand{display:flex;font-size:21px}.breadcrumb{display:none}.topbar{height:68px}.workspace{grid-template-columns:minmax(0,1fr) 290px}.heading h1{font-size:30px}}
-@media(max-width:720px){.content{padding:25px 16px}.topbar{padding:0 16px}.profile .profile-text{display:none}.heading{align-items:flex-start}.heading h1{font-size:27px}.heading p{font-size:12px;max-width:250px}.heading>.button{padding:11px;font-size:0}.heading>.button svg{width:18px;height:18px}.overview{grid-template-columns:repeat(2,1fr);row-gap:22px;margin:24px 0;padding:18px 0}.stat:nth-child(2){border:0}.stat:nth-child(3){padding-left:0}.stat strong small{display:inline-block;margin-left:5px}.workspace{grid-template-columns:1fr;gap:26px}.calendar-toolbar{flex-wrap:nowrap;padding:17px 12px}.month-switch{gap:6px}.month-switch h2{font-size:16px;min-width:118px}.view-switch button{padding:7px;font-size:10px}.calendar-subbar{padding:0 14px 14px}.day{min-height:85px;padding:6px 3px;gap:4px}.event-chip{font-size:8px;padding:3px 2px}.day-number{font-size:11px;width:23px;height:23px}.legend{padding:13px;gap:10px;font-size:9px}.footer{flex-direction:column;gap:7px}.panel-date h2{font-size:21px}.modal-head,.modal-body{padding:20px}.demo-label{margin-left:0}.calendar-grid.week .day{min-height:135px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--ink:#183a3b;--muted:#71817f;--paper:#f5f6f2;--line:#dce4dc;--orange:#d96832}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}button,input{font:inherit}button,a,input{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}h1,h2,.brand{font-family:'Manrope',sans-serif}.layout{min-height:100svh;display:grid;grid-template-columns:1fr}.visual{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:32px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;letter-spacing:-1px;text-decoration:none;width:fit-content}.brand-dot{color:#ed976c}.shield{width:33px;height:37px;background:#ed976c;clip-path:polygon(50% 0,100% 20%,90% 74%,50% 100%,10% 74%,0 20%);display:grid;place-items:center;color:var(--ink);font-size:24px}.brand-sub{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#b1cac3;margin-top:12px}.story{position:relative;z-index:1;margin:40px 0 24px;max-width:470px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.9px;text-transform:uppercase;color:var(--orange)}.visual .eyebrow{color:#ed976c}.story h1{font-size:clamp(36px,4.5vw,64px);line-height:1.08;letter-spacing:-2.6px;margin:20px 0}.story h1 span{color:#b8d0bd}.story p{color:#c2d4cd;font-size:14px;line-height:1.85;max-width:340px}.visual-footer{position:relative;z-index:1;margin-top:auto;display:flex;gap:10px;align-items:center;color:#b9cfc6;font-size:11px;line-height:1.7}.dot{width:7px;height:7px;background:#b8d0bd;border-radius:50%;flex-shrink:0}.terrain{position:absolute;width:740px;height:740px;right:-350px;bottom:-380px;opacity:.28;transform:rotate(-18deg);pointer-events:none}.terrain ellipse{fill:none;stroke:#a2c1af;stroke-width:1}.coordinate{position:absolute;right:45px;top:42%;width:12px;height:12px;border:1px solid #eaa27a;border-radius:50%}.coordinate:after{content:"";position:absolute;inset:-12px;border:1px solid #eaa27a50;border-radius:50%}.access{padding:32px 24px;display:flex;flex-direction:column;min-width:0}.access-top{display:flex;justify-content:space-between;gap:16px;font-size:11px;color:var(--muted);align-items:center}.secure{display:flex;align-items:center;gap:6px}.secure svg{width:14px;height:14px}.form-area{width:100%;max-width:400px;margin:55px auto}.form-area h2{font-size:32px;letter-spacing:-1.2px;margin:12px 0 10px}.intro{color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 30px}.field{display:block;font-size:12px;font-weight:700;margin-bottom:20px}.input-wrap{position:relative;margin-top:9px}.input-wrap>svg{position:absolute;left:15px;top:17px;width:18px;height:18px;color:#8b9b94;pointer-events:none}input{width:100%;height:53px;background:white;border:1px solid #ced9cf;border-radius:9px;padding:0 14px 0 44px;color:var(--ink);font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}input:focus{border-color:var(--ink);box-shadow:0 0 0 3px #183a3b0c}input::placeholder{color:#9aa79f}.password-input{padding-right:53px}.eye{position:absolute;right:7px;top:8px;width:37px;height:37px;border:0;background:transparent;border-radius:6px;color:var(--muted);display:grid;place-items:center}.eye:hover{background:var(--paper)}.eye svg{width:19px;height:19px}.form-options{display:flex;justify-content:flex-end;margin:-4px 0 24px}.text-button{border:0;background:none;padding:0;color:var(--ink);font-size:12px;text-decoration:underline;text-underline-offset:4px}.text-button:hover{color:var(--orange)}.primary{background:var(--ink);color:white;border:0;width:100%;padding:15px 18px;border-radius:9px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:12px;transition:background .2s,transform .2s}.primary:hover{background:#2c5553}.primary:active{transform:scale(.985)}.primary:disabled{cursor:wait;opacity:.65}.primary svg{width:17px;height:17px}.message{font-size:12px;line-height:1.7;padding:13px 15px;border-radius:8px;margin:0 0 20px;background:#fff0e7;border:1px solid #edcfba;color:#85431f}.message.success{background:#eaf3e9;border-color:#c9decc;color:#2a6545}.message[hidden]{display:none}.invite{border-top:1px solid var(--line);padding-top:23px;margin-top:30px;display:flex;gap:12px}.invite-icon{background:#e8eee4;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}.invite-icon svg{width:16px;height:16px}.invite strong{font-size:12px;display:block;margin:1px 0 5px}.invite p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.access-footer{margin-top:auto;max-width:520px;align-self:center;font-size:10px;line-height:1.7;color:var(--muted);text-align:center}.back{margin-bottom:24px;display:flex;gap:7px;align-items:center;text-decoration:none}.setup{max-width:400px;width:100%;margin:0 auto 26px;border-top:1px solid var(--line);padding-top:14px;font-size:11px;line-height:1.8;color:var(--muted)}.setup summary{cursor:pointer;color:var(--ink);font-weight:600}.setup ol{padding-left:18px}.setup code{color:var(--ink);overflow-wrap:anywhere}.setup strong{color:var(--ink)}.fade{animation:reveal .65s both}.story{animation-delay:.12s}.form-area{animation-delay:.2s}@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(min-width:850px){.layout{grid-template-columns:minmax(340px,.92fr) minmax(430px,1.08fr)}.visual{padding:48px 52px;min-height:100svh}.story{margin:auto 0;padding:65px 0 90px}.access{padding:40px 48px 24px}.form-area{margin:auto;padding:60px 0 40px}.terrain{right:-300px;bottom:-260px}.visual-footer{margin-top:0}}@media(max-width:849px){.visual{padding:25px 24px 28px}.story{margin:26px 0 0}.story h1{font-size:35px;margin:12px 0;letter-spacing:-1.5px}.story p{margin-bottom:0;font-size:12px;max-width:380px}.visual-footer,.coordinate{display:none}.terrain{bottom:-600px}.form-area{margin:32px auto}.access-top{max-width:400px;width:100%;margin:auto}.form-area h2{font-size:29px}.access{padding-top:23px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m3 0h3m-9 4h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m2-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m2-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
 </svg>
-<div class="layout">
-<aside class="sidebar">
-<div class="brand"><span class="mark">+</span>presenza<span style="color:#ef9361">.</span></div>
-<div class="brand-sub">Protezione civile · volontari</div>
-<div class="nav-label">SPAZIO OPERATIVO</div>
-<nav aria-label="Navigazione principale">
-<a class="nav-item active" href="#calendario" aria-current="page"><svg><use href="#i-calendar"/></svg>Calendario servizi</a>
-<a class="nav-item" href="#disponibilita" id="myAvailability"><svg><use href="#i-clock"/></svg>Le mie disponibilità</a>
-<a class="nav-item" href="#informazioni" id="infoLink"><svg><use href="#i-users"/></svg>Come funziona</a>
-</nav>
-<div class="sidebar-note"><strong>Una squadra. Un obiettivo.</strong>Il tuo tempo fa la differenza.<br>Organizziamolo, insieme.<p style="margin-bottom:0"><span class="status-dot"></span>Ambiente dimostrativo locale</p></div>
-</aside>
-<main class="main">
-<header class="topbar">
-<div class="breadcrumb">Spazio operativo <span>/ &nbsp; Calendario servizi</span></div>
-<div class="brand mobile-brand"><span class="mark">+</span>presenza.</div>
-<div class="profile"><span class="demo-label">DEMO</span><div class="avatar">MR</div><div class="profile-text"><strong style="font-size:12px">Marco Rossi</strong><small>Volontario · profilo dimostrativo</small></div></div>
-</header>
-<div class="content">
-<section class="reveal">
-<div class="eyebrow">Coordinamento volontari</div>
-<div class="heading"><div><h1>Esserci, quando serve.</h1><p>Tutti i servizi, un unico calendario. Trova il tuo prossimo impegno.</p></div><button class="button" id="newService"><svg width="17" height="17"><use href="#i-plus"/></svg>Nuovo servizio</button></div>
+
+<main class="layout">
+<section class="visual" aria-label="Presenza, Protezione Civile">
+<div class="fade"><div class="brand"><span class="shield" aria-hidden="true">+</span>presenza<span class="brand-dot">.</span></div><div class="brand-sub">Protezione civile · volontari</div></div>
+<div class="story fade"><div class="eyebrow">Il tuo spazio operativo</div><h1>Una squadra.<br>Un obiettivo.<br><span>Esserci, insieme.</span></h1><p>Servizi, disponibilità e impegni.<br>Un punto di incontro per chi mette il proprio tempo al servizio della comunità.</p></div>
+<svg class="terrain" viewBox="0 0 740 740" aria-hidden="true"><ellipse cx="370" cy="370" rx="330" ry="300"/><ellipse cx="370" cy="370" rx="302" ry="274"/><ellipse cx="370" cy="370" rx="274" ry="248"/><ellipse cx="370" cy="370" rx="246" ry="222"/><ellipse cx="370" cy="370" rx="218" ry="196"/><ellipse cx="370" cy="370" rx="190" ry="170"/><ellipse cx="370" cy="370" rx="162" ry="144"/><ellipse cx="370" cy="370" rx="134" ry="118"/><ellipse cx="370" cy="370" rx="106" ry="92"/><ellipse cx="370" cy="370" rx="78" ry="66"/></svg>
+<div class="coordinate" aria-hidden="true"></div>
+<div class="visual-footer"><span class="dot"></span><span>Il valore di esserci.<br>Il lavoro di una comunità.</span></div>
 </section>
-<section class="overview reveal" aria-label="Riepilogo del periodo" id="stats"></section>
-<div class="workspace reveal">
-<section class="calendar-panel" id="calendario" aria-label="Calendario dei servizi">
-<div class="calendar-toolbar"><div class="month-switch"><h2 id="monthLabel"></h2><button class="icon-button" id="prev" aria-label="Periodo precedente"><svg width="13" height="13" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button><button class="icon-button" id="next" aria-label="Periodo successivo"><svg width="13" height="13"><use href="#i-arrow"/></svg></button></div><div class="view-switch" aria-label="Vista calendario"><button id="monthView" class="active" aria-pressed="true">Mese</button><button id="weekView" aria-pressed="false">Settimana</button></div></div>
-<div class="calendar-subbar"><button class="today-button" id="todayButton">Vai a oggi</button><small>Seleziona un giorno per i dettagli</small></div>
-<div class="weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span></div>
-<div class="calendar-grid" id="grid"></div>
-<div class="legend"><span><i class="dot"></i>Inserito</span><span><i class="dot incomplete"></i>Disponibilità incompleta</span><span><i class="dot complete"></i>Disponibilità completa</span><span><i class="dot done"></i>Eseguito</span></div>
+
+<section class="access" aria-labelledby="formTitle">
+<div class="access-top"><span>AREA VOLONTARI</span><span class="secure"><svg aria-hidden="true"><use href="#lock"/></svg>Accesso riservato</span></div>
+<div class="form-area fade">
+<div class="eyebrow" id="formEyebrow">Bentornato in squadra</div>
+<h2 id="formTitle">Accedi a Presenza.</h2>
+<p class="intro" id="formIntro">Utilizza l’email associata al tuo account e la tua password per entrare nello spazio operativo.</p>
+
+<button class="text-button back" id="backButton" type="button" hidden>← Torna all’accesso</button>
+<div class="message" id="message" role="status" aria-live="polite" hidden></div>
+<form id="loginForm">
+<label class="field">Email del volontario<div class="input-wrap"><svg aria-hidden="true"><use href="#mail"/></svg><input id="email" type="email" name="email" autocomplete="username" placeholder="nome@esempio.it" required maxlength="254"></div></label>
+<label class="field">Password<div class="input-wrap"><svg aria-hidden="true"><use href="#lock"/></svg><input class="password-input" id="password" type="password" name="password" autocomplete="current-password" placeholder="La tua password" required><button class="eye" type="button" data-toggle="password" aria-label="Mostra password" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/></svg></button></div></label>
+<div class="form-options"><button class="text-button" id="forgotButton" type="button">Hai dimenticato la password?</button></div>
+<button class="primary" type="submit"><span>Accedi allo spazio operativo</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</form>
+
+<form id="resetForm" hidden>
+<label class="field">Email del tuo account<div class="input-wrap"><svg aria-hidden="true"><use href="#mail"/></svg><input id="resetEmail" type="email" autocomplete="email" placeholder="nome@esempio.it" required maxlength="254"></div></label>
+<button class="primary" type="submit"><span>Invia il link di recupero</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</form>
+
+<form id="updateForm" hidden>
+<label class="field">Nuova password<div class="input-wrap"><svg aria-hidden="true"><use href="#lock"/></svg><input class="password-input" id="newPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Almeno 12 caratteri" required><button class="eye" type="button" data-toggle="newPassword" aria-label="Mostra password" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/></svg></button></div></label>
+<label class="field">Conferma password<div class="input-wrap"><svg aria-hidden="true"><use href="#lock"/></svg><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Ripeti la nuova password" required></div></label>
+<button class="primary" type="submit"><span>Salva la nuova password</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</form>
+
+<div class="invite"><div class="invite-icon"><svg aria-hidden="true"><use href="#users"/></svg></div><div><strong>Non hai ancora un account?</strong><p>L’accesso è destinato ai volontari autorizzati. Contatta il coordinatore per ricevere le credenziali.</p></div></div>
+</div>
+
+<details class="setup" id="setupInstructions" hidden>
+<summary>Configurazione richiesta · istruzioni per il gestore</summary>
+<ol>
+<li>Salva questo file come <code>login.html</code> nello stesso repository della pagina operativa.</li>
+<li>Crea un progetto Supabase e abilita l’autenticazione <strong>Email / Password</strong>. Per accessi solo autorizzati, disabilita le nuove registrazioni pubbliche.</li>
+<li>Nel blocco <code>CONFIG</code> di questo file inserisci URL del progetto, chiave pubblicabile e percorso della pagina operativa, ad esempio <code>index.html</code>.</li>
+<li>In Authentication → URL Configuration autorizza l’URL HTTPS completo di <code>login.html</code> per il recupero password. Per i test locali autorizza anche il relativo indirizzo localhost.</li>
+<li>Crea gli utenti da Authentication → Users. Non inserire credenziali reali in GitHub. Per inviti e recupero password in produzione configura un servizio SMTP.</li>
+<li><strong>Proteggi anche la pagina operativa:</strong> verifica l’utente con <code>supabase.auth.getUser()</code> prima di visualizzarla e rimanda qui se non autenticato. Aggiungi il pulsante di uscita tramite <code>supabase.auth.signOut()</code>.</li>
+<li><strong>La schermata di login non protegge da sola i dati:</strong> sposta servizi e disponibilità nel database Supabase e configura RLS e ruoli. I dati attuali in localStorage rimangono locali e non condivisi.</li>
+</ol>
+<p>Usa esclusivamente la chiave <strong>publishable</strong> o <strong>anon</strong>: mai una chiave secret o service_role nel browser. Pubblica su GitHub Pages, non sul semplice visualizzatore di file github.com.</p>
+</details>
+<footer class="access-footer">Presenza · Coordinamento volontari<br>Non condividere la tua password. Se utilizzi un dispositivo condiviso, esci dall’account al termine.</footer>
 </section>
-<aside class="day-panel" id="disponibilita" aria-label="Servizi del giorno" aria-live="polite">
-<div class="panel-date"><h2 id="selectedLabel"></h2><svg class="date-icon" width="20" height="20"><use href="#i-calendar"/></svg></div>
-<p class="panel-subtitle" id="dayCount"></p>
-<div id="services"></div>
-<div class="helper"><strong>La disponibilità è il primo passo.</strong>Puoi indicare limiti orari o condizioni. Una disponibilità condizionata resta da confermare e non completa la squadra automaticamente.</div>
-</aside>
-</div>
-<footer class="footer"><span>Presenza · Il valore di esserci, insieme.</span><span>Prototipo interattivo · Dati salvati solo su questo browser, non condivisi sul cloud.</span></footer>
-</div>
 </main>
-</div>
 
-<dialog id="availabilityDialog">
-<div class="modal-head"><div><div class="eyebrow">La tua partecipazione</div><h2 id="availabilityTitle">Dai la tua disponibilità</h2><p id="availabilitySubtitle"></p></div><button class="icon-button" data-close aria-label="Chiudi">✕</button></div>
-<form class="modal-body" id="availabilityForm">
-<div id="serviceDetails" class="notice" style="margin-bottom:18px"></div>
-<label class="field">Tipo di disponibilità<select id="availabilityType"><option value="full">Disponibile per l'intero servizio</option><option value="conditional">Disponibile con condizioni</option></select></label>
-<div id="conditionsFields" hidden>
-<div class="field-row"><label class="field">Disponibile dalle<input id="availableFrom" type="time"></label><label class="field">Fino alle<input id="availableUntil" type="time"></label></div>
-<label class="field">Condizioni o note<textarea id="availabilityNotes" maxlength="600" placeholder="Es. posso partecipare dalle 10:00 oppure solo se è previsto il trasporto."></textarea></label>
-</div>
-<label class="check"><input type="checkbox" required><span>Confermo di aver letto i dettagli del servizio. Questa è una disponibilità, non un'assegnazione definitiva.</span></label>
-<div class="notice">Profilo dimostrativo: Marco Rossi. In questa versione non vengono verificati identità, abilitazioni o permessi.</div>
-<div class="modal-actions"><button type="button" class="button secondary" data-close>Annulla</button><button class="button orange" type="submit">Conferma disponibilità</button></div>
-</form>
-</dialog>
+<script type="module">
+/*
+  CONFIGURAZIONE
+  Questa pagina usa autenticazione reale Supabase, non credenziali simulate.
+  Configurare la protezione anche nella pagina operativa e RLS nel database.
+  Per sviluppo locale usare un server HTTP (es. Live Server), non file://.
+*/
+const CONFIG = {
+  supabaseUrl: "https://eknasouqfxnjrxgukebe.supabase.co",
+  supabasePublicKey: "sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q",
+  appPath: "./app.html"
+};
 
-<dialog id="newDialog">
-<div class="modal-head"><div><div class="eyebrow">Organizza un'attività</div><h2>Nuovo servizio</h2><p>Funzione coordinatore, aperta per la dimostrazione.</p></div><button class="icon-button" data-close aria-label="Chiudi">✕</button></div>
-<form id="newForm" class="modal-body">
-<label class="field">Nome del servizio<input name="title" required maxlength="90" placeholder="Es. Presidio evento comunale"></label>
-<div class="field-row"><label class="field">Data<input name="date" id="newDate" type="date" required></label><label class="field">Volontari necessari<input name="needed" type="number" min="1" max="100" value="4" required></label></div>
-<div class="field-row"><label class="field">Inizio<input name="start" type="time" value="08:00" required></label><label class="field">Fine<input name="end" type="time" value="12:00" required></label></div>
-<label class="field">Luogo di ritrovo<input name="location" required maxlength="120" placeholder="Es. Sede operativa"></label>
-<label class="field">Indicazioni e requisiti<textarea name="description" maxlength="1000" placeholder="Attività, equipaggiamento e abilitazioni richieste"></textarea></label>
-<div class="notice">Il servizio viene salvato soltanto in questo browser. La versione cloud dovrà limitare questa funzione ai coordinatori autorizzati.</div>
-<div class="modal-actions"><button type="button" class="button secondary" data-close>Annulla</button><button type="submit" class="button">Crea servizio</button></div>
-</form>
-</dialog>
+const $ = selector => document.querySelector(selector);
+let client = null;
+let mode = "login";
+let recoveryReady = false;
+const initialParams = new URLSearchParams(location.hash.slice(1));
+const isRecovery = initialParams.get("type") === "recovery";
+const hasAuthError = initialParams.has("error");
+const configured = CONFIG.supabaseUrl.startsWith("https://") &&
+  !CONFIG.supabasePublicKey.startsWith("INSERISCI");
 
-<dialog id="infoDialog">
-<div class="modal-head"><div><div class="eyebrow">Dal prototipo alla PWA</div><h2>Un punto di partenza concreto.</h2></div><button class="icon-button" data-close aria-label="Chiudi">✕</button></div>
-<div class="modal-body" style="line-height:1.8">
-<p>Questo prototipo permette di navigare il calendario, creare servizi e inserire o ritirare la propria disponibilità, anche con condizioni.</p>
-<p><strong>Stati:</strong> “Inserito” se nessuno è disponibile; “Incompleta” se mancano volontari; “Completa” quando le disponibilità senza condizioni coprono i posti; “Eseguito” se chiuso dal coordinatore.</p>
-<p>Per renderlo una <strong>PWA condivisa</strong> occorrono hosting HTTPS, manifest e service worker, oltre a un backend come Supabase con autenticazione, database e regole di accesso per volontari e coordinatori. Il piano gratuito va verificato rispetto ai limiti e alle esigenze del gruppo.</p>
-<div class="notice">Questo file non è ancora una PWA installabile né un sistema operativo per emergenze. Nessun dato viene inviato a un server. Non inserire dati personali reali nel prototipo.</div>
-<button class="button" data-close style="margin-top:20px">Iniziamo dal calendario</button>
-</div>
-</dialog>
-<div id="toast" class="toast" role="status"></div>
-<script>
-(()=>{
-const $=s=>document.querySelector(s);
-const today=new Date();today.setHours(0,0,0,0);
-let selected=new Date(today),cursor=new Date(today),view='month',activeService=null,myOnly=false;
-const key='presenza-prototype-v1';
-const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const parse=s=>new Date(s+'T12:00:00');
-const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const labels={inserted:'Inserito',incomplete:'Disponibilità incompleta',complete:'Disponibilità completa',done:'Eseguito'};
-let items;
-try{items=JSON.parse(localStorage.getItem(key))}catch(e){}
-if(!Array.isArray(items)){
-const seed=(id,offset,title,start,end,location,needed,count,done=false)=>({id,date:iso(add(today,offset)),title,start,end,location,needed,count,done,description:'Ritrovo 15 minuti prima dell’inizio. Indossare la divisa e portare i dispositivi di protezione previsti. Il coordinatore verifica requisiti e assegnazioni.',mine:null});
-items=[
-seed(101,0,'Presidio al mercato comunale','08:00','13:00','Piazza del Municipio',6,4),
-seed(102,0,'Monitoraggio del territorio','14:00','18:00','Sede operativa',4,4),
-seed(103,2,'Supporto alla manifestazione sportiva','07:30','13:00','Centro sportivo',8,3),
-seed(104,4,'Controllo mezzi e attrezzature','09:00','12:00','Magazzino comunale',3,0),
-seed(105,6,'Esercitazione di squadra','08:30','16:00','Area addestramento',10,7),
-seed(106,9,'Assistenza alla festa di quartiere','17:00','22:00','Parco comunale',6,6),
-seed(107,-2,'Presidio viabilità','08:00','12:00','Piazza della Stazione',4,4,true),
-seed(108,-5,'Verifica punti di raccolta','09:00','13:00','Sede operativa',3,3,true),
-seed(109,12,'Supporto logistico','08:00','14:00','Centro polifunzionale',5,2),
-seed(110,16,'Informazione alla cittadinanza','10:00','17:00','Piazza del Municipio',4,0)
-];save();}
-function save(){try{localStorage.setItem(key,JSON.stringify(items))}catch(e){notify('Memoria locale non disponibile: i dati restano solo per questa sessione.');}}
-function filled(s){return s.count+(s.mine?.type==='full'?1:0)}
-function status(s){return s.done?'done':filled(s)>=s.needed?'complete':filled(s)>0||s.mine?'incomplete':'inserted'}
-function notify(text){$('#toast').textContent=text;$('#toast').style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>$('#toast').style.display='none',4000)}
-function range(){
-if(view==='week'){let start=add(cursor,-((cursor.getDay()+6)%7));return{start,end:add(start,6)}}
-return{start:new Date(cursor.getFullYear(),cursor.getMonth(),1),end:new Date(cursor.getFullYear(),cursor.getMonth()+1,0)}
+function message(text, success = false) {
+  $("#message").textContent = text;
+  $("#message").classList.toggle("success", success);
+  $("#message").hidden = false;
 }
-function render(){
-const period=range();
-$('#monthLabel').textContent=new Intl.DateTimeFormat('it',{month:'long',year:'numeric'}).format(cursor).replace(/^./,c=>c.toUpperCase());
-const periodItems=items.filter(s=>s.date>=iso(period.start)&&s.date<=iso(period.end));
-$('#stats').innerHTML=['inserted','incomplete','complete','done'].map((state,i)=>`<div class="stat"><div class="stat-top"><i class="dot ${state}"></i>${['Servizi inseriti','Da completare','Squadre complete','Servizi eseguiti'][i]}</div><strong>${periodItems.filter(s=>status(s)===state).length.toString().padStart(2,'0')}<small>${view==='month'?'nel mese':'nella settimana'}</small></strong></div>`).join('');
-let start=view==='week'?period.start:add(period.start,-((period.start.getDay()+6)%7));
-let length=view==='week'?7:Math.ceil((((period.start.getDay()+6)%7)+period.end.getDate())/7)*7;
-$('#grid').classList.toggle('week',view==='week');
-$('#grid').innerHTML=Array.from({length},(_,i)=>{
-const d=add(start,i),date=iso(d),events=items.filter(s=>s.date===date),sel=date===iso(selected);
-return `<button class="day ${d.getMonth()!==cursor.getMonth()?'other':''} ${date===iso(today)?'today':''} ${sel?'selected':''}" data-date="${date}" aria-pressed="${sel}" aria-label="${escape(new Intl.DateTimeFormat('it',{dateStyle:'full'}).format(d))}, ${events.length} servizi${events.length?', '+events.map(s=>labels[status(s)]).join(', '):''}"><span class="day-number">${d.getDate()}</span>${events.slice(0,2).map(s=>`<span class="event-chip ${status(s)}">${escape(s.title)}</span>`).join('')}${events.length>2?`<span class="more">+${events.length-2} servizi</span>`:''}</button>`;
-}).join('');
-$('#monthView').classList.toggle('active',view==='month');$('#weekView').classList.toggle('active',view==='week');
-$('#monthView').setAttribute('aria-pressed',view==='month');$('#weekView').setAttribute('aria-pressed',view==='week');
-renderDay();
+function setMode(next) {
+  mode = next;
+  $("#loginForm").hidden = next !== "login";
+  $("#resetForm").hidden = next !== "reset";
+  $("#updateForm").hidden = next !== "update";
+  $("#backButton").hidden = next !== "reset";
+  $("#message").hidden = true;
+  $("#formTitle").textContent = {
+    login: "Accedi a Presenza.",
+    reset: "Recupera l’accesso.",
+    update: "Una nuova password."
+  }[next];
+  $("#formEyebrow").textContent = next === "login" ? "Bentornato in squadra" : "Gestione dell’accesso";
+  $("#formIntro").textContent = {
+    login: "Utilizza l’email associata al tuo account e la tua password per entrare nello spazio operativo.",
+    reset: "Inserisci l’email del tuo account. Ti invieremo un link per scegliere una nuova password.",
+    update: "Scegli una password di almeno 12 caratteri, diversa da quelle che usi per altri servizi."
+  }[next];
 }
-function renderDay(){
-let list=items.filter(s=>s.date===iso(selected)&&(!myOnly||s.mine)).sort((a,b)=>a.start.localeCompare(b.start));
-$('#selectedLabel').textContent=new Intl.DateTimeFormat('it',{weekday:'long',day:'numeric',month:'long'}).format(selected).replace(/^./,c=>c.toUpperCase());
-$('#dayCount').textContent=myOnly?'Le tue disponibilità · '+list.length+' servizi':`${list.length} ${list.length===1?'servizio in programma':'servizi in programma'}${iso(selected)===iso(today)?' · Oggi':''}`;
-$('#services').innerHTML=list.length?list.map(s=>{
-const st=status(s),n=filled(s);
-return `<article class="service"><div class="service-top"><span class="badge ${st}"><i class="dot ${st}"></i>${labels[st]}</span><span class="service-id">#${s.id}</span></div><h3>${escape(s.title)}</h3><div class="meta"><svg><use href="#i-clock"/></svg>${escape(s.start)} – ${escape(s.end)}</div><div class="meta"><svg><use href="#i-pin"/></svg>${escape(s.location)}</div><div class="capacity"><span>Volontari disponibili</span><strong>${n} / ${s.needed}</strong></div><div class="progress ${st}"><span style="width:${Math.min(100,n/s.needed*100)}%"></span></div>${s.mine?`<div class="notice" style="margin-bottom:12px">✓ La tua disponibilità: ${s.mine.type==='full'?'intero servizio':'con condizioni, da confermare'}${s.mine.notes?'<br>'+escape(s.mine.notes):''}${s.mine.from||s.mine.until?'<br>Orario: '+escape(s.mine.from||'inizio')+' – '+escape(s.mine.until||'fine'):''}</div>`:''}${s.done?'<div class="notice">Servizio concluso dal coordinatore.</div>':s.mine?`<button class="button secondary" data-withdraw="${s.id}">Ritira disponibilità</button>`:`<button class="button ${st==='complete'?'secondary':'orange'}" data-join="${s.id}">${st==='complete'?'Disponibile come riserva':'Dai la tua disponibilità'}<svg width="14" height="14"><use href="#i-arrow"/></svg></button>`}</article>`;
-}).join(''):`<div class="empty"><svg width="26" height="26"><use href="#i-calendar"/></svg><p>${myOnly?'Non hai disponibilità in questo giorno.':'Nessun servizio in programma.'}</p>Seleziona un altro giorno${myOnly?' oppure torna al calendario completo.':' o crea una nuova attività.'}</div>`;
+function busy(form, enabled) {
+  const button = form.querySelector('[type="submit"]');
+  button.disabled = enabled;
+  form.setAttribute("aria-busy", String(enabled));
+  if (!button.dataset.label) button.dataset.label = button.querySelector("span").textContent;
+  button.querySelector("span").textContent = enabled ? "Operazione in corso…" : button.dataset.label;
 }
-$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-date]');if(b){selected=parse(b.dataset.date);render()}});
-$('#prev').onclick=()=>{if(view==='month')cursor=new Date(cursor.getFullYear(),cursor.getMonth()-1,1);else cursor=add(cursor,-7);render()};
-$('#next').onclick=()=>{if(view==='month')cursor=new Date(cursor.getFullYear(),cursor.getMonth()+1,1);else cursor=add(cursor,7);render()};
-$('#monthView').onclick=()=>{view='month';render()};
-$('#weekView').onclick=()=>{view='week';cursor=new Date(selected);render()};
-$('#todayButton').onclick=()=>{cursor=new Date(today);selected=new Date(today);render()};
-$('#newService').onclick=()=>{$('#newForm').reset();$('#newDate').value=iso(selected);$('#newDialog').showModal()};
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
-$('#newForm').onsubmit=e=>{
-e.preventDefault();const f=new FormData(e.target);
-if(f.get('end')<=f.get('start')){notify("L'orario di fine deve essere successivo all'inizio. Per questo prototipo i servizi terminano nello stesso giorno.");return}
-const s={id:Date.now(),title:f.get('title').trim(),date:f.get('date'),start:f.get('start'),end:f.get('end'),location:f.get('location').trim(),needed:Number(f.get('needed')),description:f.get('description').trim(),count:0,done:false,mine:null};
-if(!s.title||!s.location){notify('Inserisci nome e luogo del servizio.');return}
-items.push(s);selected=parse(s.date);cursor=new Date(selected);myOnly=false;save();render();$('#newDialog').close();notify('Servizio creato nel calendario locale.');
-};
-$('#services').onclick=e=>{
-const join=e.target.closest('[data-join]'),withdraw=e.target.closest('[data-withdraw]');
-if(withdraw){const s=items.find(s=>String(s.id)===withdraw.dataset.withdraw);if(confirm('Vuoi ritirare la tua disponibilità per questo servizio?')){s.mine=null;save();render();notify('Disponibilità ritirata.')}return}
-if(!join)return;
-activeService=items.find(s=>String(s.id)===join.dataset.join);
-$('#availabilityForm').reset();$('#conditionsFields').hidden=true;
-$('#availabilityTitle').textContent=filled(activeService)>=activeService.needed?'Disponibilità come riserva':'Dai la tua disponibilità';
-$('#availabilitySubtitle').textContent=activeService.title;
-$('#serviceDetails').innerHTML=`<strong>${escape(activeService.date.split('-').reverse().join('/'))} · ${escape(activeService.start)} – ${escape(activeService.end)}</strong><br>${escape(activeService.location)}<br>${escape(activeService.description||'Nessuna indicazione aggiuntiva.')}`;
-$('#availabilityDialog').showModal();
-};
-$('#availabilityType').onchange=()=>{$('#conditionsFields').hidden=$('#availabilityType').value!=='conditional'};
-$('#availabilityForm').onsubmit=e=>{
-e.preventDefault();const conditional=$('#availabilityType').value==='conditional',from=$('#availableFrom').value,until=$('#availableUntil').value,notes=$('#availabilityNotes').value.trim();
-if(conditional&&!from&&!until&&!notes){notify('Indica almeno un limite orario o una condizione.');return}
-if(conditional&&from&&until&&from>=until){notify("Controlla l'intervallo orario della disponibilità.");return}
-activeService.mine={type:conditional?'conditional':'full',from:conditional?from:'',until:conditional?until:'',notes:conditional?notes:''};save();render();$('#availabilityDialog').close();notify(conditional?'Disponibilità condizionata salvata, da confermare.':'La tua disponibilità è stata salvata.');
-};
-$('#myAvailability').onclick=e=>{e.preventDefault();myOnly=!myOnly;if(myOnly){const first=items.filter(s=>s.mine).sort((a,b)=>a.date.localeCompare(b.date))[0];if(first){selected=parse(first.date);cursor=new Date(selected)}else notify('Non hai ancora inserito disponibilità.')}render();$('#disponibilita').scrollIntoView({behavior:'smooth',block:'start'});$('#myAvailability').classList.toggle('active',myOnly)};
-document.querySelector('a[href="#calendario"]').onclick=()=>{myOnly=false;$('#myAvailability').classList.remove('active');render()};
-$('#infoLink').onclick=e=>{e.preventDefault();$('#infoDialog').showModal()};
-render();
-})();
+function requireClient() {
+  if (client) return true;
+  message(configured
+    ? "Il servizio di accesso non è disponibile. Controlla la connessione e ricarica la pagina."
+    : "L’autenticazione non è ancora configurata. Il gestore deve collegare questa pagina al progetto Supabase.");
+  return false;
+}
+function errorText(error) {
+  if (error?.status === 429) return "Troppi tentativi. Attendi qualche minuto prima di riprovare.";
+  if (error?.code === "invalid_credentials") return "Email o password non corrette. Controlla i dati e riprova.";
+  if (error?.code === "email_not_confirmed") return "L’indirizzo email deve essere confermato prima di accedere. Contatta il coordinatore.";
+  if (error?.code === "weak_password") return "La password non soddisfa i requisiti di sicurezza del servizio.";
+  return "Operazione non riuscita. Verifica la connessione e riprova; se il problema persiste, contatta il coordinatore.";
+}
+function redirectToApp() {
+  const target = new URL(CONFIG.appPath, location.href);
+  if (target.origin !== location.origin || target.pathname === location.pathname) {
+    message("Accesso verificato, ma il percorso della pagina operativa non è configurato correttamente.");
+    return;
+  }
+  location.replace(target.href);
+}
+
+document.querySelectorAll("[data-toggle]").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.toggle);
+    const visible = input.type === "password";
+    input.type = visible ? "text" : "password";
+    button.setAttribute("aria-pressed", String(visible));
+    button.setAttribute("aria-label", visible ? "Nascondi password" : "Mostra password");
+  });
+});
+$("#forgotButton").addEventListener("click", () => {
+  $("#resetEmail").value = $("#email").value;
+  setMode("reset");
+  $("#resetEmail").focus();
+});
+$("#backButton").addEventListener("click", () => setMode("login"));
+
+$("#loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!requireClient()) return;
+  busy(event.currentTarget, true);
+  $("#message").hidden = true;
+  try {
+    const { error } = await client.auth.signInWithPassword({
+      email: $("#email").value.trim(),
+      password: $("#password").value
+    });
+    if (error) throw error;
+    const { data, error: verifyError } = await client.auth.getUser();
+    if (verifyError || !data.user) throw verifyError || new Error("Utente non verificato");
+    $("#password").value = "";
+    message("Accesso verificato. Apertura dello spazio operativo…", true);
+    redirectToApp();
+  } catch (error) {
+    message(errorText(error));
+  } finally {
+    busy($("#loginForm"), false);
+  }
+});
+
+
+$("#resetForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!requireClient()) return;
+  busy(event.currentTarget, true);
+  try {
+    const redirect = new URL(location.pathname, location.origin).href;
+    const { error } = await client.auth.resetPasswordForEmail(
+      $("#resetEmail").value.trim(),
+      { redirectTo: redirect }
+    );
+    if (error) throw error;
+    message("Se l’indirizzo è associato a un account, riceverai un link per recuperare la password. Controlla anche la cartella spam.", true);
+  } catch (error) {
+    message(errorText(error));
+  } finally {
+    busy($("#resetForm"), false);
+  }
+});
+
+
+
+$("#updateForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!requireClient()) return;
+  if (!recoveryReady) {
+    message("Il link di recupero non è valido o è scaduto. Richiedi un nuovo link.");
+    return;
+  }
+  if ($("#newPassword").value !== $("#confirmPassword").value) {
+    message("Le due password non coincidono.");
+    $("#confirmPassword").focus();
+    return;
+  }
+  busy(event.currentTarget, true);
+  try {
+    const { error } = await client.auth.updateUser({ password: $("#newPassword").value });
+    if (error) throw error;
+    const { error: signOutError } = await client.auth.signOut();
+    if (signOutError) {
+      message("Password aggiornata. L’uscita non è riuscita: ricarica la pagina e riprova.");
+      return;
+    }
+    recoveryReady = false;
+    $("#updateForm").reset();
+    history.replaceState(null, "", location.pathname);
+    setMode("login");
+    message("Password aggiornata. Puoi accedere con le nuove credenziali.", true);
+  } catch (error) {
+    message(errorText(error));
+  } finally {
+    busy($("#updateForm"), false);
+  }
+});
+
+async function initialize() {
+  if (!configured) {
+    $("#setupInstructions").hidden = false;
+    message("Pagina pronta per il collegamento. Configura Supabase per attivare l’accesso reale.");
+    return;
+  }
+  try {
+    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+    client = createClient(CONFIG.supabaseUrl, CONFIG.supabasePublicKey, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+    client.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") {
+        recoveryReady = true;
+        setMode("update");
+      }
+    });
+    const { data, error } = await client.auth.getSession();
+    if (error) throw error;
+    if (hasAuthError) {
+      history.replaceState(null, "", location.pathname);
+      setMode("reset");
+      message("Il link di accesso è scaduto o non è valido. Richiedi un nuovo link.");
+      return;
+    }
+    if (isRecovery || mode === "update") {
+      setMode("update");
+      recoveryReady = Boolean(data.session);
+      if (!recoveryReady) {
+        setMode("reset");
+        message("Il link di recupero non è valido o è scaduto. Richiedine uno nuovo.");
+      }
+      return;
+    }
+    if (data.session) {
+      const { data: verified, error: verifyError } = await client.auth.getUser();
+      if (!verifyError && verified.user) redirectToApp();
+    }
+  } catch {
+    message("Impossibile inizializzare il servizio di accesso. Verifica configurazione e connessione, poi ricarica la pagina.");
+  }
+}
+initialize();
 </script>
 </body>
 </html>
