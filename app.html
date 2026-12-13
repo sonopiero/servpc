@@ -376,14 +376,19 @@ async function loadProfile() {
   $("#profilePanel").setAttribute("aria-busy","true");
   message("profileMessage","Caricamento del profilo…","loading");
   setAll("[data-profile-name]","Non disponibile");
-  setAll("[data-profile-role]","Non disponibile");
+  setAll("[data-profile-role]",value(data.role,"Non assegnato"));
   setAll("[data-profile-active]","Non disponibile");
   ["profileNome","profileCognome","profileTelefono","profileCreatedAt"].forEach(id => $("#"+id).textContent = "Non disponibile");
   $("#profileInitials").textContent = "—";
   $("#overviewTitle").textContent = "Bentornato in squadra.";
   try {
-    const {data,error} = await client.from("profiles")
-      .select("id,nome,cognome,telefono,ruolo,attivo,created_at").eq("id",user.id).maybeSingle();
+ const {data,error} = await client.from("profiles")
+  .select("id,nome:first_name,cognome:last_name,telefono:phone,ruolo:role,attivo:active,created_at")
+  .eq("id", user.id)
+  .maybeSingle();
+
+
+
     if (!current()) return;
     if (error) throw error;
     if (!data) {
@@ -391,12 +396,13 @@ async function loadProfile() {
       $("#profileSummaryStatus").textContent = "Profilo non disponibile.";
       return;
     }
-    const nome = value(data.nome,""), cognome = value(data.cognome,"");
+    const nome = value(data.first_name,"");), const cognome = value(data.last_name,"");
     setAll("[data-profile-name]",[nome,cognome].filter(Boolean).join(" ") || "Nome non inserito");
-    setAll("[data-profile-role]",value(data.ruolo,"Non assegnato"));
+    setAll("[data-profile-role]",value(data.role,"Non assegnato"));
     $("#profileNome").textContent = nome || "Non inserito";
     $("#profileCognome").textContent = cognome || "Non inserito";
-    $("#profileTelefono").textContent = value(data.telefono,"Non inserito");
+    $("#profileTelefono").textContent = value(data.phone,"Non inserito");
+
     $("#profileCreatedAt").textContent = formatDate(data.created_at);
     $("#profileInitials").textContent = [nome,cognome].filter(Boolean).map(s=>Array.from(s)[0]).join("").toUpperCase() || "—";
     if (nome) $("#overviewTitle").textContent = `Ciao, ${nome}.`;
@@ -405,7 +411,11 @@ async function loadProfile() {
         ? badge(data.attivo ? "Attivo":"Non attivo",data.attivo ? "":"suspended")
         : document.createTextNode("Non specificato"));
     });
-    message("profileMessage",data.attivo === false ? "Profilo non attivo. Contatta il coordinatore per informazioni." : "", "warning");
+    message(
+  "profileMessage",
+  data.active === false
+    ? "Profilo non attivo. Contatta il coordinatore per informazioni."
+    : "",per informazioni." : "", "warning");
     $("#profileSummaryStatus").textContent = "Profilo caricato dal database.";
   } catch {
     if (current()) {
