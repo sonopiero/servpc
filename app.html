@@ -712,7 +712,16 @@ async function initialize() {
     $("#app").hidden = false;
     await Promise.all([loadProfile(),loadQualifications(),loadServices()]);
   } catch {
-    gate("Verifica non riuscita.","Controlla connessione, configurazione Supabase e apertura tramite server HTTP/HTTPS. L’area operativa resta nascosta finché l’utente non è verificato.");
+      } catch (error) {
+    console.error("Errore durante initialize():", error);
+
+} catch (error) {
+  console.error("Errore durante la verifica della sessione:", error);
+
+  gate(
+    "Verifica non riuscita.",
+    "Errore: " + (error?.message || String(error))
+  );
   } finally {
     initializing = false;
     $("#retryButton").disabled = false;
