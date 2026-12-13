@@ -4,435 +4,736 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#183a3b">
-<meta name="description" content="Presenza — Spazio operativo riservato ai volontari.">
 <title>Spazio operativo — Presenza</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#183a3b;--muted:#617570;--paper:#f5f6f2;--white:#fff;--line:#dce4dc;--orange:#ad4b22;--peach:#ed976c;--sage:#b8d0bd}
+:root{--ink:#183a3b;--muted:#617570;--paper:#f5f6f2;--line:#dce4dc;--orange:#ad4b22;--peach:#ed976c;--sage:#b8d0bd}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
-button,a{-webkit-tap-highlight-color:transparent}
-button{font:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
-button:disabled{opacity:.6;cursor:wait}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:"DM Sans",sans-serif}
 h1,h2,h3,.brand{font-family:"Manrope",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
 a{color:inherit}
-svg{display:block}
+button,a,input,select{outline-offset:4px}
+:focus-visible{outline:3px solid var(--orange)}
+button{transition:background .2s,transform .2s}
+button:active{transform:scale(.98)}
+.brand{display:flex;align-items:center;gap:9px;font-size:27px;font-weight:800;letter-spacing:-1px}
+.brand b{color:var(--peach)}
+.shield{display:grid;place-items:center;width:32px;height:36px;background:var(--peach);color:var(--ink);clip-path:polygon(50% 0,100% 20%,90% 74%,50% 100%,10% 74%,0 20%)}
 .gate{min-height:100svh;display:grid;place-items:center;padding:28px}
-.gate-content{max-width:530px;width:100%}
-.brand{display:flex;align-items:center;gap:10px;font-size:27px;font-weight:800;letter-spacing:-1px}
-.brand-dot{color:var(--peach)}
-.shield{width:32px;height:36px;background:var(--peach);clip-path:polygon(50% 0,100% 20%,90% 74%,50% 100%,10% 74%,0 20%);display:grid;place-items:center;color:var(--ink);font-size:24px}
-.gate h1{font-size:clamp(28px,5vw,38px);letter-spacing:-1.3px;margin:40px 0 15px}
-.gate p{color:var(--muted);line-height:1.8;font-size:14px}
-.gate details{border-top:1px solid var(--line);margin-top:25px;padding-top:20px;font-size:13px;line-height:1.9}
-summary{cursor:pointer;font-weight:700}
-code{background:#e6ece4;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
-.primary{background:var(--ink);color:white;border:0;border-radius:8px;padding:13px 20px;display:inline-flex;gap:12px;align-items:center;text-decoration:none;font-size:13px;font-weight:700;transition:transform .2s,background .2s}
+.gate>div{max-width:540px}
+.gate h1{font-size:38px;letter-spacing:-1.5px;margin-top:40px}
+p{line-height:1.8}
+.gate p,.notice{color:var(--muted);font-size:13px}
+.primary{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:white;border:0;border-radius:7px;padding:12px 18px;font-weight:700;font-size:12px;text-decoration:none}
 .primary:hover{background:#2c5553;transform:translateY(-2px)}
-.primary:active{transform:scale(.98)}
-.gate-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.secondary:hover{background:#e7ece5}
-.shell{min-height:100svh}
+.secondary:hover{background:#e4eae1}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 .sidebar{background:var(--ink);color:white;padding:25px 24px}
-.brand-sub{color:#bbd0c7;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;margin:12px 0 26px}
-.nav{display:flex;gap:8px;overflow:auto}
-.nav button{display:flex;align-items:center;gap:11px;padding:13px 15px;border:0;background:transparent;color:#c2d4cd;border-radius:7px;text-align:left;white-space:nowrap;font-size:13px;transition:background .2s,color .2s}
-.nav button:hover{background:#ffffff0a;color:white}
-.nav button[aria-current="page"]{background:#ffffff12;color:white}
-.nav button[aria-current="page"]::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--peach);margin-left:auto}
-.icon{width:19px;height:19px;flex-shrink:0}
+.brand-sub{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#bbd0c7;margin:12px 0 26px}
+nav{display:flex;gap:8px;overflow:auto}
+nav button{background:transparent;border:0;color:#c2d4cd;white-space:nowrap;text-align:left;padding:13px 15px;border-radius:7px;font-size:13px}
+nav button:hover,nav button[aria-current]{background:#ffffff12;color:white}
 .sidebar-bottom{display:none}
 .workspace{min-width:0;padding:0 24px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
-.breadcrumb{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.top-actions{display:flex;align-items:center;gap:18px}
-.secure{display:none;font-size:11px;color:var(--muted);align-items:center;gap:7px}
-.secure-dot{width:6px;height:6px;border-radius:50%;background:#3d7855}
-.logout{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 12px;border-radius:7px;font-size:12px;transition:background .2s}
-.logout:hover{background:#e6ece4}
-.content{max-width:1180px;margin:0 auto}
-.page-heading{padding:36px 0 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 0;border-bottom:1px solid var(--line)}
+.breadcrumb{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.content{max-width:1180px;margin:auto}
+.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:36px 0 28px}
 .eyebrow{font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--orange)}
-.page-heading h1{font-size:clamp(30px,4vw,46px);letter-spacing:-1.8px;margin:12px 0 10px;line-height:1.15}
-.page-heading p{font-size:14px;color:var(--muted);margin:0;line-height:1.8}
-.date{font-size:12px;line-height:1.7;text-align:right;color:var(--muted);display:none;max-width:160px}
-.hero{background:var(--ink);color:white;position:relative;overflow:hidden;min-height:245px;padding:30px;display:flex;align-items:center}
-.hero-copy{position:relative;z-index:1;max-width:520px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.15;letter-spacing:-1.7px;margin:12px 0 10px;overflow-wrap:anywhere}
+.heading p{font-size:14px;color:var(--muted);margin:0}
+.today{display:none;max-width:170px;text-align:right;font-size:12px;color:var(--muted)}
+.hero{position:relative;overflow:hidden;padding:36px;background:var(--ink);color:white;min-height:245px}
+.hero::after{content:"";position:absolute;width:420px;height:420px;right:-170px;bottom:-290px;border-radius:50%;background:repeating-radial-gradient(ellipse,transparent 0 22px,#b8d0bd55 23px 24px)}
 .hero .eyebrow{color:var(--peach)}
 .hero h2{font-size:clamp(28px,3.2vw,39px);line-height:1.15;letter-spacing:-1.2px;margin:16px 0}
 .hero h2 span{color:var(--sage)}
-.hero p{font-size:13px;line-height:1.85;color:#c2d4cd;max-width:350px;margin:0}
-.terrain{position:absolute;width:470px;height:470px;right:-240px;bottom:-245px;opacity:.35;transform:rotate(-20deg)}
-.terrain ellipse{fill:none;stroke:#b8d0bd;stroke-width:1}
-.hero-number{display:none;position:absolute;right:36px;top:30px;font:500 10px "Manrope",sans-serif;letter-spacing:2px;color:#b8d0bd}
-.overview-grid{display:grid;grid-template-columns:1fr;margin-top:34px}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.section-title h2{font-size:19px;letter-spacing:-.5px;margin:0}
-.small-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-.service-area{padding-bottom:30px}
-.empty{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;display:flex;align-items:flex-start;gap:16px}
-.empty-symbol{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;background:#e8eee4;border-radius:50%}
-.empty h3{font-size:15px;margin:2px 0 8px}
-.empty p{font-size:13px;color:var(--muted);line-height:1.85;margin:0;max-width:480px}
-.inline-link{padding:0;border:0;background:transparent;font-size:12px;font-weight:700;color:var(--orange);display:inline-flex;align-items:center;gap:8px;margin-top:18px}
-.inline-link:hover{text-decoration:underline;text-underline-offset:4px}
+.hero p{max-width:370px;color:#c2d4cd;font-size:13px}
+.overview{display:grid;gap:30px;margin-top:36px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.section-title h2{font-size:20px;letter-spacing:-.5px;margin:0}
+.link{border:0;padding:0;background:transparent;color:var(--orange);font-size:12px;font-weight:700}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.message{padding:15px 18px;background:#eaf0e6;border:1px solid var(--line);border-radius:7px;font-size:13px;line-height:1.8;margin:18px 0}
+.message[data-state="error"],.message[data-state="warning"]{background:#fff0e7;border-color:#edcfba;color:#85431f}
+dl{margin:0}
+.data div{padding:18px 0;border-bottom:1px solid var(--line)}
+dt{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:7px}
+dd{font-size:13px;line-height:1.8;margin:0;overflow-wrap:anywhere}
 .account-summary{border-top:1px solid var(--line);padding-top:24px}
-.account-summary h2{margin-top:0;font-size:19px;letter-spacing:-.5px}
-.data-list{margin:0}
-.data-list div{padding:15px 0;border-bottom:1px solid var(--line)}
-.data-list dt{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:7px}
-.data-list dd{font-size:13px;margin:0;overflow-wrap:anywhere;line-height:1.7}
-.notice{font-size:12px;line-height:1.85;color:var(--muted);margin:20px 0}
-.panel-empty{margin:5px 0 40px;padding:35px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.panel-empty h2{font-size:24px;letter-spacing:-.8px}
-.panel-empty p{max-width:600px;color:var(--muted);font-size:14px;line-height:1.9}
-.profile-layout{max-width:680px}
-.profile-layout .data-list div{padding:22px 0}
-.session-message{padding:14px 18px;margin-top:20px;border:1px solid #edcfba;border-radius:7px;background:#fff0e7;color:#85431f;font-size:13px;line-height:1.7}
-.footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding:22px 0;margin-top:35px;font-size:10px;line-height:1.8;color:var(--muted)}
+.account-summary h2{font-size:20px;margin:0}
+.badge{display:inline-flex;border-radius:30px;padding:4px 10px;background:#e3ecdf;color:#28573e;font-size:11px;font-weight:700;white-space:nowrap}
+.badge.cancelled,.badge.expired{background:#f5e2df;color:#913d35}
+.badge.ongoing,.badge.suspended{background:#f8e7d9;color:#85431f}
+.badge.completed,.badge.neutral{background:#e7eae5;color:#53635c}
+.filters{display:grid;gap:16px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+label{display:block;font-size:11px;font-weight:700;margin-bottom:8px}
+input,select{width:100%;border:1px solid #cbd6cb;border-radius:6px;background:white;color:var(--ink);padding:11px 12px;min-height:44px}
+.results-bar{display:flex;justify-content:space-between;gap:15px;align-items:center;margin:20px 0;font-size:12px;color:var(--muted)}
+.service-list,.qualification-list{list-style:none;padding:0;margin:0}
+.service{display:grid;gap:16px;padding:25px 0;border-top:1px solid var(--line)}
+.service-date{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.service-date strong{display:block;font:800 34px "Manrope",sans-serif;letter-spacing:-1px;color:var(--ink)}
+.service-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.service h3{font-size:20px;letter-spacing:-.5px;margin:0;overflow-wrap:anywhere}
+.service-meta{display:flex;gap:10px 25px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:12px 0}
+.service details{margin-top:14px}
+summary{font-size:12px;font-weight:700;color:var(--orange);cursor:pointer}
+.description{font-size:13px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;max-width:680px}
+.upcoming .service h3{font-size:16px}
+.upcoming .service-date strong{font-size:27px}
+.profile-layout{max-width:800px}
+.profile-head{display:flex;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 28px}
+.avatar{width:66px;height:66px;border-radius:50%;background:#e4ecdf;display:grid;place-items:center;font:800 23px "Manrope",sans-serif;flex-shrink:0}
+.profile-head h2{margin:0;font-size:23px;overflow-wrap:anywhere}
+.profile-head p{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin-bottom:0}
+.profile-data{display:grid}
+.profile-section{margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}
+.qualification{padding:24px 0;border-top:1px solid var(--line)}
+.qualification h3{font-size:18px;margin:0}
+.qualification-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.empty{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.8}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding:22px 0;margin-top:40px;font-size:10px;color:var(--muted)}
 .reveal{animation:reveal .6s both}
-.hero{animation-delay:.08s}
-.overview-grid{animation-delay:.16s}
+.hero{animation-delay:.08s}.overview{animation-delay:.16s}
 @keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(min-width:650px){.workspace{padding:0 36px}.secure{display:flex}.date{display:block}.hero{padding:38px}.terrain{right:-90px;bottom:-240px}.hero-number{display:block}}
+@media(min-width:650px){.workspace{padding:0 36px}.today{display:block}.filters{grid-template-columns:2fr 1fr 1fr}.service{grid-template-columns:90px 1fr;gap:24px}.profile-data{grid-template-columns:1fr 1fr;column-gap:35px}}
 @media(min-width:1000px){
 .shell{display:grid;grid-template-columns:240px 1fr}
 .sidebar{position:sticky;top:0;height:100svh;padding:38px 25px;display:flex;flex-direction:column}
-.brand-sub{font-size:9px;margin-bottom:48px}
-.nav{flex-direction:column;gap:8px;overflow:visible}
+nav{flex-direction:column;overflow:visible}.brand-sub{margin-bottom:48px}
 .sidebar-bottom{display:block;margin-top:auto;border-top:1px solid #ffffff20;padding-top:22px;font-size:11px;line-height:1.8;color:#bbd0c7}
-.sidebar-bottom strong{display:block;color:#fff;font-size:12px;margin-bottom:6px}
+.sidebar-bottom strong{display:block;color:white}
 .workspace{padding:0 clamp(30px,4vw,65px)}
-.topbar{padding:28px 0}
-.page-heading{padding:45px 0 34px}
-.overview-grid{grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:42px;margin-top:40px}
+.heading{padding:45px 0 34px}.overview{grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:42px}
 .account-summary{border-top:0;border-left:1px solid var(--line);padding:0 0 0 34px}
-.hero{min-height:265px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <!--
-SALVA QUESTO FILE COME app.html NELLA STESSA CARTELLA DI index.html.
+Salva come app.html accanto a index.html.
 
-1. Inserisci nel CONFIG in fondo gli stessi URL e chiave pubblica del login.
-2. Nel CONFIG di index.html imposta: appPath: "./app.html"
-3. Apri il progetto tramite un server HTTP locale o un sito HTTPS, non file://.
+Questa versione integra:
+- lettura del profilo;
+- lettura delle abilitazioni, senza automatismi sulle scadenze;
+- lettura dei servizi, ricerca, filtri, dettagli e prossimi servizi.
 
-Questa pagina è una base operativa: verifica l'utente e permette il logout.
-Non legge ancora servizi o disponibilità dal database.
-La protezione effettiva dei dati deve essere configurata con RLS in Supabase.
-Non inserire mai chiavi secret o service_role nel frontend.
+La creazione, modifica e cancellazione dei servizi restano nel back-office.
+La disponibilità personale non viene ancora letta né salvata.
+
+CONFIG.servicesTitleColumn deve essere "title" oppure "name",
+in base al nome reale della colonna nella tabella services.
+
+RLS e privilegi SELECT devono consentire:
+- lettura del proprio profiles;
+- lettura delle proprie volunteer_qualifications;
+- lettura dei relativi qualifications;
+- lettura dei servizi autorizzati.
+Il frontend non sostituisce le policy del database.
 -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 3v5m10-5v5M3 11h18m-13 4h3m3 0h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 21v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-<symbol id="exit" viewBox="0 0 24 24"><path d="M10 4H4v16h6m3-12 4 4-4 4m-5-4h13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
-
 <section class="gate" id="authGate" aria-labelledby="gateTitle">
-<div class="gate-content">
-<div class="brand"><span class="shield" aria-hidden="true">+</span>presenza<span class="brand-dot">.</span></div>
+<div>
+<div class="brand"><span class="shield" aria-hidden="true">+</span>presenza<b>.</b></div>
 <h1 id="gateTitle">Verifica dell’accesso.</h1>
-<p id="gateMessage" role="status" aria-live="polite">Stiamo verificando la tua sessione prima di aprire lo spazio operativo.</p>
-<details id="setupDetails" hidden>
-<summary>Configurazione iniziale</summary>
-<ol>
-<li>Salva questa pagina come <code>app.html</code>, accanto al login <code>index.html</code>.</li>
-<li>Nel blocco <code>CONFIG</code> in fondo a entrambi i file inserisci la stessa Project URL e la stessa chiave pubblica Supabase.</li>
-<li>Nel file di login imposta <code>appPath: "./app.html"</code>.</li>
-<li>Avvia il sito con Live Server oppure pubblicalo su HTTPS.</li>
-<li>Prova l’accesso con un utente presente in Supabase ? Authentication ? Users.</li>
-</ol>
-<p>Usa soltanto una chiave <strong>publishable</strong> o <strong>anon</strong>. Le chiavi secret e service_role non devono mai essere inserite qui.</p>
-</details>
-<div class="gate-actions" id="gateActions" hidden>
-<button class="primary" id="retryButton" type="button">Riprova la verifica</button>
+<p id="gateMessage" role="status" aria-live="polite">Stiamo verificando la tua sessione.</p>
+<div class="actions" id="gateActions" hidden>
+<button class="primary" id="retryButton" type="button">Riprova</button>
 <a class="primary secondary" href="./index.html">Torna al login</a>
 </div>
+<noscript><p>Abilita JavaScript per accedere allo spazio operativo.</p></noscript>
 </div>
 </section>
 
 <div class="shell" id="app" hidden>
-<aside class="sidebar" aria-label="Navigazione principale">
-<div class="brand"><span class="shield" aria-hidden="true">+</span>presenza<span class="brand-dot">.</span></div>
+<aside class="sidebar">
+<div class="brand"><span class="shield" aria-hidden="true">+</span>presenza<b>.</b></div>
 <div class="brand-sub">Protezione civile · volontari</div>
-<nav class="nav" aria-label="Sezioni">
-<button type="button" data-view="overview" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Panoramica</button>
-<button type="button" data-view="services"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Servizi</button>
-<button type="button" data-view="availability"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Disponibilità</button>
-<button type="button" data-view="profile"><svg class="icon" aria-hidden="true"><use href="#user"/></svg>Il mio account</button>
+<nav aria-label="Sezioni">
+<button type="button" data-view="overview" aria-current="page">Panoramica</button>
+<button type="button" data-view="services">Servizi</button>
+<button type="button" data-view="availability">Disponibilità</button>
+<button type="button" data-view="profile">Il mio account</button>
 </nav>
-<div class="sidebar-bottom"><strong>Il valore di esserci.</strong>Un punto di incontro per chi mette il proprio tempo al servizio della comunità.</div>
+<div class="sidebar-bottom"><strong>Il valore di esserci.</strong>Il proprio tempo, al servizio della comunità.</div>
 </aside>
 
 <div class="workspace">
 <header class="topbar">
 <div class="breadcrumb">Spazio operativo / <span id="breadcrumb">Panoramica</span></div>
-<div class="top-actions">
-<span class="secure"><span class="secure-dot"></span>Sessione verificata</span>
-<button class="logout" id="logoutButton" type="button"><svg class="icon" aria-hidden="true"><use href="#exit"/></svg><span>Esci</span></button>
-</div>
+<button class="primary secondary" id="logoutButton" type="button">Esci</button>
 </header>
 
-<main class="content" id="mainContent">
-<div id="sessionMessage" class="session-message" role="status" aria-live="polite" hidden></div>
+<main class="content">
+<div id="sessionMessage" class="message" data-state="error" role="status" hidden></div>
 
 <section id="view-overview" aria-labelledby="overviewTitle">
-<div class="page-heading reveal">
+<div class="heading reveal">
 <div><div class="eyebrow">Il tuo spazio operativo</div><h1 id="overviewTitle" tabindex="-1">Bentornato in squadra.</h1><p>Un punto di partenza per esserci, insieme.</p></div>
-<time class="date" id="today"></time>
+<time class="today" id="today"></time>
 </div>
-
 <div class="hero reveal">
-<div class="hero-copy"><div class="eyebrow">Presenza · Area volontari</div><h2>Il tuo tempo.<br><span>La nostra forza.</span></h2><p>Qui prenderanno forma i servizi, le disponibilità e gli impegni della squadra.</p></div>
-<span class="hero-number" aria-hidden="true">01 / INSIEME</span>
-<svg class="terrain" viewBox="0 0 500 500" aria-hidden="true"><ellipse cx="250" cy="250" rx="230" ry="200"/><ellipse cx="250" cy="250" rx="205" ry="178"/><ellipse cx="250" cy="250" rx="180" ry="156"/><ellipse cx="250" cy="250" rx="155" ry="134"/><ellipse cx="250" cy="250" rx="130" ry="112"/><ellipse cx="250" cy="250" rx="105" ry="90"/><ellipse cx="250" cy="250" rx="80" ry="68"/><ellipse cx="250" cy="250" rx="55" ry="46"/></svg>
+<div class="eyebrow">Presenza · Area volontari</div>
+<h2>Il tuo tempo.<br><span>La nostra forza.</span></h2>
+<p>Le competenze della squadra incontrano gli impegni di ogni giorno.</p>
 </div>
-
-<div class="overview-grid reveal">
-<section class="service-area" aria-labelledby="upcomingTitle">
-<div class="section-title"><h2 id="upcomingTitle">Prossimi servizi</h2><span class="small-label">Da collegare</span></div>
-<div class="empty">
-<div class="empty-symbol"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg></div>
-<div><h3>Prepariamo il calendario della squadra.</h3><p>La connessione ai servizi non è ancora configurata. Questa schermata non mostra eventi di esempio o dati inventati.</p><button class="inline-link" type="button" data-open="services">Apri la sezione servizi <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
-</div>
+<div class="overview reveal">
+<section aria-labelledby="upcomingTitle">
+<div class="section-title"><h2 id="upcomingTitle">Prossimi servizi</h2><button class="link" type="button" data-open="services">Tutti i servizi ?</button></div>
+<div id="upcomingMessage" class="message" role="status" aria-live="polite"></div>
+<ul id="upcomingList" class="service-list upcoming" aria-label="Prossimi servizi"></ul>
 </section>
-<section class="account-summary" aria-labelledby="accountSummaryTitle">
-<h2 id="accountSummaryTitle">Il tuo accesso</h2>
-<dl class="data-list"><div><dt>Email</dt><dd data-user-email>—</dd></div><div><dt>Stato</dt><dd>Utente autenticato</dd></div></dl>
-<p class="notice">Su un dispositivo condiviso, usa il pulsante “Esci” al termine delle attività.</p>
-<button class="inline-link" type="button" data-open="profile">Visualizza account <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+<section class="account-summary">
+<h2>Il tuo profilo</h2>
+<dl class="data">
+<div><dt>Volontario</dt><dd data-profile-name>—</dd></div>
+<div><dt>Email</dt><dd data-user-email>—</dd></div>
+<div><dt>Ruolo operativo</dt><dd data-profile-role>—</dd></div>
+<div><dt>Stato del profilo</dt><dd data-profile-active>—</dd></div>
+<div><dt>Abilitazioni personali</dt><dd id="qualificationsSummary">Da caricare</dd></div>
+</dl>
+<p id="profileSummaryStatus" class="notice" role="status"></p>
+<button class="link" type="button" data-open="profile">Visualizza account ?</button>
 </section>
 </div>
 </section>
 
 <section id="view-services" aria-labelledby="servicesTitle" hidden>
-<div class="page-heading"><div><div class="eyebrow">Organizzazione della squadra</div><h1 id="servicesTitle" tabindex="-1">Servizi.</h1><p>Il calendario operativo, in un unico posto.</p></div></div>
-<div class="panel-empty">
-<div class="empty-symbol"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg></div>
-<h2>Il prossimo passo è collegare i dati.</h2>
-<p>L’autenticazione è separata dal calendario. Per visualizzare servizi reali dobbiamo definire la tabella Supabase, i campi necessari e le autorizzazioni di lettura e modifica.</p>
-<p>Finché questo collegamento non è pronto, non possiamo stabilire se ci siano servizi in programma.</p>
-<button class="primary" type="button" data-open="overview">Torna alla panoramica</button>
+<div class="heading">
+<div><div class="eyebrow">Organizzazione della squadra</div><h1 id="servicesTitle" tabindex="-1">Servizi.</h1><p>Il calendario operativo, in un unico posto.</p></div>
 </div>
+<div class="section-title">
+<h2>Calendario della squadra</h2>
+<button class="primary secondary" id="reloadServicesButton" type="button">Aggiorna servizi ?</button>
+</div>
+<p class="notice">Consulta i servizi visibili al tuo account. L’organizzazione e le modifiche sono gestite dal back-office.</p>
+<form class="filters" id="serviceFilters" role="search" aria-label="Filtra i servizi">
+<div><label for="serviceSearch">Cerca titolo, luogo o descrizione</label><input id="serviceSearch" type="search" placeholder="Es. presidio, formazione…" autocomplete="off"></div>
+<div><label for="servicePeriod">Periodo</label><select id="servicePeriod"><option value="upcoming">Da oggi</option><option value="past">Passati</option><option value="all">Tutti</option></select></div>
+<div><label for="serviceStatus">Stato</label><select id="serviceStatus"><option value="all">Tutti gli stati</option></select></div>
+</form>
+<div id="servicesMessage" class="message" role="status" aria-live="polite"></div>
+<div class="results-bar">
+<span id="servicesCount" role="status" aria-live="polite"></span>
+<button class="link" id="resetFiltersButton" type="button">Reimposta filtri</button>
+</div>
+<div id="servicesPanel" aria-busy="false">
+<ul id="servicesList" class="service-list" aria-label="Elenco servizi"></ul>
+<div id="servicesEmpty" class="empty" hidden></div>
+</div>
+<p class="notice">Gli orari sono riportati come registrati nel calendario. La disponibilità personale sarà integrata nel prossimo passaggio.</p>
 </section>
 
 <section id="view-availability" aria-labelledby="availabilityTitle" hidden>
-<div class="page-heading"><div><div class="eyebrow">Il valore del tuo tempo</div><h1 id="availabilityTitle" tabindex="-1">Disponibilità.</h1><p>Uno spazio per organizzare la tua partecipazione.</p></div></div>
-<div class="panel-empty">
-<div class="empty-symbol"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></div>
-<h2>Disponibilità condivise, non solo locali.</h2>
-<p>Questa funzione verrà collegata al database Supabase. Ogni disponibilità dovrà essere associata al volontario autenticato e protetta con regole RLS.</p>
-<p>In questa versione iniziale non vengono raccolte o salvate disponibilità: evitiamo che dati inseriti sembrino condivisi con il coordinatore senza esserlo realmente.</p>
-<button class="primary" type="button" data-open="overview">Torna alla panoramica</button>
-</div>
+<div class="heading"><div><div class="eyebrow">Il valore del tuo tempo</div><h1 id="availabilityTitle" tabindex="-1">Disponibilità.</h1><p>Uno spazio per organizzare la tua partecipazione.</p></div></div>
+<div class="empty">La gestione delle risposte in service_availability sarà integrata successivamente. Nessuna disponibilità viene raccolta o salvata in questa versione.</div>
+<button class="primary" type="button" data-open="services">Consulta i servizi</button>
 </section>
 
 <section id="view-profile" aria-labelledby="profileTitle" hidden>
-<div class="page-heading"><div><div class="eyebrow">Accesso personale</div><h1 id="profileTitle" tabindex="-1">Il mio account.</h1><p>I dati essenziali dell’utente verificato da Supabase.</p></div></div>
+<div class="heading"><div><div class="eyebrow">Accesso personale</div><h1 id="profileTitle" tabindex="-1">Il mio account.</h1><p>I tuoi dati e le competenze della squadra.</p></div></div>
 <div class="profile-layout">
-<dl class="data-list">
-<div><dt>Email dell’account</dt><dd data-user-email>—</dd></div>
+<div id="profilePanel" aria-busy="false">
+<div class="profile-head"><div class="avatar" id="profileInitials" aria-hidden="true">—</div><div><h2 data-profile-name>Profilo personale</h2><p data-user-email>—</p></div></div>
+<div id="profileMessage" class="message" role="status" aria-live="polite"></div>
+<button class="link" id="reloadProfileButton" type="button">Aggiorna profilo ?</button>
+<dl class="data profile-data">
+<div><dt>Nome</dt><dd id="profileNome">—</dd></div>
+<div><dt>Cognome</dt><dd id="profileCognome">—</dd></div>
+<div><dt>Telefono</dt><dd id="profileTelefono">—</dd></div>
+<div><dt>Ruolo</dt><dd data-profile-role>—</dd></div>
+<div><dt>Stato del profilo</dt><dd data-profile-active>—</dd></div>
+<div><dt>Profilo creato il</dt><dd id="profileCreatedAt">—</dd></div>
+</dl>
+<p class="notice">Dati in sola lettura. Per correggerli, contatta l’amministratore o il coordinatore.</p>
+</div>
+
+<section class="profile-section" id="qualificationsPanel" aria-labelledby="qualificationsTitle" aria-busy="false">
+<div class="section-title"><h2 id="qualificationsTitle">Le mie abilitazioni</h2><button class="link" id="reloadQualificationsButton" type="button">Aggiorna elenco ?</button></div>
+<p class="notice">Stato e scadenza sono gestiti manualmente dal back-office. Questa pagina non calcola né modifica automaticamente la validità.</p>
+<div id="qualificationsMessage" class="message" role="status" aria-live="polite"></div>
+<ul id="qualificationsList" class="qualification-list" aria-label="Abilitazioni personali"></ul>
+</section>
+
+<section class="profile-section" aria-labelledby="accessTitle">
+<h2 id="accessTitle">Dati dell’accesso</h2>
+<dl class="data">
+<div><dt>Email</dt><dd data-user-email>—</dd></div>
 <div><dt>Identificativo utente</dt><dd id="userId">—</dd></div>
 <div><dt>Account creato il</dt><dd id="createdAt">—</dd></div>
 </dl>
-<p class="notice">Il ruolo operativo e le autorizzazioni della squadra non sono ancora configurati. Essere autenticati non equivale automaticamente ad avere privilegi di coordinatore.</p>
-<p class="notice">Per recuperare la password, esci dall’account e seleziona “Hai dimenticato la password?” nella schermata di login.</p>
+<p class="notice">Il ruolo visualizzato non sostituisce le autorizzazioni del database. Su un dispositivo condiviso, usa “Esci” al termine delle attività.</p>
+</section>
 </div>
 </section>
 </main>
-
-<footer class="footer"><span>Presenza · Coordinamento volontari</span><span>Una squadra. Un obiettivo.</span></footer>
+<footer><span>Presenza · Coordinamento volontari</span><span>Una squadra. Un obiettivo.</span></footer>
 </div>
 </div>
 
 <script type="module">
-/*
-Inserisci gli stessi valori usati nel CONFIG di index.html.
-Nel login modifica appPath in "./app.html".
-La chiave pubblica può essere presente nel frontend.
-Le autorizzazioni sui dati devono essere applicate nel database con RLS.
-*/
 const CONFIG = {
   supabaseUrl: "https://eknasouqfxnjrxgukebe.supabase.co",
   supabasePublicKey: "sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q",
-  loginPath: "./index.html"
+  loginPath: "./index.html",
+  servicesTitleColumn: "title", // Cambia in "name" se questa è la colonna reale.
+  pageSize: 500
 };
 
 const $ = selector => document.querySelector(selector);
-let client = null;
-let initializing = false;
-let signingOut = false;
-let authSubscription = null;
+const views = {overview:"Panoramica",services:"Servizi",availability:"Disponibilità",profile:"Il mio account"};
+let client, user, subscription;
+let initializing = false, signingOut = false, generation = 0;
+const requests = {profile:0, qualifications:0, services:0};
+let services = [];
+let servicesLoaded = false;
 
-const views = {
-  overview: "Panoramica",
-  services: "Servizi",
-  availability: "Disponibilità",
-  profile: "Il mio account"
-};
-
-function showView(view, focus = true) {
-  if (!Object.hasOwn(views, view)) return;
-  Object.keys(views).forEach(key => {
-    $("#view-" + key).hidden = key !== view;
-  });
+function el(tag, className = "", text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function setAll(selector, text) {
+  document.querySelectorAll(selector).forEach(node => node.textContent = text);
+}
+function value(text, fallback = "Non disponibile") {
+  return typeof text === "string" && text.trim() ? text.trim() : fallback;
+}
+function dateObject(text) {
+  if (!text) return null;
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(text) ? text + "T00:00:00" : text);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+function formatDate(text, fallback = "Non registrata") {
+  const date = dateObject(text);
+  return date ? new Intl.DateTimeFormat("it-IT",{dateStyle:"long"}).format(date) : fallback;
+}
+function todayKey() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+}
+function message(id, text, state = "ready") {
+  const node = $("#" + id);
+  node.textContent = text;
+  node.dataset.state = state;
+  node.hidden = !text;
+}
+function badge(text, variant = "") { return el("span","badge " + variant,text); }
+function meta(list, label, text) {
+  const item = el("div");
+  item.append(el("dt","",label),el("dd","",text));
+  list.append(item);
+}
+function ticket(kind) {
+  const request = ++requests[kind], session = generation, id = user?.id;
+  return () => request === requests[kind] && session === generation && user?.id === id;
+}
+function showView(view) {
+  if (!Object.hasOwn(views,view)) return;
+  Object.keys(views).forEach(key => $("#view-"+key).hidden = key !== view);
   document.querySelectorAll("[data-view]").forEach(button => {
-    if (button.dataset.view === view) button.setAttribute("aria-current", "page");
+    if (button.dataset.view === view) button.setAttribute("aria-current","page");
     else button.removeAttribute("aria-current");
   });
   $("#breadcrumb").textContent = views[view];
   document.title = views[view] + " — Presenza";
-  if (focus) $("#view-" + view + " h1").focus({ preventScroll: true });
+  $("#view-"+view+" h1").focus({preventScroll:true});
 }
-
-document.querySelectorAll("[data-view], [data-open]").forEach(button => {
-  button.addEventListener("click", () => showView(button.dataset.view || button.dataset.open));
+document.querySelectorAll("[data-view],[data-open]").forEach(button => {
+  button.addEventListener("click",() => showView(button.dataset.view || button.dataset.open));
 });
-
-function showGate(title, text, setup = false) {
+function gate(title, text) {
   $("#app").hidden = true;
   $("#authGate").hidden = false;
   $("#gateTitle").textContent = title;
   $("#gateMessage").textContent = text;
-  $("#setupDetails").hidden = !setup;
   $("#gateActions").hidden = false;
 }
-
-function redirectToLogin() {
+function redirect() {
+  user = null; generation++;
   $("#app").hidden = true;
-  $("#authGate").hidden = false;
-  $("#gateTitle").textContent = "Ritorno all’accesso.";
-  $("#gateMessage").textContent = "La sessione non è attiva. Ti riportiamo alla pagina di login.";
-  const target = new URL(CONFIG.loginPath, location.href);
+  const target = new URL(CONFIG.loginPath,location.href);
   if (target.origin !== location.origin || target.pathname === location.pathname) {
-    showGate("Percorso da correggere.", "La pagina di login deve essere distinta da app.html e appartenere allo stesso sito.");
+    gate("Percorso da correggere.","Il login deve appartenere allo stesso sito ed essere distinto da app.html.");
     return;
   }
   location.replace(target.href);
 }
 
-function renderUser(user) {
-  document.querySelectorAll("[data-user-email]").forEach(element => {
-    element.textContent = user.email || "Email non disponibile";
-  });
-  $("#userId").textContent = user.id;
-  const created = new Date(user.created_at);
-  $("#createdAt").textContent = Number.isNaN(created.getTime())
-    ? "Non disponibile"
-    : new Intl.DateTimeFormat("it-IT", { dateStyle: "long" }).format(created);
-  const now = new Date();
-  $("#today").dateTime = now.toISOString();
-  $("#today").textContent = new Intl.DateTimeFormat("it-IT", {
-    weekday: "long", day: "numeric", month: "long", year: "numeric"
-  }).format(now);
-  $("#authGate").hidden = true;
-  $("#app").hidden = false;
+async function loadProfile() {
+  if (!user || signingOut) return;
+  const current = ticket("profile");
+  $("#reloadProfileButton").disabled = true;
+  $("#profilePanel").setAttribute("aria-busy","true");
+  message("profileMessage","Caricamento del profilo…","loading");
+  setAll("[data-profile-name]","Non disponibile");
+  setAll("[data-profile-role]","Non disponibile");
+  setAll("[data-profile-active]","Non disponibile");
+  ["profileNome","profileCognome","profileTelefono","profileCreatedAt"].forEach(id => $("#"+id).textContent = "Non disponibile");
+  $("#profileInitials").textContent = "—";
+  $("#overviewTitle").textContent = "Bentornato in squadra.";
+  try {
+    const {data,error} = await client.from("profiles")
+      .select("id,nome,cognome,telefono,ruolo,attivo,created_at").eq("id",user.id).maybeSingle();
+    if (!current()) return;
+    if (error) throw error;
+    if (!data) {
+      message("profileMessage","Profilo assente o non visibile con i permessi attuali. Contatta il coordinatore.","warning");
+      $("#profileSummaryStatus").textContent = "Profilo non disponibile.";
+      return;
+    }
+    const nome = value(data.nome,""), cognome = value(data.cognome,"");
+    setAll("[data-profile-name]",[nome,cognome].filter(Boolean).join(" ") || "Nome non inserito");
+    setAll("[data-profile-role]",value(data.ruolo,"Non assegnato"));
+    $("#profileNome").textContent = nome || "Non inserito";
+    $("#profileCognome").textContent = cognome || "Non inserito";
+    $("#profileTelefono").textContent = value(data.telefono,"Non inserito");
+    $("#profileCreatedAt").textContent = formatDate(data.created_at);
+    $("#profileInitials").textContent = [nome,cognome].filter(Boolean).map(s=>Array.from(s)[0]).join("").toUpperCase() || "—";
+    if (nome) $("#overviewTitle").textContent = `Ciao, ${nome}.`;
+    document.querySelectorAll("[data-profile-active]").forEach(node => {
+      node.replaceChildren(typeof data.attivo === "boolean"
+        ? badge(data.attivo ? "Attivo":"Non attivo",data.attivo ? "":"suspended")
+        : document.createTextNode("Non specificato"));
+    });
+    message("profileMessage",data.attivo === false ? "Profilo non attivo. Contatta il coordinatore per informazioni." : "", "warning");
+    $("#profileSummaryStatus").textContent = "Profilo caricato dal database.";
+  } catch {
+    if (current()) {
+      message("profileMessage","Lettura del profilo non riuscita. Riprova o chiedi di verificare i permessi RLS.","error");
+      $("#profileSummaryStatus").textContent = "Lettura del profilo non riuscita.";
+    }
+  } finally {
+    if (current()) {
+      $("#reloadProfileButton").disabled = false;
+      $("#profilePanel").setAttribute("aria-busy","false");
+    }
+  }
 }
+
+async function loadQualifications() {
+  if (!user || signingOut) return;
+  const current = ticket("qualifications");
+  $("#reloadQualificationsButton").disabled = true;
+  $("#qualificationsPanel").setAttribute("aria-busy","true");
+  $("#qualificationsList").replaceChildren();
+  $("#qualificationsSummary").textContent = "Caricamento…";
+  message("qualificationsMessage","Caricamento delle abilitazioni…","loading");
+  try {
+    const {data,error} = await client.from("volunteer_qualifications").select(`
+      id,issued_at,expires_at,status,note,verified_by,verified_at,
+      qualification:qualifications(id,name,description,requires_expiration,active)
+    `).eq("volunteer_id",user.id);
+    if (!current()) return;
+    if (error) throw error;
+    const records = data || [];
+    const fragment = document.createDocumentFragment();
+    const statuses = {valid:["Valida",""],expired:["Scaduta","expired"],suspended:["Sospesa","suspended"]};
+    let unavailable = 0;
+    records.sort((a,b)=>value(a.qualification?.name,"").localeCompare(value(b.qualification?.name,""),"it"));
+    records.forEach(record => {
+      const q = Array.isArray(record.qualification) ? record.qualification[0] : record.qualification;
+      if (!q) unavailable++;
+      const item = el("li","qualification"), article = el("article");
+      const head = el("div","service-header"), badges = el("div");
+      const status = statuses[record.status] || ["Stato non riconosciuto","neutral"];
+      badges.append(badge(...status));
+      if (q?.active === false) badges.append(document.createTextNode(" "),badge("Catalogo non attivo","neutral"));
+      head.append(el("h3","",value(q?.name,"Dettaglio abilitazione non disponibile")),badges);
+      article.append(head);
+      if (q?.description) article.append(el("p","description",q.description));
+      const details = el("dl","qualification-meta");
+      meta(details,"Conseguimento",formatDate(record.issued_at));
+      meta(details,"Scadenza registrata",record.expires_at ? formatDate(record.expires_at) : q?.requires_expiration === false ? "Non prevista":"Non registrata");
+      meta(details,"Data di verifica",formatDate(record.verified_at));
+      meta(details,"Riferimento verificatore",record.verified_by ? "Registrato nel back-office":"Non registrato");
+      article.append(details);
+      if (record.note) article.append(el("p","description","Note: "+record.note));
+      item.append(article); fragment.append(item);
+    });
+    $("#qualificationsList").append(fragment);
+    $("#qualificationsSummary").textContent = records.length ? `${records.length} abilitazioni visibili` : "Nessuna abilitazione visibile";
+    message("qualificationsMessage",!records.length
+      ? "Non risultano abilitazioni visibili. Se ne possiedi, chiedi di verificare associazioni e permessi."
+      : unavailable ? "Alcuni dettagli del catalogo non sono visibili. Contatta il coordinatore."
+      : `${records.length} abilitazioni caricate. Gli stati sono quelli registrati manualmente.`,
+      unavailable ? "warning":"ready");
+  } catch {
+    if (current()) {
+      $("#qualificationsSummary").textContent = "Lettura non riuscita";
+      message("qualificationsMessage","Impossibile leggere le abilitazioni. Verificare campi, relazione con qualifications e permessi SELECT/RLS.","error");
+    }
+  } finally {
+    if (current()) {
+      $("#reloadQualificationsButton").disabled = false;
+      $("#qualificationsPanel").setAttribute("aria-busy","false");
+    }
+  }
+}
+
+const statusInfo = {
+  programmato:["Programmato",""], planned:["Programmato",""],
+  in_corso:["In corso","ongoing"], ongoing:["In corso","ongoing"],
+  completato:["Completato","completed"], completed:["Completato","completed"],
+  annullato:["Annullato","cancelled"], cancelled:["Annullato","cancelled"]
+};
+function serviceStatus(record) {
+  const key = value(record.status,"").toLowerCase();
+  return statusInfo[key] || [value(record.status,"Non specificato"),"neutral"];
+}
+function closed(record) {
+  return ["annullato","cancelled","completato","completed"].includes(value(record.status,"").toLowerCase());
+}
+function serviceSort(a,b) {
+  return value(a.service_date,"9999").localeCompare(value(b.service_date,"9999")) ||
+    value(a.start_time,"99").localeCompare(value(b.start_time,"99")) ||
+    value(a.id,"").localeCompare(value(b.id,""));
+}
+function renderService(record, compact = false) {
+  const item = el("li","service"), date = dateObject(record.service_date);
+  const dateBlock = el("div","service-date");
+  if (date) {
+    dateBlock.append(
+      el("strong","",String(date.getDate()).padStart(2,"0")),
+      document.createTextNode(new Intl.DateTimeFormat("it-IT",{month:"short",year:"numeric"}).format(date))
+    );
+  } else dateBlock.textContent = "Data non disponibile";
+  const article = el("article"), header = el("div","service-header");
+  header.append(el("h3","",value(record.title,"Servizio senza titolo")),badge(...serviceStatus(record)));
+  article.append(header);
+  const info = el("div","service-meta");
+  const start = record.start_time ? String(record.start_time).slice(0,5) : "";
+  const end = record.end_time ? String(record.end_time).slice(0,5) : "";
+  info.append(
+    el("span","",start && end ? `${start} – ${end}` : start ? `Dalle ${start}` : end ? `Fino alle ${end}` : "Orario non indicato"),
+    el("span","",value(record.location,"Luogo non indicato"))
+  );
+  article.append(info);
+  if (compact) {
+    const button = el("button","link","Apri nel calendario ?");
+    button.type = "button";
+    button.addEventListener("click",()=>{
+      $("#servicePeriod").value = "all";
+      $("#serviceStatus").value = "all";
+      $("#serviceSearch").value = "";
+      renderServices();
+      showView("services");
+      const target = Array.from($("#servicesList").children).find(node => node.dataset.id === String(record.id));
+      if (target) {
+        const details = target.querySelector("details");
+        if (details) details.open = true;
+        target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto":"smooth",block:"start"});
+      }
+    });
+    article.append(button);
+  } else {
+    const details = el("details");
+    details.append(el("summary","","Informazioni operative"));
+    details.append(el("p","description",value(record.description,"Nessuna descrizione registrata.")));
+    const audit = el("dl","qualification-meta");
+    meta(audit,"Creato il",formatDate(record.created_at));
+    meta(audit,"Ultimo aggiornamento",formatDate(record.updated_at));
+    details.append(audit); article.append(details);
+  }
+  item.dataset.id = record.id;
+  item.append(dateBlock,article);
+  return item;
+}
+
+function populateStatuses() {
+  const select = $("#serviceStatus"), selected = select.value;
+  select.replaceChildren(new Option("Tutti gli stati","all"));
+  const keys = [...new Set(services.map(s=>value(s.status,"")).filter(Boolean))];
+  keys.sort((a,b)=>a.localeCompare(b,"it")).forEach(key => {
+    select.add(new Option(statusInfo[key.toLowerCase()]?.[0] || key,key));
+  });
+  select.value = keys.includes(selected) ? selected : "all";
+}
+
+function renderServices() {
+  if (!servicesLoaded) return;
+  const search = $("#serviceSearch").value.trim().toLocaleLowerCase("it");
+  const period = $("#servicePeriod").value, status = $("#serviceStatus").value;
+  const today = todayKey();
+  const filtered = services.filter(record => {
+    const date = record.service_date;
+    if (period === "upcoming" && (!date || date < today)) return false;
+    if (period === "past" && (!date || date >= today)) return false;
+    if (status !== "all" && record.status !== status) return false;
+    return !search || [record.title,record.location,record.description].some(text =>
+      value(text,"").toLocaleLowerCase("it").includes(search));
+  }).sort((a,b)=>period === "past" ? -serviceSort(a,b) : serviceSort(a,b));
+  $("#servicesList").replaceChildren(...filtered.map(record=>renderService(record)));
+  $("#servicesCount").textContent = `${filtered.length} ${filtered.length === 1 ? "servizio visibile":"servizi visibili"} su ${services.length} caricati`;
+  $("#servicesEmpty").hidden = filtered.length > 0;
+  $("#servicesEmpty").textContent = services.length
+    ? "Nessun servizio corrisponde ai filtri. Prova a cambiare periodo o ricerca."
+    : "Non risultano servizi visibili al tuo account. L’elenco vuoto può dipendere anche dalle autorizzazioni di lettura.";
+}
+
+function renderUpcoming() {
+  const upcoming = services.filter(record => record.service_date >= todayKey() && !closed(record))
+    .sort(serviceSort).slice(0,3);
+  $("#upcomingList").replaceChildren(...upcoming.map(record=>renderService(record,true)));
+  message("upcomingMessage",upcoming.length ? "" :
+    "Non risultano prossimi servizi programmati o in corso tra quelli visibili al tuo account.");
+}
+
+async function loadServices() {
+  if (!user || signingOut) return;
+  const current = ticket("services");
+  servicesLoaded = false;
+  services = [];
+  $("#reloadServicesButton").disabled = true;
+  $("#servicesPanel").setAttribute("aria-busy","true");
+  $("#servicesList").replaceChildren();
+  $("#upcomingList").replaceChildren();
+  $("#servicesEmpty").hidden = true;
+  $("#servicesCount").textContent = "";
+  message("servicesMessage","Caricamento del calendario…","loading");
+  message("upcomingMessage","Caricamento dei prossimi servizi…","loading");
+  try {
+    if (!["title","name"].includes(CONFIG.servicesTitleColumn)) throw new Error("Colonna titolo non valida");
+    const title = CONFIG.servicesTitleColumn === "name" ? "title:name" : "title";
+    const columns = `id,${title},description,service_date,start_time,end_time,location,status,created_by,created_at,updated_at`;
+    let all = [], offset = 0;
+    // Paginazione per evitare il limite predefinito dei risultati Supabase.
+    while (true) {
+      const {data,error} = await client.from("services").select(columns)
+        .order("service_date",{ascending:true,nullsFirst:false})
+        .order("start_time",{ascending:true,nullsFirst:false})
+        .order("id",{ascending:true})
+        .range(offset,offset + CONFIG.pageSize - 1);
+      if (!current()) return;
+      if (error) throw error;
+      const page = data || [];
+      all.push(...page);
+      if (page.length < CONFIG.pageSize) break;
+      offset += page.length;
+    }
+    services = all;
+    servicesLoaded = true;
+    populateStatuses();
+    renderServices();
+    renderUpcoming();
+    message("servicesMessage",`Calendario aggiornato alle ${new Intl.DateTimeFormat("it-IT",{hour:"2-digit",minute:"2-digit"}).format(new Date())}.`);
+  } catch (error) {
+    if (current()) {
+      console.error("Lettura servizi:",error?.code || error?.message);
+      message("servicesMessage","Impossibile caricare i servizi. Riprova; se il problema persiste, verifica i permessi SELECT/RLS e il nome della colonna del titolo nel CONFIG: title oppure name.","error");
+      message("upcomingMessage","Il calendario non è disponibile. Non possiamo stabilire se ci siano servizi in programma.","error");
+    }
+  } finally {
+    if (current()) {
+      $("#reloadServicesButton").disabled = false;
+      $("#servicesPanel").setAttribute("aria-busy","false");
+    }
+  }
+}
+
+$("#serviceFilters").addEventListener("submit",event=>event.preventDefault());
+$("#serviceSearch").addEventListener("input",renderServices);
+$("#servicePeriod").addEventListener("change",renderServices);
+$("#serviceStatus").addEventListener("change",renderServices);
+$("#resetFiltersButton").addEventListener("click",()=>{
+  $("#serviceSearch").value = "";
+  $("#servicePeriod").value = "upcoming";
+  $("#serviceStatus").value = "all";
+  renderServices();
+});
+$("#reloadServicesButton").addEventListener("click",loadServices);
+$("#reloadProfileButton").addEventListener("click",loadProfile);
+$("#reloadQualificationsButton").addEventListener("click",loadQualifications);
 
 async function initialize() {
   if (initializing) return;
   initializing = true;
-  $("#retryButton").disabled = true;
+  generation++;
+  user = null;
+  $("#app").hidden = true;
+  $("#authGate").hidden = false;
   $("#gateActions").hidden = true;
+  $("#retryButton").disabled = true;
   $("#gateTitle").textContent = "Verifica dell’accesso.";
   $("#gateMessage").textContent = "Stiamo verificando la tua sessione.";
-
   try {
-    if (!["http:", "https:"].includes(location.protocol)) {
-      showGate("Apri il progetto con un server.", "Usa Live Server in Visual Studio Code oppure pubblica il sito su HTTPS. L’apertura diretta con file:// non è supportata.", true);
-      return;
-    }
-    const configured = CONFIG.supabaseUrl.startsWith("https://") &&
-      CONFIG.supabasePublicKey.trim() &&
-      !CONFIG.supabasePublicKey.startsWith("INSERISCI");
-    if (!configured) {
-      showGate("Colleghiamo lo spazio operativo.", "La pagina è pronta, ma mancano URL e chiave pubblica del progetto Supabase. Nessun accesso viene simulato.", true);
-      return;
-    }
-
+    if (!["http:","https:"].includes(location.protocol)) throw new Error("Apri il sito con un server HTTP locale o HTTPS, non con file://.");
     if (!client) {
-      const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
-      client = createClient(CONFIG.supabaseUrl, CONFIG.supabasePublicKey, {
-        auth: {
-          persistSession: true,
-          autoRefreshToken: true,
-          detectSessionInUrl: false
+      const {createClient} = await import("https://esm.sh/@supabase/supabase-js@2");
+      client = createClient(CONFIG.supabaseUrl,CONFIG.supabasePublicKey,{
+        auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}
+      });
+    }
+    if (!subscription) {
+      const {data} = client.auth.onAuthStateChange((event,session)=>{
+        if (event === "SIGNED_OUT" && !signingOut) redirect();
+        if (event === "SIGNED_IN" && user && session?.user.id !== user.id) {
+          user = null; generation++; $("#app").hidden = true;
+          setTimeout(initialize,0);
         }
       });
-      const { data } = client.auth.onAuthStateChange(event => {
-        if (event === "SIGNED_OUT" && !signingOut) redirectToLogin();
-      });
-      authSubscription = data.subscription;
+      subscription = data.subscription;
     }
-
-    const { data: sessionData, error: sessionError } = await client.auth.getSession();
+    const {data:session,error:sessionError} = await client.auth.getSession();
     if (sessionError) throw sessionError;
-    if (!sessionData.session) {
-      redirectToLogin();
-      return;
-    }
-
-    // getUser verifica l'utente presso Supabase, non soltanto nel browser.
-    const { data, error } = await client.auth.getUser();
+    if (!session.session) { redirect(); return; }
+    const {data,error} = await client.auth.getUser();
     if (error) {
-      if (error.status === 401 || error.status === 403) {
-        redirectToLogin();
-        return;
-      }
+      if ([401,403].includes(error.status)) { redirect(); return; }
       throw error;
     }
-    if (!data.user) {
-      redirectToLogin();
-      return;
-    }
-    renderUser(data.user);
+    if (!data.user) { redirect(); return; }
+    user = data.user;
+    setAll("[data-user-email]",user.email || "Email non disponibile");
+    $("#userId").textContent = user.id;
+    $("#createdAt").textContent = formatDate(user.created_at);
+    $("#today").dateTime = todayKey();
+    $("#today").textContent = new Intl.DateTimeFormat("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+    $("#authGate").hidden = true;
+    $("#app").hidden = false;
+    await Promise.all([loadProfile(),loadQualifications(),loadServices()]);
   } catch {
-    showGate("Verifica non riuscita.", "Controlla la connessione e i valori del CONFIG. Non mostriamo l’area operativa finché l’utente non è verificato.");
+    gate("Verifica non riuscita.","Controlla connessione, configurazione Supabase e apertura tramite server HTTP/HTTPS. L’area operativa resta nascosta finché l’utente non è verificato.");
   } finally {
     initializing = false;
     $("#retryButton").disabled = false;
   }
 }
 
-$("#retryButton").addEventListener("click", initialize);
-
-$("#logoutButton").addEventListener("click", async () => {
+$("#retryButton").addEventListener("click",initialize);
+$("#logoutButton").addEventListener("click",async()=>{
   if (!client || signingOut) return;
   signingOut = true;
-  const button = $("#logoutButton");
-  button.disabled = true;
-  button.querySelector("span").textContent = "Uscita…";
-  $("#sessionMessage").hidden = true;
+  $("#logoutButton").disabled = true;
+  $("#logoutButton").textContent = "Uscita…";
+  message("sessionMessage","");
   try {
-    // Chiude la sessione su questo browser, senza disconnettere altri dispositivi.
-    const { error } = await client.auth.signOut({ scope: "local" });
+    const {error} = await client.auth.signOut({scope:"local"});
     if (error) throw error;
-    redirectToLogin();
+    redirect();
   } catch {
-    $("#sessionMessage").textContent = "L’uscita non è riuscita. Verifica la connessione e riprova prima di lasciare il dispositivo.";
-    $("#sessionMessage").hidden = false;
+    message("sessionMessage","Uscita non riuscita. Riprova prima di lasciare il dispositivo.","error");
   } finally {
     signingOut = false;
-    button.disabled = false;
-    button.querySelector("span").textContent = "Esci";
+    $("#logoutButton").disabled = false;
+    $("#logoutButton").textContent = "Esci";
   }
 });
-
-window.addEventListener("pagehide", () => {
-  authSubscription?.unsubscribe();
+window.addEventListener("pagehide",()=>{
+  generation++;
+  subscription?.unsubscribe();
+  subscription = null;
 });
-
+window.addEventListener("pageshow",event=>{if(event.persisted) initialize();});
 initialize();
 </script>
 </body>
