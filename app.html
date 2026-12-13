@@ -707,21 +707,29 @@ async function initialize() {
     $("#userId").textContent = user.id;
     $("#createdAt").textContent = formatDate(user.created_at);
     $("#today").dateTime = todayKey();
-    $("#today").textContent = new Intl.DateTimeFormat("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+    $("#today").textContent = new Intl.DateTimeFormat("it-IT",{
+      weekday:"long",
+      day:"numeric",
+      month:"long",
+      year:"numeric"
+    }).format(new Date());
+
     $("#authGate").hidden = true;
     $("#app").hidden = false;
-    await Promise.all([loadProfile(),loadQualifications(),loadServices()]);
-  } catch {
-      } catch (error) {
-    console.error("Errore durante initialize():", error);
+    await Promise.all([
+      loadProfile(),
+      loadQualifications(),
+      loadServices()
+    ]);
 
-} catch (error) {
-  console.error("Errore durante la verifica della sessione:", error);
+  } catch (error) {
+    console.error("Errore durante la verifica della sessione:", error);
 
-  gate(
-    "Verifica non riuscita.",
-    "Errore: " + (error?.message || String(error))
-  );
+    gate(
+      "Verifica non riuscita.",
+      "Errore: " + (error?.message || String(error))
+    );
+
   } finally {
     initializing = false;
     $("#retryButton").disabled = false;
