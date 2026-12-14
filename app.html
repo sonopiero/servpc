@@ -371,39 +371,59 @@ function redirect() {
 
 async function loadProfile() {
   if (!user || signingOut) return;
+
   const current = ticket("profile");
+
   $("#reloadProfileButton").disabled = true;
-  $("#profilePanel").setAttribute("aria-busy","true");
-  message("profileMessage","Caricamento del profilo…","loading");
+  $("#profilePanel").setAttribute("aria-busy", "true");
+
+  message(
+    "profileMessage",
+    "Caricamento del profilo…",
+    "loading"
+  );
+
   setAll("[data-profile-name]", "Non disponibile");
   setAll("[data-profile-role]", "Non assegnato");
   setAll("[data-profile-active]", "Non disponibile");
 
-  ["profileNome", "profileCognome", "profileTelefono", "profileCreatedAt"].forEach(id => {
-    $("#" + id).textContent = "Non disponibile";
-  });
+  ["profileNome", "profileCognome", "profileTelefono", "profileCreatedAt"]
+    .forEach(id => {
+      $("#" + id).textContent = "Non disponibile";
+    });
 
   $("#profileInitials").textContent = "";
   $("#overviewTitle").textContent = "Bentornato in squadra.";
 
   try {
-   const { data, error } = await client
-  .from("profiles")
-  .select("id,first_name,last_name,phone,role,active,created_at")
-  .eq("id", user.id)
-  .maybeSingle();
+    // codice della query e gestione profilo
 
+  const { data, error } = await client
+    .from("profiles")
+    .select("id,first_name,last_name,phone,role,active,created_at")
+    .eq("id", user.id)
+    .maybeSingle();
 
+  if (!current()) return;
 
-    if (!current()) return;
-    if (error) throw error;
-    if (!data) {
-      message("profileMessage","Profilo assente o non visibile con i permessi attuali. Contatta il coordinatore.","warning");
-      $("#profileSummaryStatus").textContent = "Profilo non disponibile.";
-      return;
-    }
-const nome = value(data.first_name, "");
-const cognome = value(data.last_name, "");
+  if (error) {
+    console.error("ERRORE LETTURA PROFILO:", error);
+    alert("Errore profilo: " + (error.message || "errore sconosciuto"));
+    return;
+  }
+
+  if (!data) {
+    message(
+      "profileMessage",
+      "Profilo assente o non visibile con i permessi attuali. Contatta il coordinatore.",
+      "warning"
+    );
+    $("#profileSummaryStatus").textContent = "Profilo non disponibile.";
+    return;
+  }
+
+  const nome = value(data.first_name, "");
+  const cognome = value(data.last_name, "");
 
     setAll("[data-profile-name]",[nome,cognome].filter(Boolean).join(" ") || "Nome non inserito");
     setAll("[data-profile-role]",value(data.role,"Non assegnato"));
