@@ -404,6 +404,10 @@ async function loadProfile() {
     .eq("id", user.id)
     .maybeSingle();
 
+  console.log("UTENTE AUTENTICATO:", user.id);
+  console.log("DATI PROFILO:", data);
+  console.log("ERRORE PROFILO:", error);
+
   if (!current()) return;
 
   if (error) {
