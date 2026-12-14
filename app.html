@@ -402,8 +402,8 @@ async function loadProfile() {
       $("#profileSummaryStatus").textContent = "Profilo non disponibile.";
       return;
     }
-    const nome = value(data.first_name,"");
-const cognome = value(data.last_name,"");
+const nome = value(data.nome, "");
+const cognome = value(data.cognome, "");
 
     setAll("[data-profile-name]",[nome,cognome].filter(Boolean).join(" ") || "Nome non inserito");
     setAll("[data-profile-role]",value(data.role,"Non assegnato"));
