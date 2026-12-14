@@ -375,17 +375,23 @@ async function loadProfile() {
   $("#reloadProfileButton").disabled = true;
   $("#profilePanel").setAttribute("aria-busy","true");
   message("profileMessage","Caricamento del profilo…","loading");
-  setAll("[data-profile-name]","Non disponibile");
-  setAll("[data-profile-role]",value(data.role,"Non assegnato"));
-  setAll("[data-profile-active]","Non disponibile");
-  ["profileNome","profileCognome","profileTelefono","profileCreatedAt"].forEach(id => $("#"+id).textContent = "Non disponibile");
-  $("#profileInitials").textContent = "—";
+  setAll("[data-profile-name]", "Non disponibile");
+  setAll("[data-profile-role]", "Non assegnato");
+  setAll("[data-profile-active]", "Non disponibile");
+
+  ["profileNome", "profileCognome", "profileTelefono", "profileCreatedAt"].forEach(id => {
+    $("#" + id).textContent = "Non disponibile";
+  });
+
+  $("#profileInitials").textContent = "";
   $("#overviewTitle").textContent = "Bentornato in squadra.";
+
   try {
- const {data,error} = await client.from("profiles")
-  .select("id,nome:first_name,cognome:last_name,telefono:phone,ruolo:role,attivo:active,created_at")
-  .eq("id", user.id)
-  .maybeSingle();
+    const { data, error } = await client
+      .from("profiles")
+      .select("id,nome:first_name,cognome:last_name,telefono:phone,ruolo:role,attivo:active,created_at")
+      .eq("id", user.id)
+      .maybeSingle();
 
 
 
