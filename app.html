@@ -1,813 +1,571 @@
 <!DOCTYPE html>
+<!-- FILE: app.html — salva questo file accanto a index.html -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#183a3b">
 <title>Spazio operativo — Presenza</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#183a3b;--muted:#617570;--paper:#f5f6f2;--line:#dce4dc;--orange:#ad4b22;--peach:#ed976c;--sage:#b8d0bd}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;color:var(--ink);background:var(--paper);font-family:"DM Sans",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
 h1,h2,h3,.brand{font-family:"Manrope",sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.55;cursor:wait}
-a{color:inherit}
-button,a,input,select{outline-offset:4px}
-:focus-visible{outline:3px solid var(--orange)}
-button{transition:background .2s,transform .2s}
-button:active{transform:scale(.98)}
-.brand{display:flex;align-items:center;gap:9px;font-size:27px;font-weight:800;letter-spacing:-1px}
-.brand b{color:var(--peach)}
+button,input,select{font:inherit}button{cursor:pointer;transition:background .2s,transform .2s}button:active{transform:scale(.98)}button:disabled{opacity:.55;cursor:wait}
+a{color:inherit}:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.brand{display:flex;align-items:center;gap:9px;font-size:27px;font-weight:800;letter-spacing:-1px}.brand b{color:var(--peach)}
 .shield{display:grid;place-items:center;width:32px;height:36px;background:var(--peach);color:var(--ink);clip-path:polygon(50% 0,100% 20%,90% 74%,50% 100%,10% 74%,0 20%)}
-.gate{min-height:100svh;display:grid;place-items:center;padding:28px}
-.gate>div{max-width:540px}
-.gate h1{font-size:38px;letter-spacing:-1.5px;margin-top:40px}
-p{line-height:1.8}
-.gate p,.notice{color:var(--muted);font-size:13px}
-.primary{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:white;border:0;border-radius:7px;padding:12px 18px;font-weight:700;font-size:12px;text-decoration:none}
-.primary:hover{background:#2c5553;transform:translateY(-2px)}
-.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.secondary:hover{background:#e4eae1}
+.gate{min-height:100svh;display:grid;place-items:center;padding:28px}.gate>div{max-width:540px}.gate h1{font-size:38px}
+p{line-height:1.8}.notice,.gate p{font-size:13px;color:var(--muted)}
+.primary{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:white;border:0;border-radius:7px;padding:12px 18px;font-size:12px;font-weight:700;text-decoration:none}.primary:hover{background:#2c5553;transform:translateY(-2px)}
+.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}.secondary:hover{background:#e4eae1}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-.sidebar{background:var(--ink);color:white;padding:25px 24px}
-.brand-sub{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#bbd0c7;margin:12px 0 26px}
-nav{display:flex;gap:8px;overflow:auto}
-nav button{background:transparent;border:0;color:#c2d4cd;white-space:nowrap;text-align:left;padding:13px 15px;border-radius:7px;font-size:13px}
-nav button:hover,nav button[aria-current]{background:#ffffff12;color:white}
-.sidebar-bottom{display:none}
-.workspace{min-width:0;padding:0 24px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 0;border-bottom:1px solid var(--line)}
-.breadcrumb{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.content{max-width:1180px;margin:auto}
-.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:36px 0 28px}
+.sidebar{background:var(--ink);color:white;padding:25px 24px}.brand-sub{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#bbd0c7;margin:12px 0 26px}
+nav{display:flex;gap:8px;overflow:auto}nav button{background:transparent;border:0;color:#c2d4cd;white-space:nowrap;text-align:left;padding:13px 15px;border-radius:7px;font-size:13px}nav button:hover,nav button[aria-current]{background:#ffffff12;color:white}
+.sidebar-bottom{display:none}.workspace{min-width:0;padding:0 24px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0;border-bottom:1px solid var(--line)}.breadcrumb{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.content{max-width:1180px;margin:auto}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:36px 0 28px}
 .eyebrow{font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--orange)}
-h1{font-size:clamp(30px,4vw,46px);line-height:1.15;letter-spacing:-1.7px;margin:12px 0 10px;overflow-wrap:anywhere}
-.heading p{font-size:14px;color:var(--muted);margin:0}
-.today{display:none;max-width:170px;text-align:right;font-size:12px;color:var(--muted)}
-.hero{position:relative;overflow:hidden;padding:36px;background:var(--ink);color:white;min-height:245px}
-.hero::after{content:"";position:absolute;width:420px;height:420px;right:-170px;bottom:-290px;border-radius:50%;background:repeating-radial-gradient(ellipse,transparent 0 22px,#b8d0bd55 23px 24px)}
-.hero .eyebrow{color:var(--peach)}
-.hero h2{font-size:clamp(28px,3.2vw,39px);line-height:1.15;letter-spacing:-1.2px;margin:16px 0}
-.hero h2 span{color:var(--sage)}
-.hero p{max-width:370px;color:#c2d4cd;font-size:13px}
-.overview{display:grid;gap:30px;margin-top:36px}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.section-title h2{font-size:20px;letter-spacing:-.5px;margin:0}
-.link{border:0;padding:0;background:transparent;color:var(--orange);font-size:12px;font-weight:700}
-.link:hover{text-decoration:underline;text-underline-offset:4px}
-.message{padding:15px 18px;background:#eaf0e6;border:1px solid var(--line);border-radius:7px;font-size:13px;line-height:1.8;margin:18px 0}
-.message[data-state="error"],.message[data-state="warning"]{background:#fff0e7;border-color:#edcfba;color:#85431f}
-dl{margin:0}
-.data div{padding:18px 0;border-bottom:1px solid var(--line)}
-dt{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:7px}
-dd{font-size:13px;line-height:1.8;margin:0;overflow-wrap:anywhere}
-.account-summary{border-top:1px solid var(--line);padding-top:24px}
-.account-summary h2{font-size:20px;margin:0}
-.badge{display:inline-flex;border-radius:30px;padding:4px 10px;background:#e3ecdf;color:#28573e;font-size:11px;font-weight:700;white-space:nowrap}
-.badge.cancelled,.badge.expired{background:#f5e2df;color:#913d35}
-.badge.ongoing,.badge.suspended{background:#f8e7d9;color:#85431f}
-.badge.completed,.badge.neutral{background:#e7eae5;color:#53635c}
-.filters{display:grid;gap:16px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-label{display:block;font-size:11px;font-weight:700;margin-bottom:8px}
-input,select{width:100%;border:1px solid #cbd6cb;border-radius:6px;background:white;color:var(--ink);padding:11px 12px;min-height:44px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.15;letter-spacing:-1.7px;margin:12px 0 10px;overflow-wrap:anywhere}.heading p{font-size:14px;color:var(--muted);margin:0}.today{display:none;max-width:170px;text-align:right;font-size:12px;color:var(--muted)}
+.hero{position:relative;overflow:hidden;padding:36px;background:var(--ink);color:white;min-height:245px}.hero:after{content:"";position:absolute;width:420px;height:420px;right:-170px;bottom:-290px;border-radius:50%;background:repeating-radial-gradient(ellipse,transparent 0 22px,#b8d0bd55 23px 24px);pointer-events:none}
+.hero .eyebrow{color:var(--peach)}.hero h2{font-size:clamp(28px,3.2vw,39px);line-height:1.15;letter-spacing:-1.2px;margin:16px 0}.hero h2 span{color:var(--sage)}.hero p{max-width:370px;color:#c2d4cd;font-size:13px}
+.overview{display:grid;gap:30px;margin-top:36px}.section-title,.service-header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.section-title{margin-bottom:20px}.section-title h2{font-size:20px;letter-spacing:-.5px;margin:0}
+.link{border:0;padding:0;background:transparent;color:var(--orange);font-size:12px;font-weight:700}.link:hover{text-decoration:underline;text-underline-offset:4px}
+.message{padding:15px 18px;background:#eaf0e6;border:1px solid var(--line);border-radius:7px;font-size:13px;line-height:1.8;margin:18px 0;overflow-wrap:anywhere}.message[data-state=error],.message[data-state=warning]{background:#fff0e7;border-color:#edcfba;color:#85431f}
+dl{margin:0}.data div{padding:18px 0;border-bottom:1px solid var(--line)}dt{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:7px}dd{font-size:13px;line-height:1.8;margin:0;overflow-wrap:anywhere}
+.account-summary{border-top:1px solid var(--line);padding-top:24px}.account-summary h2{font-size:20px;margin:0}
+.badge{display:inline-flex;border-radius:30px;padding:4px 10px;background:#e3ecdf;color:#28573e;font-size:11px;font-weight:700}.badge.cancelled,.badge.expired{background:#f5e2df;color:#913d35}.badge.ongoing,.badge.suspended{background:#f8e7d9;color:#85431f}.badge.completed,.badge.neutral{background:#e7eae5;color:#53635c}
+.filters{display:grid;gap:16px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}label{display:block;font-size:11px;font-weight:700;margin-bottom:8px}input,select{width:100%;border:1px solid #cbd6cb;border-radius:6px;background:white;color:var(--ink);padding:11px 12px;min-height:44px}
 .results-bar{display:flex;justify-content:space-between;gap:15px;align-items:center;margin:20px 0;font-size:12px;color:var(--muted)}
-.service-list,.qualification-list{list-style:none;padding:0;margin:0}
-.service{display:grid;gap:16px;padding:25px 0;border-top:1px solid var(--line)}
-.service-date{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-.service-date strong{display:block;font:800 34px "Manrope",sans-serif;letter-spacing:-1px;color:var(--ink)}
-.service-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.service h3{font-size:20px;letter-spacing:-.5px;margin:0;overflow-wrap:anywhere}
-.service-meta{display:flex;gap:10px 25px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:12px 0}
-.service details{margin-top:14px}
-summary{font-size:12px;font-weight:700;color:var(--orange);cursor:pointer}
-.description{font-size:13px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;max-width:680px}
-.upcoming .service h3{font-size:16px}
-.upcoming .service-date strong{font-size:27px}
-.profile-layout{max-width:800px}
-.profile-head{display:flex;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 28px}
-.avatar{width:66px;height:66px;border-radius:50%;background:#e4ecdf;display:grid;place-items:center;font:800 23px "Manrope",sans-serif;flex-shrink:0}
-.profile-head h2{margin:0;font-size:23px;overflow-wrap:anywhere}
-.profile-head p{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin-bottom:0}
-.profile-data{display:grid}
-.profile-section{margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}
-.qualification{padding:24px 0;border-top:1px solid var(--line)}
-.qualification h3{font-size:18px;margin:0}
-.qualification-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.service-list,.qualification-list{list-style:none;padding:0;margin:0}.service{display:grid;gap:16px;padding:25px 0;border-top:1px solid var(--line);scroll-margin-top:24px}
+.service-date{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.service-date strong{display:block;font:800 34px "Manrope",sans-serif;letter-spacing:-1px;color:var(--ink)}
+.service h3{font-size:20px;letter-spacing:-.5px;margin:0;overflow-wrap:anywhere}.service-meta{display:flex;gap:10px 25px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:12px 0}.service details{margin-top:14px}
+summary{font-size:12px;font-weight:700;color:var(--orange);cursor:pointer}.description{font-size:13px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;max-width:680px}
+.upcoming .service h3{font-size:16px}.upcoming .service-date strong{font-size:27px}
+.profile-layout{max-width:800px}.profile-head{display:flex;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 28px}.avatar{width:66px;height:66px;border-radius:50%;background:#e4ecdf;display:grid;place-items:center;font:800 23px "Manrope",sans-serif;flex-shrink:0}.profile-head h2{margin:0;font-size:23px;overflow-wrap:anywhere}.profile-head p{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.profile-data{display:grid}.profile-section{margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}.qualification{padding:24px 0;border-top:1px solid var(--line)}.qualification h3{font-size:18px;margin:0}.qualification-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
 .empty{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.8}
-footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding:22px 0;margin-top:40px;font-size:10px;color:var(--muted)}
-.reveal{animation:reveal .6s both}
-.hero{animation-delay:.08s}.overview{animation-delay:.16s}
-@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0;margin-top:40px;font-size:10px;color:var(--muted)}
+.reveal{animation:reveal .6s both}.hero{animation-delay:.08s}.overview{animation-delay:.16s}@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.debug-toggle{position:fixed;bottom:16px;right:16px;z-index:90;background:var(--ink);color:white;border:1px solid #8daaa0;border-radius:7px;padding:11px 16px;font-size:12px;box-shadow:0 4px 20px #0002}
+.debug-panel{position:fixed;z-index:100;bottom:16px;right:16px;width:min(650px,calc(100vw - 32px));max-height:75svh;display:flex;flex-direction:column;background:#fff;color:var(--ink);border:1px solid #bacac0;border-radius:10px;box-shadow:0 15px 60px #0003}
+.debug-head{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.debug-head h2{margin:0;font-size:16px}.debug-tools{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap}.debug-tools button,.debug-head button{padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:5px;font-size:12px}.debug-tools button:hover{background:#e3ecdf}
+.debug-help,.debug-status{margin:0;padding:0 16px 12px;font-size:11px;line-height:1.6;color:var(--muted)}.debug-output{margin:0;padding:14px 16px;overflow:auto;border-top:1px solid var(--line);font-family:"DM Sans",sans-serif;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;min-height:100px}
 @media(min-width:650px){.workspace{padding:0 36px}.today{display:block}.filters{grid-template-columns:2fr 1fr 1fr}.service{grid-template-columns:90px 1fr;gap:24px}.profile-data{grid-template-columns:1fr 1fr;column-gap:35px}}
-@media(min-width:1000px){
-.shell{display:grid;grid-template-columns:240px 1fr}
-.sidebar{position:sticky;top:0;height:100svh;padding:38px 25px;display:flex;flex-direction:column}
-nav{flex-direction:column;overflow:visible}.brand-sub{margin-bottom:48px}
-.sidebar-bottom{display:block;margin-top:auto;border-top:1px solid #ffffff20;padding-top:22px;font-size:11px;line-height:1.8;color:#bbd0c7}
-.sidebar-bottom strong{display:block;color:white}
-.workspace{padding:0 clamp(30px,4vw,65px)}
-.heading{padding:45px 0 34px}.overview{grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:42px}
-.account-summary{border-top:0;border-left:1px solid var(--line);padding:0 0 0 34px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:1000px){.shell{display:grid;grid-template-columns:240px 1fr}.sidebar{position:sticky;top:0;height:100svh;padding:38px 25px;display:flex;flex-direction:column}nav{flex-direction:column;overflow:visible}.brand-sub{margin-bottom:48px}.sidebar-bottom{display:block;margin-top:auto;border-top:1px solid #ffffff20;padding-top:22px;font-size:11px;line-height:1.8;color:#bbd0c7}.sidebar-bottom strong{display:block;color:white}.workspace{padding:0 clamp(30px,4vw,65px)}.overview{grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:42px}.account-summary{border-top:0;border-left:1px solid var(--line);padding:0 0 0 34px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <!--
-Salva come app.html accanto a index.html.
-
-Questa versione integra:
-- lettura del profilo;
-- lettura delle abilitazioni, senza automatismi sulle scadenze;
-- lettura dei servizi, ricerca, filtri, dettagli e prossimi servizi.
-
-La creazione, modifica e cancellazione dei servizi restano nel back-office.
-La disponibilità personale non viene ancora letta né salvata.
-
-CONFIG.servicesTitleColumn deve essere "title" oppure "name",
-in base al nome reale della colonna nella tabella services.
-
-RLS e privilegi SELECT devono consentire:
-- lettura del proprio profiles;
-- lettura delle proprie volunteer_qualifications;
-- lettura dei relativi qualifications;
-- lettura dei servizi autorizzati.
-Il frontend non sostituisce le policy del database.
+La diagnostica si attiva da index.html, separatamente per ciascun file.
+Il frontend non sostituisce RLS e privilegi del database.
+Disponibilità e modifica dei servizi non sono implementate in questa versione.
 -->
 <section class="gate" id="authGate" aria-labelledby="gateTitle">
-<div>
-<div class="brand"><span class="shield" aria-hidden="true">+</span>presenza<b>.</b></div>
-<h1 id="gateTitle">Verifica dell’accesso.</h1>
-<p id="gateMessage" role="status" aria-live="polite">Stiamo verificando la tua sessione.</p>
-<div class="actions" id="gateActions" hidden>
-<button class="primary" id="retryButton" type="button">Riprova</button>
-<a class="primary secondary" href="./index.html">Torna al login</a>
-</div>
-<noscript><p>Abilita JavaScript per accedere allo spazio operativo.</p></noscript>
-</div>
+<div><div class="brand"><span class="shield" aria-hidden="true">+</span>presenza<b>.</b></div>
+<h1 id="gateTitle">Verifica dell’accesso.</h1><p id="gateMessage" role="status" aria-live="polite">Stiamo verificando la tua sessione.</p>
+<div class="actions" id="gateActions" hidden><button class="primary" id="retryButton" type="button">Riprova</button><a class="primary secondary" href="./index.html">Torna al login</a></div>
+<noscript><p>Abilita JavaScript per accedere.</p></noscript></div>
 </section>
-
 <div class="shell" id="app" hidden>
 <aside class="sidebar">
-<div class="brand"><span class="shield" aria-hidden="true">+</span>presenza<b>.</b></div>
-<div class="brand-sub">Protezione civile · volontari</div>
-<nav aria-label="Sezioni">
-<button type="button" data-view="overview" aria-current="page">Panoramica</button>
-<button type="button" data-view="services">Servizi</button>
-<button type="button" data-view="availability">Disponibilità</button>
-<button type="button" data-view="profile">Il mio account</button>
-</nav>
+<div class="brand"><span class="shield" aria-hidden="true">+</span>presenza<b>.</b></div><div class="brand-sub">Protezione civile · volontari</div>
+<nav aria-label="Sezioni"><button type="button" data-view="overview" aria-current="page">Panoramica</button><button type="button" data-view="services">Servizi</button><button type="button" data-view="availability">Disponibilità</button><button type="button" data-view="profile">Il mio account</button></nav>
 <div class="sidebar-bottom"><strong>Il valore di esserci.</strong>Il proprio tempo, al servizio della comunità.</div>
 </aside>
-
 <div class="workspace">
-<header class="topbar">
-<div class="breadcrumb">Spazio operativo / <span id="breadcrumb">Panoramica</span></div>
-<button class="primary secondary" id="logoutButton" type="button">Esci</button>
-</header>
-
+<header class="topbar"><div class="breadcrumb">Spazio operativo / <span id="breadcrumb">Panoramica</span></div><button class="primary secondary" id="logoutButton" type="button">Esci</button></header>
 <main class="content">
-<div id="sessionMessage" class="message" data-state="error" role="status" hidden></div>
-
+<div id="sessionMessage" class="message" data-state="error" role="status" aria-live="polite" hidden></div>
 <section id="view-overview" aria-labelledby="overviewTitle">
-<div class="heading reveal">
-<div><div class="eyebrow">Il tuo spazio operativo</div><h1 id="overviewTitle" tabindex="-1">Bentornato in squadra.</h1><p>Un punto di partenza per esserci, insieme.</p></div>
-<time class="today" id="today"></time>
-</div>
-<div class="hero reveal">
-<div class="eyebrow">Presenza · Area volontari</div>
-<h2>Il tuo tempo.<br><span>La nostra forza.</span></h2>
-<p>Le competenze della squadra incontrano gli impegni di ogni giorno.</p>
-</div>
+<div class="heading reveal"><div><div class="eyebrow">Il tuo spazio operativo</div><h1 id="overviewTitle" tabindex="-1">Bentornato in squadra.</h1><p>Un punto di partenza per esserci, insieme.</p></div><time class="today" id="today"></time></div>
+<div class="hero reveal"><div class="eyebrow">Presenza · Area volontari</div><h2>Il tuo tempo.<br><span>La nostra forza.</span></h2><p>Le competenze della squadra incontrano gli impegni di ogni giorno.</p></div>
 <div class="overview reveal">
-<section aria-labelledby="upcomingTitle">
-<div class="section-title"><h2 id="upcomingTitle">Prossimi servizi</h2><button class="link" type="button" data-open="services">Tutti i servizi ?</button></div>
-<div id="upcomingMessage" class="message" role="status" aria-live="polite"></div>
-<ul id="upcomingList" class="service-list upcoming" aria-label="Prossimi servizi"></ul>
-</section>
-<section class="account-summary">
-<h2>Il tuo profilo</h2>
-<dl class="data">
-<div><dt>Volontario</dt><dd data-profile-name>—</dd></div>
-<div><dt>Email</dt><dd data-user-email>—</dd></div>
-<div><dt>Ruolo operativo</dt><dd data-profile-role>—</dd></div>
-<div><dt>Stato del profilo</dt><dd data-profile-active>—</dd></div>
-<div><dt>Abilitazioni personali</dt><dd id="qualificationsSummary">Da caricare</dd></div>
-</dl>
-<p id="profileSummaryStatus" class="notice" role="status"></p>
-<button class="link" type="button" data-open="profile">Visualizza account ?</button>
-</section>
+<section aria-labelledby="upcomingTitle"><div class="section-title"><h2 id="upcomingTitle">Prossimi servizi</h2><button class="link" type="button" data-open="services">Tutti i servizi ?</button></div><div id="upcomingMessage" class="message" role="status" aria-live="polite" hidden></div><ul id="upcomingList" class="service-list upcoming" aria-label="Prossimi servizi"></ul></section>
+<section class="account-summary" aria-labelledby="summaryTitle"><h2 id="summaryTitle">Il tuo profilo</h2><dl class="data"><div><dt>Volontario</dt><dd data-profile-name>—</dd></div><div><dt>Email</dt><dd data-user-email>—</dd></div><div><dt>Ruolo operativo</dt><dd data-profile-role>—</dd></div><div><dt>Stato del profilo</dt><dd data-profile-active>—</dd></div><div><dt>Abilitazioni personali</dt><dd id="qualificationsSummary">Da caricare</dd></div></dl><p id="profileSummaryStatus" class="notice" role="status"></p><button class="link" type="button" data-open="profile">Visualizza account ?</button></section>
 </div>
 </section>
-
 <section id="view-services" aria-labelledby="servicesTitle" hidden>
-<div class="heading">
-<div><div class="eyebrow">Organizzazione della squadra</div><h1 id="servicesTitle" tabindex="-1">Servizi.</h1><p>Il calendario operativo, in un unico posto.</p></div>
-</div>
-<div class="section-title">
-<h2>Calendario della squadra</h2>
-<button class="primary secondary" id="reloadServicesButton" type="button">Aggiorna servizi ?</button>
-</div>
-<p class="notice">Consulta i servizi visibili al tuo account. L’organizzazione e le modifiche sono gestite dal back-office.</p>
-<form class="filters" id="serviceFilters" role="search" aria-label="Filtra i servizi">
-<div><label for="serviceSearch">Cerca titolo, luogo o descrizione</label><input id="serviceSearch" type="search" placeholder="Es. presidio, formazione…" autocomplete="off"></div>
-<div><label for="servicePeriod">Periodo</label><select id="servicePeriod"><option value="upcoming">Da oggi</option><option value="past">Passati</option><option value="all">Tutti</option></select></div>
-<div><label for="serviceStatus">Stato</label><select id="serviceStatus"><option value="all">Tutti gli stati</option></select></div>
-</form>
-<div id="servicesMessage" class="message" role="status" aria-live="polite"></div>
-<div class="results-bar">
-<span id="servicesCount" role="status" aria-live="polite"></span>
-<button class="link" id="resetFiltersButton" type="button">Reimposta filtri</button>
-</div>
-<div id="servicesPanel" aria-busy="false">
-<ul id="servicesList" class="service-list" aria-label="Elenco servizi"></ul>
-<div id="servicesEmpty" class="empty" hidden></div>
-</div>
-<p class="notice">Gli orari sono riportati come registrati nel calendario. La disponibilità personale sarà integrata nel prossimo passaggio.</p>
+<div class="heading"><div><div class="eyebrow">Organizzazione della squadra</div><h1 id="servicesTitle" tabindex="-1">Servizi.</h1><p>Il calendario operativo, in un unico posto.</p></div></div>
+<div class="section-title"><h2>Calendario della squadra</h2><button class="primary secondary" id="reloadServicesButton" type="button">Aggiorna servizi ?</button></div>
+<p class="notice">Consulta i servizi visibili al tuo account. Organizzazione e modifiche sono gestite dal back-office.</p>
+<form class="filters" id="serviceFilters" role="search" aria-label="Filtra servizi"><div><label for="serviceSearch">Cerca titolo, luogo o descrizione</label><input id="serviceSearch" type="search" placeholder="Es. presidio, formazione…" autocomplete="off"></div><div><label for="servicePeriod">Periodo</label><select id="servicePeriod"><option value="upcoming">Da oggi</option><option value="past">Passati</option><option value="all">Tutti</option></select></div><div><label for="serviceStatus">Stato</label><select id="serviceStatus"><option value="all">Tutti gli stati</option></select></div></form>
+<div id="servicesMessage" class="message" role="status" aria-live="polite" hidden></div>
+<div class="results-bar"><span id="servicesCount" role="status" aria-live="polite"></span><button class="link" id="resetFiltersButton" type="button">Reimposta filtri</button></div>
+<div id="servicesPanel" aria-busy="false"><ul id="servicesList" class="service-list" aria-label="Elenco servizi"></ul><div id="servicesEmpty" class="empty" hidden></div></div>
+<p class="notice">Gli orari sono quelli registrati nel calendario. La disponibilità personale sarà integrata successivamente.</p>
 </section>
-
-<section id="view-availability" aria-labelledby="availabilityTitle" hidden>
-<div class="heading"><div><div class="eyebrow">Il valore del tuo tempo</div><h1 id="availabilityTitle" tabindex="-1">Disponibilità.</h1><p>Uno spazio per organizzare la tua partecipazione.</p></div></div>
-<div class="empty">La gestione delle risposte in service_availability sarà integrata successivamente. Nessuna disponibilità viene raccolta o salvata in questa versione.</div>
-<button class="primary" type="button" data-open="services">Consulta i servizi</button>
-</section>
-
+<section id="view-availability" aria-labelledby="availabilityTitle" hidden><div class="heading"><div><div class="eyebrow">Il valore del tuo tempo</div><h1 id="availabilityTitle" tabindex="-1">Disponibilità.</h1><p>Uno spazio per organizzare la tua partecipazione.</p></div></div><div class="empty">La gestione delle risposte in service_availability sarà integrata successivamente. Nessuna disponibilità viene raccolta o salvata in questa versione.</div><button class="primary" type="button" data-open="services">Consulta i servizi ?</button></section>
 <section id="view-profile" aria-labelledby="profileTitle" hidden>
 <div class="heading"><div><div class="eyebrow">Accesso personale</div><h1 id="profileTitle" tabindex="-1">Il mio account.</h1><p>I tuoi dati e le competenze della squadra.</p></div></div>
 <div class="profile-layout">
-<div id="profilePanel" aria-busy="false">
-<div class="profile-head"><div class="avatar" id="profileInitials" aria-hidden="true">—</div><div><h2 data-profile-name>Profilo personale</h2><p data-user-email>—</p></div></div>
-<div id="profileMessage" class="message" role="status" aria-live="polite"></div>
-<button class="link" id="reloadProfileButton" type="button">Aggiorna profilo ?</button>
-<dl class="data profile-data">
-<div><dt>Nome</dt><dd id="profileNome">—</dd></div>
-<div><dt>Cognome</dt><dd id="profileCognome">—</dd></div>
-<div><dt>Telefono</dt><dd id="profileTelefono">—</dd></div>
-<div><dt>Ruolo</dt><dd data-profile-role>—</dd></div>
-<div><dt>Stato del profilo</dt><dd data-profile-active>—</dd></div>
-<div><dt>Profilo creato il</dt><dd id="profileCreatedAt">—</dd></div>
-</dl>
-<p class="notice">Dati in sola lettura. Per correggerli, contatta l’amministratore o il coordinatore.</p>
-</div>
-
-<section class="profile-section" id="qualificationsPanel" aria-labelledby="qualificationsTitle" aria-busy="false">
-<div class="section-title"><h2 id="qualificationsTitle">Le mie abilitazioni</h2><button class="link" id="reloadQualificationsButton" type="button">Aggiorna elenco ?</button></div>
-<p class="notice">Stato e scadenza sono gestiti manualmente dal back-office. Questa pagina non calcola né modifica automaticamente la validità.</p>
-<div id="qualificationsMessage" class="message" role="status" aria-live="polite"></div>
-<ul id="qualificationsList" class="qualification-list" aria-label="Abilitazioni personali"></ul>
-</section>
-
-<section class="profile-section" aria-labelledby="accessTitle">
-<h2 id="accessTitle">Dati dell’accesso</h2>
-<dl class="data">
-<div><dt>Email</dt><dd data-user-email>—</dd></div>
-<div><dt>Identificativo utente</dt><dd id="userId">—</dd></div>
-<div><dt>Account creato il</dt><dd id="createdAt">—</dd></div>
-</dl>
-<p class="notice">Il ruolo visualizzato non sostituisce le autorizzazioni del database. Su un dispositivo condiviso, usa “Esci” al termine delle attività.</p>
-</section>
+<div id="profilePanel" aria-busy="false"><div class="profile-head"><div class="avatar" id="profileInitials" aria-hidden="true">—</div><div><h2 data-profile-name>Profilo personale</h2><p data-user-email>—</p></div></div><div id="profileMessage" class="message" role="status" aria-live="polite" hidden></div><button class="link" id="reloadProfileButton" type="button">Aggiorna profilo ?</button>
+<dl class="data profile-data"><div><dt>Nome</dt><dd id="profileNome">—</dd></div><div><dt>Cognome</dt><dd id="profileCognome">—</dd></div><div><dt>Telefono</dt><dd id="profileTelefono">—</dd></div><div><dt>Ruolo</dt><dd data-profile-role>—</dd></div><div><dt>Stato del profilo</dt><dd data-profile-active>—</dd></div><div><dt>Profilo creato il</dt><dd id="profileCreatedAt">—</dd></div></dl><p class="notice">Dati in sola lettura. Per correggerli, contatta il coordinatore.</p></div>
+<section class="profile-section" id="qualificationsPanel" aria-labelledby="qualificationsTitle" aria-busy="false"><div class="section-title"><h2 id="qualificationsTitle">Le mie abilitazioni</h2><button class="link" id="reloadQualificationsButton" type="button">Aggiorna elenco ?</button></div><p class="notice">Stato e scadenza sono gestiti manualmente dal back-office. Nessuna validità viene calcolata automaticamente.</p><div id="qualificationsMessage" class="message" role="status" aria-live="polite" hidden></div><ul id="qualificationsList" class="qualification-list" aria-label="Abilitazioni personali"></ul></section>
+<section class="profile-section" aria-labelledby="accessTitle"><h2 id="accessTitle">Dati dell’accesso</h2><dl class="data"><div><dt>Email</dt><dd data-user-email>—</dd></div><div><dt>Identificativo utente</dt><dd id="userId">—</dd></div><div><dt>Account creato il</dt><dd id="createdAt">—</dd></div></dl><p class="notice">Il ruolo visualizzato non sostituisce le autorizzazioni del database. Su un dispositivo condiviso, usa “Esci” al termine.</p></section>
 </div>
 </section>
 </main>
 <footer><span>Presenza · Coordinamento volontari</span><span>Una squadra. Un obiettivo.</span></footer>
 </div>
 </div>
+<button id="debugToggle" class="debug-toggle" type="button" aria-controls="debugPanel" aria-expanded="false" hidden>Diagnostica</button>
+<section id="debugPanel" class="debug-panel" aria-labelledby="debugTitle" hidden>
+<div class="debug-head"><h2 id="debugTitle">Diagnostica · app.html</h2><button id="debugClose" type="button">Chiudi</button></div>
+<div class="debug-tools"><button id="debugCopy" type="button">Copia log</button><button id="debugClear" type="button">Svuota log</button><button id="debugDisable" type="button">Disattiva questo file</button></div>
+<p class="debug-help">Sequenza degli eventi diagnostici dei file attivati, non di ogni istruzione. Massimo 300 messaggi per scheda. Nessuna password, email, token o contenuto del database viene registrato. Preferenze gestibili dalla schermata di accesso.</p>
+<p id="debugStatus" class="debug-status" role="status" aria-live="polite"></p>
+<pre id="debugOutput" class="debug-output" tabindex="0" aria-label="Registro diagnostico"></pre>
+</section>
+<script>
+window.PresenzaDebug = (() => {
+  const FILE = "app.html";
+  const SETTINGS = "presenza:diagnostics:v1", LOGS = "presenza:diagnostics:logs:v1";
+  const defaults = () => ({index:false,app:false,visible:true});
+  let preferences = defaults(), records = [], sequence = 0, opened = false;
+  const $ = id => document.getElementById(id);
+  try { preferences = {...defaults(),...JSON.parse(localStorage.getItem(SETTINGS) || "{}")}; } catch {}
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(LOGS) || "[]");
+    if (Array.isArray(stored)) records = stored.filter(r => r && typeof r.text === "string" && typeof r.time === "string").slice(-300);
+  } catch {}
+  sequence = records.reduce((n,r) => Math.max(n,Number(r.number) || 0),0);
+  const enabled = () => preferences[FILE === "index.html" ? "index":"app"] === true;
+  function saveRecords() { try { sessionStorage.setItem(LOGS,JSON.stringify(records)); } catch {} }
+  function render() {
+    $("debugOutput").textContent = records.length
+      ? records.map(r => `${r.number}. ${r.time} [${r.file}] [${r.level}] ${r.text}`).join("\n")
+      : "Nessun messaggio. Attiva il file e ripeti l’operazione o ricarica.";
+    $("debugOutput").scrollTop = $("debugOutput").scrollHeight;
+  }
+  function sync() {
+    $("debugToggle").hidden = !enabled() || preferences.visible !== true;
+    $("debugPanel").hidden = !enabled() || preferences.visible !== true || !opened;
+    $("debugToggle").setAttribute("aria-expanded",String(!$("debugPanel").hidden));
+    if ($("debugIndex")) $("debugIndex").checked = preferences.index === true;
+    if ($("debugApp")) $("debugApp").checked = preferences.app === true;
+    if ($("debugVisible")) $("debugVisible").checked = preferences.visible === true;
+    render();
+  }
+  function configure(patch) {
+    preferences = {...preferences,...patch};
+    try { localStorage.setItem(SETTINGS,JSON.stringify(preferences)); }
+    catch { $("debugStatus").textContent = "Preferenze valide solo per questa pagina: memoria del browser non disponibile."; }
+    sync();
+  }
+  function log(level,area,text) {
+    if (!enabled()) return;
+    const record = {number:++sequence,time:new Date().toISOString(),file:FILE,level,text:`${area} — ${text}`};
+    records.push(record);if (records.length > 300) records.shift();saveRecords();
+    const method = level === "ERRORE" ? "error":level === "AVVISO" ? "warn":"info";
+    console[method](`[Presenza][${FILE}][${level}] ${record.text}`);render();
+  }
+  function start(area,text) {
+    const began = performance.now();log("INFO",area,text);let finished = false;
+    return (outcome = "Operazione completata",level = "INFO") => {
+      if (finished) return;finished = true;
+      log(level,area,`${outcome} · ${Math.round(performance.now()-began)} ms`);
+    };
+  }
+  $("debugToggle").addEventListener("click",() => { opened = true;sync();$("debugClose").focus(); });
+  $("debugClose").addEventListener("click",() => { opened = false;sync();$("debugToggle").focus(); });
+  $("debugPanel").addEventListener("keydown",event => {
+    if (event.key === "Escape") { opened = false;sync();$("debugToggle").focus(); }
+  });
+  $("debugClear").addEventListener("click",() => { records = [];sequence = 0;saveRecords();render();$("debugStatus").textContent = "Registro svuotato."; });
+  $("debugDisable").addEventListener("click",() => configure({[FILE === "index.html" ? "index":"app"]:false}));
+  $("debugCopy").addEventListener("click",async () => {
+    try { await navigator.clipboard.writeText($("debugOutput").textContent);$("debugStatus").textContent = "Log copiati. Puoi incollarli nel messaggio di assistenza."; }
+    catch {
+      const selection = window.getSelection(),range = document.createRange();range.selectNodeContents($("debugOutput"));
+      selection.removeAllRanges();selection.addRange(range);
+      $("debugStatus").textContent = "Copia automatica non disponibile. Testo selezionato: premi Ctrl+C o usa Copia.";
+    }
+  });
+  window.addEventListener("storage",event => {
+    if (event.key === SETTINGS || event.key === null) {
+      try { preferences = {...defaults(),...JSON.parse(localStorage.getItem(SETTINGS) || "{}")}; } catch {}
+      sync();
+    }
+  });
+  window.addEventListener("error",event => {
+    const line = Number(event.lineno) || 0;
+    log("ERRORE","browser",`Errore JavaScript non gestito${line ? " alla riga "+line:""}; controllare la console.`);
+  });
+  window.addEventListener("unhandledrejection",() => log("ERRORE","browser","Operazione asincrona non gestita; controllare la console."));
+  sync();log("INFO","pagina","Avvio della pagina");
+  return {log,start,configure};
+})();
+</script>
 
 <script type="module">
 const CONFIG = {
-  supabaseUrl: "https://eknasouqfxnjrxgukebe.supabase.co",
-  supabasePublicKey: "sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q",
-  loginPath: "./index.html",
-  servicesTitleColumn: "title", // Cambia in "name" se questa è la colonna reale.
-  pageSize: 500
+  supabaseUrl:"https://eknasouqfxnjrxgukebe.supabase.co",
+  supabasePublicKey:"sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q",
+  loginPath:"./index.html",
+  servicesTitleColumn:"title", // Cambia in "name" se questa è la colonna reale.
+  profileActiveColumn:"active", // Cambia in "attivo" se questa è la colonna reale.
+  pageSize:500
 };
-
-const $ = selector => document.querySelector(selector);
+const $ = selector => document.querySelector(selector), D = window.PresenzaDebug;
 const views = {overview:"Panoramica",services:"Servizi",availability:"Disponibilità",profile:"Il mio account"};
-let client, user, subscription;
-let initializing = false, signingOut = false, generation = 0;
-const requests = {profile:0, qualifications:0, services:0};
-let services = [];
-let servicesLoaded = false;
-
-function el(tag, className = "", text) {
-  const node = document.createElement(tag);
-  node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
+let client = null,user = null,subscription = null,initializing = false,signingOut = false,generation = 0,suspended = false;
+let services = [],servicesLoaded = false;
+const requests = {profile:0,qualifications:0,services:0};
+function el(tag,className = "",text) {
+  const node = document.createElement(tag);node.className = className;
+  if (text !== undefined) node.textContent = text;return node;
 }
-function setAll(selector, text) {
-  document.querySelectorAll(selector).forEach(node => node.textContent = text);
-}
-function value(text, fallback = "Non disponibile") {
-  return typeof text === "string" && text.trim() ? text.trim() : fallback;
-}
+function setAll(selector,text) { document.querySelectorAll(selector).forEach(n => n.textContent = text); }
+function value(text,fallback = "Non disponibile") { return typeof text === "string" && text.trim() ? text.trim():fallback; }
 function dateObject(text) {
   if (!text) return null;
-  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(text) ? text + "T00:00:00" : text);
-  return Number.isNaN(date.getTime()) ? null : date;
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(text) ? text+"T00:00:00":text);
+  return Number.isNaN(date.getTime()) ? null:date;
 }
-function formatDate(text, fallback = "Non registrata") {
-  const date = dateObject(text);
-  return date ? new Intl.DateTimeFormat("it-IT",{dateStyle:"long"}).format(date) : fallback;
+function formatDate(text,fallback = "Non registrata") {
+  const date = dateObject(text);return date ? new Intl.DateTimeFormat("it-IT",{dateStyle:"long"}).format(date):fallback;
 }
 function todayKey() {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+  const now = new Date();return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 }
-function message(id, text, state = "ready") {
-  const node = $("#" + id);
-  node.textContent = text;
-  node.dataset.state = state;
-  node.hidden = !text;
+function updateToday() {
+  $("#today").dateTime = todayKey();$("#today").textContent = new Intl.DateTimeFormat("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
 }
-function badge(text, variant = "") { return el("span","badge " + variant,text); }
-function meta(list, label, text) {
-  const item = el("div");
-  item.append(el("dt","",label),el("dd","",text));
-  list.append(item);
+function message(id,text,state = "ready") {
+  const node = $("#"+id);node.textContent = text;node.dataset.state = state;node.hidden = !text;
 }
+function badge(text,variant = "") { return el("span","badge "+variant,text); }
+function meta(list,label,text) { const item = el("div");item.append(el("dt","",label),el("dd","",text));list.append(item); }
 function ticket(kind) {
-  const request = ++requests[kind], session = generation, id = user?.id;
-  return () => request === requests[kind] && session === generation && user?.id === id;
+  const request = ++requests[kind],session = generation,id = user?.id;
+  return () => request === requests[kind] && session === generation && user?.id === id && !signingOut;
 }
-function showView(view) {
+function databaseError(area,error) {
+  // Codici tecnici soltanto: mai error.message/details/hint che potrebbero contenere dati.
+  const descriptions = {
+    "42703":"Colonna inesistente: verificare schema e CONFIG",
+    "42P01":"Tabella inesistente",
+    "42501":"Permessi insufficienti",
+    "PGRST200":"Relazione tra tabelle non trovata",
+    "PGRST201":"Relazione ambigua tra tabelle",
+    "PGRST116":"Risultato singolo non valido"
+  };
+  D.log("ERRORE",area,descriptions[error?.code] || "Lettura non riuscita: verificare rete, schema e policy SELECT/RLS");
+}
+function showView(view,focus = true) {
   if (!Object.hasOwn(views,view)) return;
   Object.keys(views).forEach(key => $("#view-"+key).hidden = key !== view);
   document.querySelectorAll("[data-view]").forEach(button => {
-    if (button.dataset.view === view) button.setAttribute("aria-current","page");
-    else button.removeAttribute("aria-current");
+    if (button.dataset.view === view) button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
   });
-  $("#breadcrumb").textContent = views[view];
-  document.title = views[view] + " — Presenza";
-  $("#view-"+view+" h1").focus({preventScroll:true});
+  $("#breadcrumb").textContent = views[view];document.title = views[view]+" — Presenza";
+  if (focus) $("#view-"+view+" h1").focus({preventScroll:true});
+  D.log("INFO","navigazione",`Vista ${view}`);
 }
-document.querySelectorAll("[data-view],[data-open]").forEach(button => {
-  button.addEventListener("click",() => showView(button.dataset.view || button.dataset.open));
-});
-function gate(title, text) {
-  $("#app").hidden = true;
-  $("#authGate").hidden = false;
-  $("#gateTitle").textContent = title;
-  $("#gateMessage").textContent = text;
-  $("#gateActions").hidden = false;
+document.querySelectorAll("[data-view],[data-open]").forEach(button => button.addEventListener("click",() => showView(button.dataset.view || button.dataset.open)));
+function gate(title,text) {
+  $("#app").hidden = true;$("#authGate").hidden = false;$("#gateTitle").textContent = title;$("#gateMessage").textContent = text;$("#gateActions").hidden = false;
 }
 function redirect() {
-  user = null; generation++;
-  $("#app").hidden = true;
+  user = null;generation++;$("#app").hidden = true;
   const target = new URL(CONFIG.loginPath,location.href);
   if (target.origin !== location.origin || target.pathname === location.pathname) {
-    gate("Percorso da correggere.","Il login deve appartenere allo stesso sito ed essere distinto da app.html.");
-    return;
+    gate("Percorso da correggere.","La pagina di login deve appartenere allo stesso sito.");
+    D.log("ERRORE","redirect","Percorso non valido");return;
   }
-  location.replace(target.href);
+  D.log("INFO","redirect","Ritorno a index.html");location.replace(target.href);
 }
-
+function clearPersonalData() {
+  setAll("[data-user-email]","—");setAll("[data-profile-name]","Non disponibile");setAll("[data-profile-role]","Non assegnato");setAll("[data-profile-active]","Non disponibile");
+  ["profileNome","profileCognome","profileTelefono","profileCreatedAt","userId","createdAt"].forEach(id => $("#"+id).textContent = "—");
+  $("#profileInitials").textContent = "—";$("#overviewTitle").textContent = "Bentornato in squadra.";$("#profileSummaryStatus").textContent = "";
+  $("#qualificationsSummary").textContent = "Da caricare";
+  ["qualificationsList","servicesList","upcomingList"].forEach(id => $("#"+id).replaceChildren());
+  $("#servicesCount").textContent = "";$("#servicesEmpty").hidden = true;services = [];servicesLoaded = false;message("sessionMessage","");
+}
 async function loadProfile() {
   if (!user || signingOut) return;
-
-  const current = ticket("profile");
-
-  $("#reloadProfileButton").disabled = true;
-  $("#profilePanel").setAttribute("aria-busy", "true");
-
-  message(
-    "profileMessage",
-    "Caricamento del profilo…",
-    "loading"
-  );
-
-  setAll("[data-profile-name]", "Non disponibile");
-  setAll("[data-profile-role]", "Non assegnato");
-  setAll("[data-profile-active]", "Non disponibile");
-
-  ["profileNome", "profileCognome", "profileTelefono", "profileCreatedAt"]
-    .forEach(id => {
-      $("#" + id).textContent = "Non disponibile";
-    });
-
-  $("#profileInitials").textContent = "";
-  $("#overviewTitle").textContent = "Bentornato in squadra.";
-
+  const current = ticket("profile"),finish = D.start("profilo","Avvio caricamento");
+  $("#reloadProfileButton").disabled = true;$("#profilePanel").setAttribute("aria-busy","true");
+  message("profileMessage","Caricamento del profilo…","loading");$("#profileSummaryStatus").textContent = "Caricamento…";
+  setAll("[data-profile-name]","Non disponibile");setAll("[data-profile-role]","Non assegnato");setAll("[data-profile-active]","Non disponibile");
+  ["profileNome","profileCognome","profileTelefono","profileCreatedAt"].forEach(id => $("#"+id).textContent = "Non disponibile");
+  $("#profileInitials").textContent = "—";$("#overviewTitle").textContent = "Bentornato in squadra.";
   try {
-    // codice della query e gestione profilo
-
-  const { data, error } = await client
-    .from("profiles")
-    .select("id,first_name,last_name,phone,role,active,created_at")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  console.log("UTENTE AUTENTICATO:", user.id);
-  console.log("DATI PROFILO:", data);
-  console.log("ERRORE PROFILO:", error);
-
-  if (!current()) return;
-
-  if (error) {
-    console.error("ERRORE LETTURA PROFILO:", error);
-    alert("Errore profilo: " + (error.message || "errore sconosciuto"));
-    return;
-  }
-
-  if (!data) {
-    message(
-      "profileMessage",
-      "Profilo assente o non visibile con i permessi attuali. Contatta il coordinatore.",
-      "warning"
-    );
-    $("#profileSummaryStatus").textContent = "Profilo non disponibile.";
-    return;
-  }
-
-  const nome = value(data.first_name, "");
-  const cognome = value(data.last_name, "");
-
+    if (!["active","attivo"].includes(CONFIG.profileActiveColumn)) throw new Error();
+    const active = CONFIG.profileActiveColumn === "attivo" ? "active:attivo":"active";
+    const {data,error} = await client.from("profiles").select(`id,first_name,last_name,phone,role,${active},created_at`).eq("id",user.id).maybeSingle();
+    if (!current()) { finish("Risposta obsoleta ignorata","AVVISO");return; }
+    if (error) throw error;
+    if (!data) {
+      message("profileMessage","Profilo assente o non visibile. Contatta il coordinatore.","warning");
+      $("#profileSummaryStatus").textContent = "Profilo non disponibile.";finish("Nessun profilo visibile","AVVISO");return;
+    }
+    const nome = value(data.first_name,""),cognome = value(data.last_name,"");
     setAll("[data-profile-name]",[nome,cognome].filter(Boolean).join(" ") || "Nome non inserito");
     setAll("[data-profile-role]",value(data.role,"Non assegnato"));
-    $("#profileNome").textContent = nome || "Non inserito";
-    $("#profileCognome").textContent = cognome || "Non inserito";
-    $("#profileTelefono").textContent = value(data.phone,"Non inserito");
-
-    $("#profileCreatedAt").textContent = formatDate(data.created_at);
-    $("#profileInitials").textContent = [nome,cognome].filter(Boolean).map(s=>Array.from(s)[0]).join("").toUpperCase() || "—";
+    $("#profileNome").textContent = nome || "Non inserito";$("#profileCognome").textContent = cognome || "Non inserito";
+    $("#profileTelefono").textContent = value(data.phone,"Non inserito");$("#profileCreatedAt").textContent = formatDate(data.created_at);
+    $("#profileInitials").textContent = [nome,cognome].filter(Boolean).map(s => Array.from(s)[0]).join("").toUpperCase() || "—";
     if (nome) $("#overviewTitle").textContent = `Ciao, ${nome}.`;
-    document.querySelectorAll("[data-profile-active]").forEach(node => {
-      node.replaceChildren(typeof data.attivo === "boolean"
-        ? badge(data.attivo ? "Attivo":"Non attivo",data.attivo ? "":"suspended")
-        : document.createTextNode("Non specificato"));
-    });
-      message(
-      "profileMessage",
-      data.attivo === false
-        ? "Profilo non attivo. Contatta il coordinatore per informazioni."
-        : "",
-      data.attivo === false ? "warning" : "ready"
-    );
-
-  } catch {
+    document.querySelectorAll("[data-profile-active]").forEach(node => node.replaceChildren(
+      typeof data.active === "boolean" ? badge(data.active ? "Attivo":"Non attivo",data.active ? "":"suspended"):document.createTextNode("Non specificato")));
+    message("profileMessage",data.active === false ? "Profilo non attivo. Contatta il coordinatore.":"",data.active === false ? "warning":"ready");
+    $("#profileSummaryStatus").textContent = data.active === false ? "Contatta il coordinatore.":"Profilo aggiornato.";
+    finish("Profilo caricato");
+  } catch (error) {
+    finish("Caricamento non riuscito","ERRORE");
     if (current()) {
-      message("profileMessage","Lettura del profilo non riuscita. Riprova o chiedi di verificare i permessi RLS.","error");
+      databaseError("profilo",error);message("profileMessage","Lettura non riuscita. Verificare campi e permessi SELECT/RLS.","error");
       $("#profileSummaryStatus").textContent = "Lettura del profilo non riuscita.";
     }
   } finally {
-    if (current()) {
-      $("#reloadProfileButton").disabled = false;
-      $("#profilePanel").setAttribute("aria-busy","false");
-    }
+    if (current()) { $("#reloadProfileButton").disabled = false;$("#profilePanel").setAttribute("aria-busy","false"); }
   }
 }
-
+function qualificationOf(record) { return Array.isArray(record.qualification) ? record.qualification[0]:record.qualification; }
 async function loadQualifications() {
   if (!user || signingOut) return;
-  const current = ticket("qualifications");
-  $("#reloadQualificationsButton").disabled = true;
-  $("#qualificationsPanel").setAttribute("aria-busy","true");
-  $("#qualificationsList").replaceChildren();
-  $("#qualificationsSummary").textContent = "Caricamento…";
-  message("qualificationsMessage","Caricamento delle abilitazioni…","loading");
+  const current = ticket("qualifications"),finish = D.start("abilitazioni","Avvio caricamento");
+  $("#reloadQualificationsButton").disabled = true;$("#qualificationsPanel").setAttribute("aria-busy","true");$("#qualificationsList").replaceChildren();
+  $("#qualificationsSummary").textContent = "Caricamento…";message("qualificationsMessage","Caricamento delle abilitazioni…","loading");
   try {
     const {data,error} = await client.from("volunteer_qualifications").select(`
       id,issued_at,expires_at,status,note,verified_by,verified_at,
       qualification:qualifications(id,name,description,requires_expiration,active)
     `).eq("volunteer_id",user.id);
-    if (!current()) return;
+    if (!current()) { finish("Risposta obsoleta ignorata","AVVISO");return; }
     if (error) throw error;
-    const records = data || [];
-    const fragment = document.createDocumentFragment();
-    const statuses = {valid:["Valida",""],expired:["Scaduta","expired"],suspended:["Sospesa","suspended"]};
-    let unavailable = 0;
-    records.sort((a,b)=>value(a.qualification?.name,"").localeCompare(value(b.qualification?.name,""),"it"));
+    const records = data || [],fragment = document.createDocumentFragment();
+    const statuses = {valid:["Valida",""],expired:["Scaduta","expired"],suspended:["Sospesa","suspended"]};let unavailable = 0;
+    records.sort((a,b) => value(qualificationOf(a)?.name,"").localeCompare(value(qualificationOf(b)?.name,""),"it"));
     records.forEach(record => {
-      const q = Array.isArray(record.qualification) ? record.qualification[0] : record.qualification;
-      if (!q) unavailable++;
-      const item = el("li","qualification"), article = el("article");
-      const head = el("div","service-header"), badges = el("div");
-      const status = statuses[record.status] || ["Stato non riconosciuto","neutral"];
-      badges.append(badge(...status));
+      const q = qualificationOf(record);if (!q) unavailable++;
+      const item = el("li","qualification"),article = el("article"),head = el("div","service-header"),badges = el("div");
+      badges.append(badge(...(statuses[value(record.status,"").toLowerCase()] || ["Stato non riconosciuto","neutral"])));
       if (q?.active === false) badges.append(document.createTextNode(" "),badge("Catalogo non attivo","neutral"));
-      head.append(el("h3","",value(q?.name,"Dettaglio abilitazione non disponibile")),badges);
-      article.append(head);
+      head.append(el("h3","",value(q?.name,"Dettaglio non disponibile")),badges);article.append(head);
       if (q?.description) article.append(el("p","description",q.description));
       const details = el("dl","qualification-meta");
       meta(details,"Conseguimento",formatDate(record.issued_at));
-      meta(details,"Scadenza registrata",record.expires_at ? formatDate(record.expires_at) : q?.requires_expiration === false ? "Non prevista":"Non registrata");
+      meta(details,"Scadenza registrata",record.expires_at ? formatDate(record.expires_at):q?.requires_expiration === false ? "Non prevista":"Non registrata");
       meta(details,"Data di verifica",formatDate(record.verified_at));
       meta(details,"Riferimento verificatore",record.verified_by ? "Registrato nel back-office":"Non registrato");
-      article.append(details);
-      if (record.note) article.append(el("p","description","Note: "+record.note));
-      item.append(article); fragment.append(item);
+      article.append(details);if (record.note) article.append(el("p","description","Note: "+record.note));
+      item.append(article);fragment.append(item);
     });
     $("#qualificationsList").append(fragment);
-    $("#qualificationsSummary").textContent = records.length ? `${records.length} abilitazioni visibili` : "Nessuna abilitazione visibile";
-    message("qualificationsMessage",!records.length
-      ? "Non risultano abilitazioni visibili. Se ne possiedi, chiedi di verificare associazioni e permessi."
-      : unavailable ? "Alcuni dettagli del catalogo non sono visibili. Contatta il coordinatore."
-      : `${records.length} abilitazioni caricate. Gli stati sono quelli registrati manualmente.`,
-      unavailable ? "warning":"ready");
-  } catch {
+    $("#qualificationsSummary").textContent = `${records.length} abilitazioni visibili`;
+    message("qualificationsMessage",!records.length ? "Non risultano abilitazioni visibili. Verifica associazioni e permessi con il coordinatore."
+      : unavailable ? "Alcuni dettagli del catalogo non sono visibili.":`${records.length} abilitazioni caricate. Stati registrati manualmente.`,unavailable ? "warning":"ready");
+    finish(`${records.length} record caricati`);
+    if (unavailable) D.log("AVVISO","abilitazioni",`${unavailable} relazioni di catalogo non visibili`);
+  } catch (error) {
+    finish("Caricamento non riuscito","ERRORE");
     if (current()) {
-      $("#qualificationsSummary").textContent = "Lettura non riuscita";
+      databaseError("abilitazioni",error);$("#qualificationsSummary").textContent = "Lettura non riuscita";
       message("qualificationsMessage","Impossibile leggere le abilitazioni. Verificare campi, relazione con qualifications e permessi SELECT/RLS.","error");
     }
   } finally {
-    if (current()) {
-      $("#reloadQualificationsButton").disabled = false;
-      $("#qualificationsPanel").setAttribute("aria-busy","false");
-    }
+    if (current()) { $("#reloadQualificationsButton").disabled = false;$("#qualificationsPanel").setAttribute("aria-busy","false"); }
   }
 }
-
-const statusInfo = {
-  programmato:["Programmato",""], planned:["Programmato",""],
-  in_corso:["In corso","ongoing"], ongoing:["In corso","ongoing"],
-  completato:["Completato","completed"], completed:["Completato","completed"],
-  annullato:["Annullato","cancelled"], cancelled:["Annullato","cancelled"]
-};
-function serviceStatus(record) {
-  const key = value(record.status,"").toLowerCase();
-  return statusInfo[key] || [value(record.status,"Non specificato"),"neutral"];
-}
-function closed(record) {
-  return ["annullato","cancelled","completato","completed"].includes(value(record.status,"").toLowerCase());
-}
+const statusAliases = {programmato:"planned",planned:"planned",in_corso:"ongoing",ongoing:"ongoing",completato:"completed",completed:"completed",annullato:"cancelled",cancelled:"cancelled"};
+const statusLabels = {planned:["Programmato",""],ongoing:["In corso","ongoing"],completed:["Completato","completed"],cancelled:["Annullato","cancelled"]};
+function statusKey(status) { const key = value(status,"").toLowerCase();return statusAliases[key] || key; }
 function serviceSort(a,b) {
   return value(a.service_date,"9999").localeCompare(value(b.service_date,"9999")) ||
-    value(a.start_time,"99").localeCompare(value(b.start_time,"99")) ||
-    value(a.id,"").localeCompare(value(b.id,""));
+    value(a.start_time,"99").localeCompare(value(b.start_time,"99")) || String(a.id ?? "").localeCompare(String(b.id ?? ""));
 }
-function renderService(record, compact = false) {
-  const item = el("li","service"), date = dateObject(record.service_date);
-  const dateBlock = el("div","service-date");
-  if (date) {
-    dateBlock.append(
-      el("strong","",String(date.getDate()).padStart(2,"0")),
-      document.createTextNode(new Intl.DateTimeFormat("it-IT",{month:"short",year:"numeric"}).format(date))
-    );
-  } else dateBlock.textContent = "Data non disponibile";
-  const article = el("article"), header = el("div","service-header");
-  header.append(el("h3","",value(record.title,"Servizio senza titolo")),badge(...serviceStatus(record)));
+function renderService(record,compact = false) {
+  const item = el("li","service"),date = dateObject(record.service_date),dateBlock = el("div","service-date");
+  if (date) dateBlock.append(el("strong","",String(date.getDate()).padStart(2,"0")),document.createTextNode(new Intl.DateTimeFormat("it-IT",{month:"short",year:"numeric"}).format(date)));
+  else dateBlock.textContent = "Data non disponibile";
+  const article = el("article"),header = el("div","service-header");
+  header.append(el("h3","",value(record.title,"Servizio senza titolo")),badge(...(statusLabels[statusKey(record.status)] || [value(record.status,"Non specificato"),"neutral"])));
   article.append(header);
-  const info = el("div","service-meta");
-  const start = record.start_time ? String(record.start_time).slice(0,5) : "";
-  const end = record.end_time ? String(record.end_time).slice(0,5) : "";
-  info.append(
-    el("span","",start && end ? `${start} – ${end}` : start ? `Dalle ${start}` : end ? `Fino alle ${end}` : "Orario non indicato"),
-    el("span","",value(record.location,"Luogo non indicato"))
-  );
+  const info = el("div","service-meta"),start = record.start_time ? String(record.start_time).slice(0,5):"",end = record.end_time ? String(record.end_time).slice(0,5):"";
+  info.append(el("span","",start && end ? `${start} – ${end}`:start ? `Dalle ${start}`:end ? `Fino alle ${end}`:"Orario non indicato"),el("span","",value(record.location,"Luogo non indicato")));
   article.append(info);
   if (compact) {
-    const button = el("button","link","Apri nel calendario ?");
-    button.type = "button";
-    button.addEventListener("click",()=>{
-      $("#servicePeriod").value = "all";
-      $("#serviceStatus").value = "all";
-      $("#serviceSearch").value = "";
-      renderServices();
-      showView("services");
-      const target = Array.from($("#servicesList").children).find(node => node.dataset.id === String(record.id));
+    const button = el("button","link","Apri nel calendario ?");button.type = "button";
+    button.addEventListener("click",() => {
+      D.log("INFO","calendario","Apertura servizio dalla panoramica");
+      $("#servicePeriod").value = "all";$("#serviceStatus").value = "all";$("#serviceSearch").value = "";renderServices();showView("services");
+      const target = Array.from($("#servicesList").children).find(n => n.dataset.id === String(record.id));
       if (target) {
-        const details = target.querySelector("details");
-        if (details) details.open = true;
+        target.querySelector("details").open = true;
         target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto":"smooth",block:"start"});
       }
-    });
-    article.append(button);
+    });article.append(button);
   } else {
-    const details = el("details");
-    details.append(el("summary","","Informazioni operative"));
-    details.append(el("p","description",value(record.description,"Nessuna descrizione registrata.")));
-    const audit = el("dl","qualification-meta");
-    meta(audit,"Creato il",formatDate(record.created_at));
-    meta(audit,"Ultimo aggiornamento",formatDate(record.updated_at));
-    details.append(audit); article.append(details);
+    const details = el("details");details.append(el("summary","","Informazioni operative"),el("p","description",value(record.description,"Nessuna descrizione registrata.")));
+    const audit = el("dl","qualification-meta");meta(audit,"Creato il",formatDate(record.created_at));meta(audit,"Ultimo aggiornamento",formatDate(record.updated_at));details.append(audit);article.append(details);
   }
-  item.dataset.id = record.id;
-  item.append(dateBlock,article);
-  return item;
+  item.dataset.id = String(record.id);item.append(dateBlock,article);return item;
 }
-
 function populateStatuses() {
-  const select = $("#serviceStatus"), selected = select.value;
-  select.replaceChildren(new Option("Tutti gli stati","all"));
-  const keys = [...new Set(services.map(s=>value(s.status,"")).filter(Boolean))];
-  keys.sort((a,b)=>a.localeCompare(b,"it")).forEach(key => {
-    select.add(new Option(statusInfo[key.toLowerCase()]?.[0] || key,key));
-  });
-  select.value = keys.includes(selected) ? selected : "all";
+  const select = $("#serviceStatus"),selected = select.value;select.replaceChildren(new Option("Tutti gli stati","all"));
+  const keys = [...new Set(services.map(s => statusKey(s.status)).filter(Boolean))];
+  keys.sort((a,b) => a.localeCompare(b,"it")).forEach(key => select.add(new Option(statusLabels[key]?.[0] || key,key)));
+  select.value = keys.includes(selected) ? selected:"all";
 }
-
 function renderServices() {
   if (!servicesLoaded) return;
-  const search = $("#serviceSearch").value.trim().toLocaleLowerCase("it");
-  const period = $("#servicePeriod").value, status = $("#serviceStatus").value;
-  const today = todayKey();
+  const search = $("#serviceSearch").value.trim().toLocaleLowerCase("it"),period = $("#servicePeriod").value,status = $("#serviceStatus").value,today = todayKey();
   const filtered = services.filter(record => {
     const date = record.service_date;
     if (period === "upcoming" && (!date || date < today)) return false;
     if (period === "past" && (!date || date >= today)) return false;
-    if (status !== "all" && record.status !== status) return false;
-    return !search || [record.title,record.location,record.description].some(text =>
-      value(text,"").toLocaleLowerCase("it").includes(search));
-  }).sort((a,b)=>period === "past" ? -serviceSort(a,b) : serviceSort(a,b));
-  $("#servicesList").replaceChildren(...filtered.map(record=>renderService(record)));
-  $("#servicesCount").textContent = `${filtered.length} ${filtered.length === 1 ? "servizio visibile":"servizi visibili"} su ${services.length} caricati`;
-  $("#servicesEmpty").hidden = filtered.length > 0;
-  $("#servicesEmpty").textContent = services.length
-    ? "Nessun servizio corrisponde ai filtri. Prova a cambiare periodo o ricerca."
-    : "Non risultano servizi visibili al tuo account. L’elenco vuoto può dipendere anche dalle autorizzazioni di lettura.";
+    if (status !== "all" && statusKey(record.status) !== status) return false;
+    return !search || [record.title,record.location,record.description].some(t => value(t,"").toLocaleLowerCase("it").includes(search));
+  }).sort((a,b) => period === "past" ? -serviceSort(a,b):serviceSort(a,b));
+  const fragment = document.createDocumentFragment();filtered.forEach(r => fragment.append(renderService(r)));$("#servicesList").replaceChildren(fragment);
+  $("#servicesCount").textContent = `${filtered.length} servizi visibili su ${services.length} caricati`;
+  $("#servicesEmpty").hidden = filtered.length > 0;$("#servicesEmpty").textContent = services.length ? "Nessun servizio corrisponde ai filtri.":"Nessun servizio visibile. L’elenco vuoto può dipendere dalle autorizzazioni.";
+  D.log("INFO","filtri",`Elenco aggiornato: ${filtered.length} risultati; periodo ${period}; ricerca ${search ? "attiva":"assente"}`);
 }
-
 function renderUpcoming() {
-  const upcoming = services.filter(record => record.service_date >= todayKey() && !closed(record))
-    .sort(serviceSort).slice(0,3);
-  $("#upcomingList").replaceChildren(...upcoming.map(record=>renderService(record,true)));
-  message("upcomingMessage",upcoming.length ? "" :
-    "Non risultano prossimi servizi programmati o in corso tra quelli visibili al tuo account.");
+  const upcoming = services.filter(r => r.service_date && r.service_date >= todayKey() && !["cancelled","completed"].includes(statusKey(r.status))).sort(serviceSort).slice(0,3);
+  $("#upcomingList").replaceChildren(...upcoming.map(r => renderService(r,true)));
+  message("upcomingMessage",upcoming.length ? "":"Non risultano prossimi servizi programmati o in corso tra quelli visibili.");
+  D.log("INFO","panoramica",`${upcoming.length} prossimi servizi visualizzati`);
 }
-
 async function loadServices() {
   if (!user || signingOut) return;
-  const current = ticket("services");
-  servicesLoaded = false;
-  services = [];
-  $("#reloadServicesButton").disabled = true;
-  $("#servicesPanel").setAttribute("aria-busy","true");
-  $("#servicesList").replaceChildren();
-  $("#upcomingList").replaceChildren();
-  $("#servicesEmpty").hidden = true;
-  $("#servicesCount").textContent = "";
-  message("servicesMessage","Caricamento del calendario…","loading");
-  message("upcomingMessage","Caricamento dei prossimi servizi…","loading");
+  const current = ticket("services"),finish = D.start("servizi","Avvio caricamento calendario");
+  services = [];servicesLoaded = false;$("#reloadServicesButton").disabled = true;$("#servicesPanel").setAttribute("aria-busy","true");
+  $("#servicesList").replaceChildren();$("#upcomingList").replaceChildren();$("#servicesEmpty").hidden = true;$("#servicesCount").textContent = "";
+  message("servicesMessage","Caricamento del calendario…","loading");message("upcomingMessage","Caricamento…","loading");
   try {
-    if (!["title","name"].includes(CONFIG.servicesTitleColumn)) throw new Error("Colonna titolo non valida");
-    const title = CONFIG.servicesTitleColumn === "name" ? "title:name" : "title";
-    const columns = `id,${title},description,service_date,start_time,end_time,location,status,created_by,created_at,updated_at`;
-    let all = [], offset = 0;
-    // Paginazione per evitare il limite predefinito dei risultati Supabase.
+    if (!["title","name"].includes(CONFIG.servicesTitleColumn) || !Number.isInteger(CONFIG.pageSize) || CONFIG.pageSize < 1) throw new Error();
+    const title = CONFIG.servicesTitleColumn === "name" ? "title:name":"title",all = [];let offset = 0,pageNumber = 0;
     while (true) {
-      const {data,error} = await client.from("services").select(columns)
-        .order("service_date",{ascending:true,nullsFirst:false})
-        .order("start_time",{ascending:true,nullsFirst:false})
-        .order("id",{ascending:true})
-        .range(offset,offset + CONFIG.pageSize - 1);
-      if (!current()) return;
+      D.log("INFO","servizi",`Richiesta pagina ${++pageNumber}`);
+      const {data,error} = await client.from("services").select(`id,${title},description,service_date,start_time,end_time,location,status,created_by,created_at,updated_at`)
+        .order("service_date",{ascending:true,nullsFirst:false}).order("start_time",{ascending:true,nullsFirst:false}).order("id",{ascending:true}).range(offset,offset+CONFIG.pageSize-1);
+      if (!current()) { finish("Risposta obsoleta ignorata","AVVISO");return; }
       if (error) throw error;
-      const page = data || [];
-      all.push(...page);
-      if (page.length < CONFIG.pageSize) break;
-      offset += page.length;
+      const page = data || [];D.log("INFO","servizi",`Pagina ricevuta: ${page.length} record`);
+      if (!page.length) break;all.push(...page);offset += page.length;
     }
-    services = all;
-    servicesLoaded = true;
-    populateStatuses();
-    renderServices();
-    renderUpcoming();
+    services = all;servicesLoaded = true;populateStatuses();renderServices();renderUpcoming();
     message("servicesMessage",`Calendario aggiornato alle ${new Intl.DateTimeFormat("it-IT",{hour:"2-digit",minute:"2-digit"}).format(new Date())}.`);
+    finish(`${services.length} servizi caricati`);
   } catch (error) {
+    finish("Caricamento non riuscito","ERRORE");
     if (current()) {
-      console.error("Lettura servizi:",error?.code || error?.message);
-      message("servicesMessage","Impossibile caricare i servizi. Riprova; se il problema persiste, verifica i permessi SELECT/RLS e il nome della colonna del titolo nel CONFIG: title oppure name.","error");
-      message("upcomingMessage","Il calendario non è disponibile. Non possiamo stabilire se ci siano servizi in programma.","error");
+      databaseError("servizi",error);message("servicesMessage","Impossibile caricare i servizi. Verifica connessione, permessi SELECT/RLS e CONFIG.servicesTitleColumn.","error");
+      message("upcomingMessage","Calendario non disponibile: impossibile stabilire se ci siano servizi in programma.","error");
     }
   } finally {
-    if (current()) {
-      $("#reloadServicesButton").disabled = false;
-      $("#servicesPanel").setAttribute("aria-busy","false");
-    }
+    if (current()) { $("#reloadServicesButton").disabled = false;$("#servicesPanel").setAttribute("aria-busy","false"); }
   }
 }
-
-$("#serviceFilters").addEventListener("submit",event=>event.preventDefault());
-$("#serviceSearch").addEventListener("input",renderServices);
-$("#servicePeriod").addEventListener("change",renderServices);
-$("#serviceStatus").addEventListener("change",renderServices);
-$("#resetFiltersButton").addEventListener("click",()=>{
-  $("#serviceSearch").value = "";
-  $("#servicePeriod").value = "upcoming";
-  $("#serviceStatus").value = "all";
-  renderServices();
+$("#serviceFilters").addEventListener("submit",e => e.preventDefault());
+let searchTimer;
+$("#serviceSearch").addEventListener("input",() => { clearTimeout(searchTimer);searchTimer = setTimeout(renderServices,200); });
+$("#servicePeriod").addEventListener("change",renderServices);$("#serviceStatus").addEventListener("change",renderServices);
+$("#resetFiltersButton").addEventListener("click",() => {
+  $("#serviceSearch").value = "";$("#servicePeriod").value = "upcoming";$("#serviceStatus").value = "all";
+  D.log("INFO","filtri","Filtri reimpostati");renderServices();
 });
-$("#reloadServicesButton").addEventListener("click",loadServices);
-$("#reloadProfileButton").addEventListener("click",loadProfile);
-$("#reloadQualificationsButton").addEventListener("click",loadQualifications);
+$("#reloadServicesButton").addEventListener("click",loadServices);$("#reloadProfileButton").addEventListener("click",loadProfile);$("#reloadQualificationsButton").addEventListener("click",loadQualifications);
 
 async function initialize() {
-  if (initializing) return;
-  initializing = true;
-  generation++;
-  user = null;
-  $("#app").hidden = true;
-  $("#authGate").hidden = false;
-  $("#gateActions").hidden = true;
-  $("#retryButton").disabled = true;
-  $("#gateTitle").textContent = "Verifica dell’accesso.";
-  $("#gateMessage").textContent = "Stiamo verificando la tua sessione.";
+  if (initializing || signingOut || suspended) return;
+  initializing = true;const currentGeneration = ++generation,finish = D.start("inizializzazione","Verifica accesso");
+  user = null;clearPersonalData();$("#app").hidden = true;$("#authGate").hidden = false;$("#gateActions").hidden = true;$("#retryButton").disabled = true;
+  $("#gateTitle").textContent = "Verifica dell’accesso.";$("#gateMessage").textContent = "Stiamo verificando la tua sessione.";
   try {
-    if (!["http:","https:"].includes(location.protocol)) throw new Error("Apri il sito con un server HTTP locale o HTTPS, non con file://.");
+    if (!["http:","https:"].includes(location.protocol)) throw new Error("protocol");
     if (!client) {
+      D.log("INFO","supabase","Caricamento libreria");
       const {createClient} = await import("https://esm.sh/@supabase/supabase-js@2");
-      client = createClient(CONFIG.supabaseUrl,CONFIG.supabasePublicKey,{
-        auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}
-      });
+      if (currentGeneration !== generation) return;
+      client = createClient(CONFIG.supabaseUrl,CONFIG.supabasePublicKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+      D.log("INFO","supabase","Client creato");
     }
     if (!subscription) {
-      const {data} = client.auth.onAuthStateChange((event,session)=>{
+      const {data} = client.auth.onAuthStateChange((event,session) => {
+        if (["SIGNED_IN","SIGNED_OUT","TOKEN_REFRESHED"].includes(event)) D.log("INFO","autenticazione",event);
         if (event === "SIGNED_OUT" && !signingOut) redirect();
         if (event === "SIGNED_IN" && user && session?.user.id !== user.id) {
-          user = null; generation++; $("#app").hidden = true;
-          setTimeout(initialize,0);
+          D.log("AVVISO","sessione","Cambio account rilevato; nuova verifica");
+          user = null;generation++;$("#app").hidden = true;
+          setTimeout(() => { if (!initializing) initialize(); },0);
         }
-      });
-      subscription = data.subscription;
+      });subscription = data.subscription;
     }
-  const { data: session, error: sessionError } =
-  await client.auth.getSession();
-
-if (sessionError) throw sessionError;
-
-if (!session.session) {
-  redirect();
-  return;
-}
-
-const { data, error } = await client.auth.getUser();
-
-if (userError) {
-  if ([401, 403].includes(userError.status)) {
-    redirect();
-    return;
-  }
-
-  throw userError;
-}
-
-    if (!data.user) { redirect(); return; }
-    user = data.user;
-    setAll("[data-user-email]",user.email || "Email non disponibile");
-    $("#userId").textContent = user.id;
-    $("#createdAt").textContent = formatDate(user.created_at);
-    $("#today").dateTime = todayKey();
-    $("#today").textContent = new Intl.DateTimeFormat("it-IT",{
-      weekday:"long",
-      day:"numeric",
-      month:"long",
-      year:"numeric"
-    }).format(new Date());
-
-    $("#authGate").hidden = true;
-    $("#app").hidden = false;
-    await Promise.all([
-      loadProfile(),
-      loadQualifications(),
-      loadServices()
-    ]);
-
+    D.log("INFO","sessione","Lettura sessione");
+    const {data:sessionData,error:sessionError} = await client.auth.getSession();
+    if (currentGeneration !== generation) return;
+    if (sessionError) throw sessionError;
+    if (!sessionData.session) { finish("Sessione assente","AVVISO");redirect();return; }
+    D.log("INFO","sessione","Sessione presente; verifica utente sul servizio");
+    const {data,error:userError} = await client.auth.getUser();
+    if (currentGeneration !== generation) return;
+    if (userError) {
+      if ([401,403].includes(userError.status)) { finish("Sessione non autorizzata","AVVISO");redirect();return; }
+      throw userError;
+    }
+    if (!data.user) { finish("Utente assente","AVVISO");redirect();return; }
+    user = data.user;setAll("[data-user-email]",user.email || "Email non disponibile");
+    $("#userId").textContent = user.id;$("#createdAt").textContent = formatDate(user.created_at);updateToday();showView("overview",false);
+    $("#authGate").hidden = true;$("#app").hidden = false;D.log("INFO","sessione","Utente verificato; applicazione visibile");
+    D.log("INFO","inizializzazione","Avvio letture parallele: profilo, abilitazioni, servizi");
+    await Promise.all([loadProfile(),loadQualifications(),loadServices()]);
+    if (currentGeneration === generation) finish("Letture iniziali terminate; eventuali errori sono indicati nelle rispettive sezioni");
   } catch (error) {
-    console.error("Errore durante la verifica della sessione:", error);
-
-    gate(
-      "Verifica non riuscita.",
-      "Errore: " + (error?.message || String(error))
-    );
-
+    finish("Verifica accesso non riuscita","ERRORE");
+    if (currentGeneration === generation) gate("Verifica non riuscita.",error.message === "protocol"
+      ? "Apri il sito con un server HTTP locale o HTTPS, non con file://."
+      : "Impossibile verificare la sessione. Controlla la connessione e riprova. Se persiste, contatta il coordinatore.");
   } finally {
-    initializing = false;
-    $("#retryButton").disabled = false;
+    initializing = false;$("#retryButton").disabled = false;
   }
 }
-
-$("#retryButton").addEventListener("click",initialize);
-$("#logoutButton").addEventListener("click",async()=>{
+$("#retryButton").addEventListener("click",() => { D.log("INFO","sessione","Nuovo tentativo richiesto");initialize(); });
+$("#logoutButton").addEventListener("click",async () => {
   if (!client || signingOut) return;
-  signingOut = true;
-  $("#logoutButton").disabled = true;
-  $("#logoutButton").textContent = "Uscita…";
-  message("sessionMessage","");
+  const finish = D.start("uscita","Avvio uscita dalla sessione locale");
+  signingOut = true;generation++;$("#logoutButton").disabled = true;$("#logoutButton").textContent = "Uscita…";message("sessionMessage","");
   try {
-    const {error} = await client.auth.signOut({scope:"local"});
-    if (error) throw error;
-    redirect();
+    const {error} = await client.auth.signOut({scope:"local"});if (error) throw error;
+    clearPersonalData();finish("Uscita completata");redirect();
   } catch {
-    message("sessionMessage","Uscita non riuscita. Riprova prima di lasciare il dispositivo.","error");
+    finish("Uscita non riuscita","ERRORE");message("sessionMessage","Uscita non riuscita. Riprova prima di lasciare il dispositivo.","error");
   } finally {
-    signingOut = false;
-    $("#logoutButton").disabled = false;
-    $("#logoutButton").textContent = "Esci";
+    signingOut = false;$("#logoutButton").disabled = false;$("#logoutButton").textContent = "Esci";
+    ["reloadProfileButton","reloadQualificationsButton","reloadServicesButton"].forEach(id => $("#"+id).disabled = false);
+    ["profilePanel","qualificationsPanel","servicesPanel"].forEach(id => $("#"+id).setAttribute("aria-busy","false"));
+    if (user) {
+      // Riprende le letture invalidate se l’uscita è fallita.
+      loadProfile();loadQualifications();loadServices();
+    }
   }
 });
-window.addEventListener("pagehide",()=>{
-  generation++;
-  subscription?.unsubscribe();
-  subscription = null;
+window.addEventListener("pagehide",() => {
+  suspended = true;generation++;subscription?.unsubscribe();subscription = null;$("#app").hidden = true;
+  D.log("INFO","pagina","Pagina sospesa; richieste invalidate");
 });
-window.addEventListener("pageshow",event=>{if(event.persisted) initialize();});
+window.addEventListener("pageshow",event => {
+  suspended = false;
+  if (event.persisted) {
+    D.log("INFO","pagina","Ripristino dalla cache del browser");
+    const resume = () => { if (initializing) setTimeout(resume,50);else initialize(); };
+    resume();
+  }
+});
+document.addEventListener("visibilitychange",() => {
+  if (document.visibilityState === "visible" && user && !signingOut && !suspended) {
+    updateToday();if (servicesLoaded) { renderServices();renderUpcoming(); }
+  }
+});
 initialize();
 </script>
 </body>

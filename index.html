@@ -1,295 +1,420 @@
 <!DOCTYPE html>
+<!-- FILE: index.html — salva questo file accanto ad app.html -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#183a3b">
-<meta name="description" content="Accesso riservato ai volontari di Protezione Civile.">
 <title>Accedi — Presenza</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#183a3b;--muted:#71817f;--paper:#f5f6f2;--line:#dce4dc;--orange:#d96832}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}button,input{font:inherit}button,a,input{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}h1,h2,.brand{font-family:'Manrope',sans-serif}.layout{min-height:100svh;display:grid;grid-template-columns:1fr}.visual{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:32px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;letter-spacing:-1px;text-decoration:none;width:fit-content}.brand-dot{color:#ed976c}.shield{width:33px;height:37px;background:#ed976c;clip-path:polygon(50% 0,100% 20%,90% 74%,50% 100%,10% 74%,0 20%);display:grid;place-items:center;color:var(--ink);font-size:24px}.brand-sub{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#b1cac3;margin-top:12px}.story{position:relative;z-index:1;margin:40px 0 24px;max-width:470px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.9px;text-transform:uppercase;color:var(--orange)}.visual .eyebrow{color:#ed976c}.story h1{font-size:clamp(36px,4.5vw,64px);line-height:1.08;letter-spacing:-2.6px;margin:20px 0}.story h1 span{color:#b8d0bd}.story p{color:#c2d4cd;font-size:14px;line-height:1.85;max-width:340px}.visual-footer{position:relative;z-index:1;margin-top:auto;display:flex;gap:10px;align-items:center;color:#b9cfc6;font-size:11px;line-height:1.7}.dot{width:7px;height:7px;background:#b8d0bd;border-radius:50%;flex-shrink:0}.terrain{position:absolute;width:740px;height:740px;right:-350px;bottom:-380px;opacity:.28;transform:rotate(-18deg);pointer-events:none}.terrain ellipse{fill:none;stroke:#a2c1af;stroke-width:1}.coordinate{position:absolute;right:45px;top:42%;width:12px;height:12px;border:1px solid #eaa27a;border-radius:50%}.coordinate:after{content:"";position:absolute;inset:-12px;border:1px solid #eaa27a50;border-radius:50%}.access{padding:32px 24px;display:flex;flex-direction:column;min-width:0}.access-top{display:flex;justify-content:space-between;gap:16px;font-size:11px;color:var(--muted);align-items:center}.secure{display:flex;align-items:center;gap:6px}.secure svg{width:14px;height:14px}.form-area{width:100%;max-width:400px;margin:55px auto}.form-area h2{font-size:32px;letter-spacing:-1.2px;margin:12px 0 10px}.intro{color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 30px}.field{display:block;font-size:12px;font-weight:700;margin-bottom:20px}.input-wrap{position:relative;margin-top:9px}.input-wrap>svg{position:absolute;left:15px;top:17px;width:18px;height:18px;color:#8b9b94;pointer-events:none}input{width:100%;height:53px;background:white;border:1px solid #ced9cf;border-radius:9px;padding:0 14px 0 44px;color:var(--ink);font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}input:focus{border-color:var(--ink);box-shadow:0 0 0 3px #183a3b0c}input::placeholder{color:#9aa79f}.password-input{padding-right:53px}.eye{position:absolute;right:7px;top:8px;width:37px;height:37px;border:0;background:transparent;border-radius:6px;color:var(--muted);display:grid;place-items:center}.eye:hover{background:var(--paper)}.eye svg{width:19px;height:19px}.form-options{display:flex;justify-content:flex-end;margin:-4px 0 24px}.text-button{border:0;background:none;padding:0;color:var(--ink);font-size:12px;text-decoration:underline;text-underline-offset:4px}.text-button:hover{color:var(--orange)}.primary{background:var(--ink);color:white;border:0;width:100%;padding:15px 18px;border-radius:9px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:12px;transition:background .2s,transform .2s}.primary:hover{background:#2c5553}.primary:active{transform:scale(.985)}.primary:disabled{cursor:wait;opacity:.65}.primary svg{width:17px;height:17px}.message{font-size:12px;line-height:1.7;padding:13px 15px;border-radius:8px;margin:0 0 20px;background:#fff0e7;border:1px solid #edcfba;color:#85431f}.message.success{background:#eaf3e9;border-color:#c9decc;color:#2a6545}.message[hidden]{display:none}.invite{border-top:1px solid var(--line);padding-top:23px;margin-top:30px;display:flex;gap:12px}.invite-icon{background:#e8eee4;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}.invite-icon svg{width:16px;height:16px}.invite strong{font-size:12px;display:block;margin:1px 0 5px}.invite p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.access-footer{margin-top:auto;max-width:520px;align-self:center;font-size:10px;line-height:1.7;color:var(--muted);text-align:center}.back{margin-bottom:24px;display:flex;gap:7px;align-items:center;text-decoration:none}.setup{max-width:400px;width:100%;margin:0 auto 26px;border-top:1px solid var(--line);padding-top:14px;font-size:11px;line-height:1.8;color:var(--muted)}.setup summary{cursor:pointer;color:var(--ink);font-weight:600}.setup ol{padding-left:18px}.setup code{color:var(--ink);overflow-wrap:anywhere}.setup strong{color:var(--ink)}.fade{animation:reveal .65s both}.story{animation-delay:.12s}.form-area{animation-delay:.2s}@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(min-width:850px){.layout{grid-template-columns:minmax(340px,.92fr) minmax(430px,1.08fr)}.visual{padding:48px 52px;min-height:100svh}.story{margin:auto 0;padding:65px 0 90px}.access{padding:40px 48px 24px}.form-area{margin:auto;padding:60px 0 40px}.terrain{right:-300px;bottom:-260px}.visual-footer{margin-top:0}}@media(max-width:849px){.visual{padding:25px 24px 28px}.story{margin:26px 0 0}.story h1{font-size:35px;margin:12px 0;letter-spacing:-1.5px}.story p{margin-bottom:0;font-size:12px;max-width:380px}.visual-footer,.coordinate{display:none}.terrain{bottom:-600px}.form-area{margin:32px auto}.access-top{max-width:400px;width:100%;margin:auto}.form-area h2{font-size:29px}.access{padding-top:23px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--ink:#183a3b;--paper:#f5f6f2;--muted:#617570;--line:#dce4dc;--orange:#ad4b22;--peach:#ed976c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+h1,h2,h3,.brand{font-family:"Manrope",sans-serif}
+button,input{font:inherit}button{cursor:pointer;transition:background .2s,transform .2s}button:active{transform:scale(.98)}button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.layout{min-height:100svh;display:grid}
+.visual{position:relative;overflow:hidden;background:var(--ink);color:white;padding:28px 24px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;font-size:27px;font-weight:800;letter-spacing:-1px}.brand b{color:var(--peach)}
+.shield{display:grid;place-items:center;width:33px;height:37px;background:var(--peach);color:var(--ink);clip-path:polygon(50% 0,100% 20%,90% 74%,50% 100%,10% 74%,0 20%)}
+.brand-sub{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:#bbd0c7;margin-top:12px}
+.story{position:relative;z-index:1;margin:30px 0 0;max-width:470px}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--orange)}.visual .eyebrow{color:var(--peach)}
+.story h1{font-size:clamp(35px,4.5vw,64px);line-height:1.08;letter-spacing:-2px;margin:18px 0}.story h1 span{color:#b8d0bd}
+.story p{color:#c2d4cd;font-size:13px;line-height:1.85;max-width:340px}
+.terrain{position:absolute;width:650px;height:650px;right:-340px;bottom:-500px;border-radius:50%;background:repeating-radial-gradient(ellipse,transparent 0 27px,#b8d0bd45 28px 29px);pointer-events:none}
+.visual-footer{display:none;font-size:11px;color:#b9cfc6;line-height:1.7}
+.access{padding:26px 24px;display:flex;flex-direction:column;min-width:0}.access-top{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px}
+.form-area{width:100%;max-width:400px;margin:35px auto}.form-area h2{font-size:32px;letter-spacing:-1.2px;margin:12px 0 10px}
+.intro{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:28px}
+.field{margin-bottom:20px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:9px}
+.input-wrap{position:relative}input:not([type=checkbox]){width:100%;height:53px;border:1px solid #ced9cf;border-radius:9px;background:white;color:var(--ink);padding:0 15px}
+input::placeholder{color:var(--muted)}input:focus{border-color:var(--ink)}.password{padding-right:75px!important}
+.eye{position:absolute;right:8px;top:9px;height:35px;border:0;border-radius:5px;background:transparent;color:var(--muted);font-size:11px}.eye:hover{background:var(--paper)}
+.options{text-align:right;margin:-3px 0 24px}
+.link{background:transparent;border:0;padding:0;color:var(--ink);font-size:12px;text-decoration:underline;text-underline-offset:4px}.link:hover{color:var(--orange)}
+.primary{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:15px;border:0;border-radius:9px;background:var(--ink);color:white;font-size:13px;font-weight:700}.primary:hover{background:#2c5553}
+.message{padding:13px 15px;background:#fff0e7;border:1px solid #edcfba;color:#85431f;font-size:12px;line-height:1.7;border-radius:8px;margin:18px 0;overflow-wrap:anywhere}.message.success{background:#eaf3e9;border-color:#c9decc;color:#2a6545}
+.back{margin-bottom:20px}.invite{border-top:1px solid var(--line);padding-top:23px;margin-top:30px;font-size:12px}.invite p{color:var(--muted);line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:10px;line-height:1.7;margin-top:auto}
+.settings{max-width:400px;width:100%;margin:0 auto 25px;border-top:1px solid var(--line);padding-top:18px;font-size:12px}
+summary{cursor:pointer;font-weight:700}.settings p{color:var(--muted);line-height:1.7}.check{display:flex;align-items:center;gap:10px;margin:13px 0}.check input{accent-color:var(--ink);width:18px;height:18px}
+.fade{animation:reveal .6s both}.story{animation-delay:.1s}.form-area{animation-delay:.2s}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.debug-toggle{position:fixed;bottom:16px;right:16px;z-index:90;background:var(--ink);color:white;border:1px solid #8daaa0;border-radius:7px;padding:11px 16px;font-size:12px;box-shadow:0 4px 20px #0002}
+.debug-panel{position:fixed;z-index:100;bottom:16px;right:16px;width:min(650px,calc(100vw - 32px));max-height:75svh;display:flex;flex-direction:column;background:#fff;color:var(--ink);border:1px solid #bacac0;border-radius:10px;box-shadow:0 15px 60px #0003}
+.debug-head{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.debug-head h2{margin:0;font-size:16px}
+.debug-tools{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap}.debug-tools button,.debug-head button{padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:5px;font-size:12px}.debug-tools button:hover{background:#e3ecdf}
+.debug-help,.debug-status{margin:0;padding:0 16px 12px;font-size:11px;line-height:1.6;color:var(--muted)}
+.debug-output{margin:0;padding:14px 16px;overflow:auto;border-top:1px solid var(--line);font-family:"DM Sans",sans-serif;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;min-height:100px}
+@media(min-width:850px){.layout{grid-template-columns:.92fr 1.08fr}.visual{padding:48px 52px}.story{margin:auto 0;padding:65px 0 90px}.visual-footer{display:block}.terrain{bottom:-270px}.access{padding:40px 48px 25px}.form-area{margin:auto;padding:55px 0 35px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m2-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-</svg>
-
 <main class="layout">
 <section class="visual" aria-label="Presenza, Protezione Civile">
-<div class="fade"><div class="brand"><span class="shield" aria-hidden="true">+</span>presenza<span class="brand-dot">.</span></div><div class="brand-sub">Protezione civile · volontari</div></div>
+<div class="fade"><div class="brand"><span class="shield" aria-hidden="true">+</span>presenza<b>.</b></div><div class="brand-sub">Protezione civile · volontari</div></div>
 <div class="story fade"><div class="eyebrow">Il tuo spazio operativo</div><h1>Una squadra.<br>Un obiettivo.<br><span>Esserci, insieme.</span></h1><p>Servizi, disponibilità e impegni.<br>Un punto di incontro per chi mette il proprio tempo al servizio della comunità.</p></div>
-<svg class="terrain" viewBox="0 0 740 740" aria-hidden="true"><ellipse cx="370" cy="370" rx="330" ry="300"/><ellipse cx="370" cy="370" rx="302" ry="274"/><ellipse cx="370" cy="370" rx="274" ry="248"/><ellipse cx="370" cy="370" rx="246" ry="222"/><ellipse cx="370" cy="370" rx="218" ry="196"/><ellipse cx="370" cy="370" rx="190" ry="170"/><ellipse cx="370" cy="370" rx="162" ry="144"/><ellipse cx="370" cy="370" rx="134" ry="118"/><ellipse cx="370" cy="370" rx="106" ry="92"/><ellipse cx="370" cy="370" rx="78" ry="66"/></svg>
-<div class="coordinate" aria-hidden="true"></div>
-<div class="visual-footer"><span class="dot"></span><span>Il valore di esserci.<br>Il lavoro di una comunità.</span></div>
+<div class="terrain" aria-hidden="true"></div><div class="visual-footer">● Il valore di esserci.<br>Il lavoro di una comunità.</div>
 </section>
-
 <section class="access" aria-labelledby="formTitle">
-<div class="access-top"><span>AREA VOLONTARI</span><span class="secure"><svg aria-hidden="true"><use href="#lock"/></svg>Accesso riservato</span></div>
+<div class="access-top"><span>AREA VOLONTARI</span><span>Accesso riservato</span></div>
 <div class="form-area fade">
 <div class="eyebrow" id="formEyebrow">Bentornato in squadra</div>
-<h2 id="formTitle">Accedi a Presenza.</h2>
+<h2 id="formTitle" tabindex="-1">Accedi a Presenza.</h2>
 <p class="intro" id="formIntro">Utilizza l’email associata al tuo account e la tua password per entrare nello spazio operativo.</p>
-
-<button class="text-button back" id="backButton" type="button" hidden>← Torna all’accesso</button>
+<button class="link back" id="backButton" type="button" hidden>← Torna all’accesso</button>
 <div class="message" id="message" role="status" aria-live="polite" hidden></div>
 <form id="loginForm">
-<label class="field">Email del volontario<div class="input-wrap"><svg aria-hidden="true"><use href="#mail"/></svg><input id="email" type="email" name="email" autocomplete="username" placeholder="nome@esempio.it" required maxlength="254"></div></label>
-<label class="field">Password<div class="input-wrap"><svg aria-hidden="true"><use href="#lock"/></svg><input class="password-input" id="password" type="password" name="password" autocomplete="current-password" placeholder="La tua password" required><button class="eye" type="button" data-toggle="password" aria-label="Mostra password" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/></svg></button></div></label>
-<div class="form-options"><button class="text-button" id="forgotButton" type="button">Hai dimenticato la password?</button></div>
-<button class="primary" type="submit"><span>Accedi allo spazio operativo</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<div class="field"><label for="email">Email del volontario</label><input id="email" type="email" autocomplete="username" placeholder="nome@esempio.it" maxlength="254" required></div>
+<div class="field"><label for="password">Password</label><div class="input-wrap"><input class="password" id="password" type="password" autocomplete="current-password" placeholder="La tua password" required><button class="eye" type="button" data-toggle="password" aria-label="Mostra password" aria-pressed="false">Mostra</button></div></div>
+<div class="options"><button class="link" id="forgotButton" type="button">Hai dimenticato la password?</button></div>
+<button class="primary" type="submit"><span>Accedi allo spazio operativo</span> →</button>
 </form>
-
 <form id="resetForm" hidden>
-<label class="field">Email del tuo account<div class="input-wrap"><svg aria-hidden="true"><use href="#mail"/></svg><input id="resetEmail" type="email" autocomplete="email" placeholder="nome@esempio.it" required maxlength="254"></div></label>
-<button class="primary" type="submit"><span>Invia il link di recupero</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<div class="field"><label for="resetEmail">Email del tuo account</label><input id="resetEmail" type="email" autocomplete="email" placeholder="nome@esempio.it" maxlength="254" required></div>
+<button class="primary" type="submit"><span>Invia il link di recupero</span> →</button>
 </form>
-
 <form id="updateForm" hidden>
-<label class="field">Nuova password<div class="input-wrap"><svg aria-hidden="true"><use href="#lock"/></svg><input class="password-input" id="newPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Almeno 12 caratteri" required><button class="eye" type="button" data-toggle="newPassword" aria-label="Mostra password" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/></svg></button></div></label>
-<label class="field">Conferma password<div class="input-wrap"><svg aria-hidden="true"><use href="#lock"/></svg><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Ripeti la nuova password" required></div></label>
-<button class="primary" type="submit"><span>Salva la nuova password</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<div class="field"><label for="newPassword">Nuova password</label><div class="input-wrap"><input class="password" id="newPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Almeno 12 caratteri" required><button class="eye" type="button" data-toggle="newPassword" aria-label="Mostra password" aria-pressed="false">Mostra</button></div></div>
+<div class="field"><label for="confirmPassword">Conferma password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Ripeti la nuova password" required></div>
+<button class="primary" type="submit"><span>Salva la nuova password</span> →</button>
 </form>
-
-<div class="invite"><div class="invite-icon"><svg aria-hidden="true"><use href="#users"/></svg></div><div><strong>Non hai ancora un account?</strong><p>L’accesso è destinato ai volontari autorizzati. Contatta il coordinatore per ricevere le credenziali.</p></div></div>
+<div class="invite"><strong>Non hai ancora un account?</strong><p>L’accesso è destinato ai volontari autorizzati. Contatta il coordinatore per ricevere le credenziali.</p></div>
+<noscript><p class="message">Abilita JavaScript per accedere.</p></noscript>
 </div>
 
-<details class="setup" id="setupInstructions" hidden>
-<summary>Configurazione richiesta · istruzioni per il gestore</summary>
-<ol>
-<li>Salva questo file come <code>login.html</code> nello stesso repository della pagina operativa.</li>
-<li>Crea un progetto Supabase e abilita l’autenticazione <strong>Email / Password</strong>. Per accessi solo autorizzati, disabilita le nuove registrazioni pubbliche.</li>
-<li>Nel blocco <code>CONFIG</code> di questo file inserisci URL del progetto, chiave pubblicabile e percorso della pagina operativa, ad esempio <code>index.html</code>.</li>
-<li>In Authentication → URL Configuration autorizza l’URL HTTPS completo di <code>login.html</code> per il recupero password. Per i test locali autorizza anche il relativo indirizzo localhost.</li>
-<li>Crea gli utenti da Authentication → Users. Non inserire credenziali reali in GitHub. Per inviti e recupero password in produzione configura un servizio SMTP.</li>
-<li><strong>Proteggi anche la pagina operativa:</strong> verifica l’utente con <code>supabase.auth.getUser()</code> prima di visualizzarla e rimanda qui se non autenticato. Aggiungi il pulsante di uscita tramite <code>supabase.auth.signOut()</code>.</li>
-<li><strong>La schermata di login non protegge da sola i dati:</strong> sposta servizi e disponibilità nel database Supabase e configura RLS e ruoli. I dati attuali in localStorage rimangono locali e non condivisi.</li>
-</ol>
-<p>Usa esclusivamente la chiave <strong>publishable</strong> o <strong>anon</strong>: mai una chiave secret o service_role nel browser. Pubblica su GitHub Pages, non sul semplice visualizzatore di file github.com.</p>
+<details class="settings">
+<summary>Diagnostica · strumenti di assistenza</summary>
+<p>Attiva solo i file che vuoi controllare. La scelta resta su questo browser e non modifica le autorizzazioni. Per registrare anche l’avvio della pagina, attiva la diagnostica e ricarica.</p>
+<label class="check"><input id="debugIndex" type="checkbox">Registra index.html · accesso</label>
+<label class="check"><input id="debugApp" type="checkbox">Registra app.html · spazio operativo</label>
+<label class="check"><input id="debugVisible" type="checkbox">Mostra il pannello nella pagina</label>
+<p>I messaggi sono disponibili anche nella console del browser. “Copia log” permette di inviarli a chi ti assiste. Controllali comunque prima di condividerli.</p>
+<button class="link" id="reloadPage" type="button">Ricarica per tracciare dall’inizio ↻</button>
 </details>
-<footer class="access-footer">Presenza · Coordinamento volontari<br>Non condividere la tua password. Se utilizzi un dispositivo condiviso, esci dall’account al termine.</footer>
+<footer>Presenza · Coordinamento volontari<br>Non condividere la password. Su un dispositivo condiviso, esci al termine.</footer>
 </section>
 </main>
 
-<script type="module">
+<button id="debugToggle" class="debug-toggle" type="button" aria-controls="debugPanel" aria-expanded="false" hidden>Diagnostica</button>
+<section id="debugPanel" class="debug-panel" aria-labelledby="debugTitle" hidden>
+<div class="debug-head"><h2 id="debugTitle">Diagnostica · index.html</h2><button id="debugClose" type="button">Chiudi</button></div>
+<div class="debug-tools"><button id="debugCopy" type="button">Copia log</button><button id="debugClear" type="button">Svuota log</button><button id="debugDisable" type="button">Disattiva questo file</button></div>
+<p class="debug-help">Sequenza degli eventi diagnostici dei file attivati, non di ogni istruzione. Massimo 300 messaggi per scheda. Password, email, token e contenuti del database non vengono registrati.</p>
+<p id="debugStatus" class="debug-status" role="status" aria-live="polite"></p>
+<pre id="debugOutput" class="debug-output" tabindex="0" aria-label="Registro diagnostico"></pre>
+</section>
+
+<script>
 /*
-  CONFIGURAZIONE
-  Questa pagina usa autenticazione reale Supabase, non credenziali simulate.
-  Configurare la protezione anche nella pagina operativa e RLS nel database.
-  Per sviluppo locale usare un server HTTP (es. Live Server), non file://.
+  Modulo diagnostico autonomo, identico nei due file.
+  Preferenze: localStorage (browser).
+  Registro limitato: sessionStorage (scheda), condiviso tra index e app.
+  Non invia log a un server. Non registra oggetti Supabase o messaggi grezzi.
 */
+window.PresenzaDebug = (() => {
+  const FILE = "index.html";
+  const SETTINGS = "presenza:diagnostics:v1", LOGS = "presenza:diagnostics:logs:v1";
+  const defaults = () => ({index:false,app:false,visible:true});
+  let preferences = defaults(), records = [], sequence = 0, opened = false;
+  const $ = id => document.getElementById(id);
+  try { preferences = {...defaults(),...JSON.parse(localStorage.getItem(SETTINGS) || "{}")}; } catch {}
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(LOGS) || "[]");
+    if (Array.isArray(stored)) records = stored.filter(r => r && typeof r.text === "string" && typeof r.time === "string").slice(-300);
+  } catch {}
+  sequence = records.reduce((n,r) => Math.max(n,Number(r.number) || 0),0);
+  const enabled = () => preferences[FILE === "index.html" ? "index":"app"] === true;
+  function saveRecords() {
+    try { sessionStorage.setItem(LOGS,JSON.stringify(records)); } catch {}
+  }
+  function render() {
+    $("debugOutput").textContent = records.length
+      ? records.map(r => `${r.number}. ${r.time} [${r.file}] [${r.level}] ${r.text}`).join("\n")
+      : "Nessun messaggio. Attiva il file e ripeti l’operazione o ricarica.";
+    $("debugOutput").scrollTop = $("debugOutput").scrollHeight;
+  }
+  function sync() {
+    $("debugToggle").hidden = !enabled() || preferences.visible !== true;
+    $("debugPanel").hidden = !enabled() || preferences.visible !== true || !opened;
+    $("debugToggle").setAttribute("aria-expanded",String(!$("debugPanel").hidden));
+    if ($("debugIndex")) $("debugIndex").checked = preferences.index === true;
+    if ($("debugApp")) $("debugApp").checked = preferences.app === true;
+    if ($("debugVisible")) $("debugVisible").checked = preferences.visible === true;
+    render();
+  }
+  function configure(patch) {
+    preferences = {...preferences,...patch};
+    try { localStorage.setItem(SETTINGS,JSON.stringify(preferences)); }
+    catch { $("debugStatus").textContent = "Preferenze valide solo per questa pagina: memoria del browser non disponibile."; }
+    sync();
+  }
+  function log(level,area,text) {
+    if (!enabled()) return;
+    // Chiamare soltanto con messaggi statici e conteggi non personali.
+    const record = {
+      number:++sequence,time:new Date().toISOString(),file:FILE,
+      level,text:`${area} — ${text}`
+    };
+    records.push(record);
+    if (records.length > 300) records.shift();
+    saveRecords();
+    const method = level === "ERRORE" ? "error" : level === "AVVISO" ? "warn":"info";
+    console[method](`[Presenza][${FILE}][${level}] ${record.text}`);
+    render();
+  }
+  function start(area,text) {
+    const began = performance.now();
+    log("INFO",area,text);
+    let finished = false;
+    return (outcome = "Operazione completata",level = "INFO") => {
+      if (finished) return;
+      finished = true;
+      log(level,area,`${outcome} · ${Math.round(performance.now()-began)} ms`);
+    };
+  }
+  $("debugToggle").addEventListener("click",() => { opened = true;sync();$("debugClose").focus(); });
+  $("debugClose").addEventListener("click",() => { opened = false;sync();$("debugToggle").focus(); });
+  $("debugPanel").addEventListener("keydown",event => {
+    if (event.key === "Escape") { opened = false;sync();$("debugToggle").focus(); }
+  });
+  $("debugClear").addEventListener("click",() => { records = [];sequence = 0;saveRecords();render();$("debugStatus").textContent = "Registro svuotato."; });
+  $("debugDisable").addEventListener("click",() => {
+    configure({[FILE === "index.html" ? "index":"app"]:false});
+  });
+  $("debugCopy").addEventListener("click",async () => {
+    const text = $("debugOutput").textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      $("debugStatus").textContent = "Log copiati. Puoi incollarli nel messaggio di assistenza.";
+    } catch {
+      const selection = window.getSelection(), range = document.createRange();
+      range.selectNodeContents($("debugOutput"));
+      selection.removeAllRanges();selection.addRange(range);
+      $("debugStatus").textContent = "Copia automatica non disponibile. Testo selezionato: premi Ctrl+C o usa Copia.";
+    }
+  });
+  window.addEventListener("storage",event => {
+    if (event.key === SETTINGS || event.key === null) {
+      try { preferences = {...defaults(),...JSON.parse(localStorage.getItem(SETTINGS) || "{}")}; } catch {}
+      sync();
+    }
+  });
+  window.addEventListener("error",event => {
+    const line = Number(event.lineno) || 0;
+    log("ERRORE","browser",`Errore JavaScript non gestito${line ? " alla riga "+line:""}; controllare la console.`);
+  });
+  window.addEventListener("unhandledrejection",() => {
+    log("ERRORE","browser","Operazione asincrona non gestita; controllare la console.");
+  });
+  sync();
+  log("INFO","pagina","Avvio della pagina");
+  return {log,start,configure};
+})();
+</script>
+
+<script type="module">
 const CONFIG = {
-  supabaseUrl: "https://eknasouqfxnjrxgukebe.supabase.co",
-  supabasePublicKey: "sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q",
-  appPath: "./app.html"
+  supabaseUrl:"https://eknasouqfxnjrxgukebe.supabase.co",
+  supabasePublicKey:"sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q",
+  appPath:"./app.html"
 };
-
 const $ = selector => document.querySelector(selector);
-let client = null;
-let mode = "login";
-let recoveryReady = false;
-const initialParams = new URLSearchParams(location.hash.slice(1));
-const isRecovery = initialParams.get("type") === "recovery";
-const hasAuthError = initialParams.has("error");
-const configured = CONFIG.supabaseUrl.startsWith("https://") &&
-  !CONFIG.supabasePublicKey.startsWith("INSERISCI");
-
-function message(text, success = false) {
-  $("#message").textContent = text;
-  $("#message").classList.toggle("success", success);
-  $("#message").hidden = false;
+const D = window.PresenzaDebug;
+let client = null, initializing = true, operation = false, recoveryReady = false;
+const hash = new URLSearchParams(location.hash.slice(1));
+const query = new URLSearchParams(location.search);
+const recoveryKey = "presenza:password-recovery";
+let recoveryContext = hash.get("type") === "recovery" || query.get("type") === "recovery" || query.has("code");
+try { recoveryContext ||= sessionStorage.getItem(recoveryKey) === "1"; } catch {}
+function rememberRecovery(enabled) {
+  try { enabled ? sessionStorage.setItem(recoveryKey,"1") : sessionStorage.removeItem(recoveryKey); } catch {}
 }
-function setMode(next) {
-  mode = next;
-  $("#loginForm").hidden = next !== "login";
-  $("#resetForm").hidden = next !== "reset";
-  $("#updateForm").hidden = next !== "update";
-  $("#backButton").hidden = next !== "reset";
-  $("#message").hidden = true;
-  $("#formTitle").textContent = {
-    login: "Accedi a Presenza.",
-    reset: "Recupera l’accesso.",
-    update: "Una nuova password."
-  }[next];
-  $("#formEyebrow").textContent = next === "login" ? "Bentornato in squadra" : "Gestione dell’accesso";
+function message(text,success = false) {
+  $("#message").textContent = text;$("#message").hidden = !text;
+  $("#message").classList.toggle("success",success);
+}
+function setMode(mode) {
+  $("#loginForm").hidden = mode !== "login";
+  $("#resetForm").hidden = mode !== "reset";
+  $("#updateForm").hidden = mode !== "update";
+  $("#backButton").hidden = mode !== "reset";
+  $("#formTitle").textContent = {login:"Accedi a Presenza.",reset:"Recupera l’accesso.",update:"Una nuova password."}[mode];
+  $("#formEyebrow").textContent = mode === "login" ? "Bentornato in squadra":"Gestione dell’accesso";
   $("#formIntro").textContent = {
-    login: "Utilizza l’email associata al tuo account e la tua password per entrare nello spazio operativo.",
-    reset: "Inserisci l’email del tuo account. Ti invieremo un link per scegliere una nuova password.",
-    update: "Scegli una password di almeno 12 caratteri, diversa da quelle che usi per altri servizi."
-  }[next];
+    login:"Utilizza l’email associata al tuo account e la tua password per entrare nello spazio operativo.",
+    reset:"Inserisci l’email del tuo account. Ti invieremo un link per scegliere una nuova password.",
+    update:"Scegli una password di almeno 12 caratteri, diversa da quelle che usi per altri servizi."
+  }[mode];
+  message("");D.log("INFO","vista",`Modalità ${mode}`);
 }
-function busy(form, enabled) {
+function busy(form,enabled) {
   const button = form.querySelector('[type="submit"]');
-  button.disabled = enabled;
-  form.setAttribute("aria-busy", String(enabled));
-  if (!button.dataset.label) button.dataset.label = button.querySelector("span").textContent;
-  button.querySelector("span").textContent = enabled ? "Operazione in corso…" : button.dataset.label;
+  button.dataset.label ||= button.querySelector("span").textContent;
+  button.disabled = enabled;form.setAttribute("aria-busy",String(enabled));
+  button.querySelector("span").textContent = enabled ? "Operazione in corso…":button.dataset.label;
 }
 function requireClient() {
-  if (client) return true;
-  message(configured
-    ? "Il servizio di accesso non è disponibile. Controlla la connessione e ricarica la pagina."
-    : "L’autenticazione non è ancora configurata. Il gestore deve collegare questa pagina al progetto Supabase.");
-  return false;
+  if (initializing || !client) {
+    message(initializing ? "Preparazione del servizio in corso. Attendi qualche istante.":"Servizio non disponibile. Controlla la connessione e ricarica.");
+    D.log("AVVISO","servizio","Operazione bloccata: client non pronto");return false;
+  }
+  return true;
+}
+function errorKind(error) {
+  const known = ["invalid_credentials","email_not_confirmed","weak_password","same_password","otp_expired"];
+  return error?.status === 429 ? "Limite tentativi raggiunto":known.includes(error?.code) ? error.code:"Errore del servizio o della connessione";
 }
 function errorText(error) {
-  if (error?.status === 429) return "Troppi tentativi. Attendi qualche minuto prima di riprovare.";
-  if (error?.code === "invalid_credentials") return "Email o password non corrette. Controlla i dati e riprova.";
-  if (error?.code === "email_not_confirmed") return "L’indirizzo email deve essere confermato prima di accedere. Contatta il coordinatore.";
-  if (error?.code === "weak_password") return "La password non soddisfa i requisiti di sicurezza del servizio.";
-  return "Operazione non riuscita. Verifica la connessione e riprova; se il problema persiste, contatta il coordinatore.";
+  if (error?.status === 429) return "Troppi tentativi. Attendi qualche minuto.";
+  return {
+    invalid_credentials:"Email o password non corrette.",
+    email_not_confirmed:"Email non confermata. Contatta il coordinatore.",
+    weak_password:"La password non soddisfa i requisiti del servizio.",
+    same_password:"Scegli una password diversa da quella attuale."
+  }[error?.code] || "Operazione non riuscita. Verifica la connessione e riprova; se persiste, contatta il coordinatore.";
 }
-function redirectToApp() {
-  const target = new URL(CONFIG.appPath, location.href);
+function cleanUrl() {
+  const url = new URL(location.href);url.hash = "";
+  ["code","type","error","error_code","error_description"].forEach(k => url.searchParams.delete(k));
+  history.replaceState(null,"",url.pathname+url.search);
+}
+function redirect() {
+  const target = new URL(CONFIG.appPath,location.href);
   if (target.origin !== location.origin || target.pathname === location.pathname) {
-    message("Accesso verificato, ma il percorso della pagina operativa non è configurato correttamente.");
-    return;
+    message("Percorso della pagina operativa non valido.");D.log("ERRORE","redirect","Configurazione percorso non valida");return;
   }
-  location.replace(target.href);
+  D.log("INFO","redirect","Apertura di app.html");location.replace(target.href);
 }
-
-document.querySelectorAll("[data-toggle]").forEach(button => {
-  button.addEventListener("click", () => {
-    const input = document.getElementById(button.dataset.toggle);
-    const visible = input.type === "password";
-    input.type = visible ? "text" : "password";
-    button.setAttribute("aria-pressed", String(visible));
-    button.setAttribute("aria-label", visible ? "Nascondi password" : "Mostra password");
-  });
+function activateRecovery() {
+  recoveryContext = true;recoveryReady = true;rememberRecovery(true);setMode("update");
+  D.log("INFO","recupero","Sessione di recupero pronta");
+}
+$("#debugIndex").addEventListener("change",event => {
+  D.configure({index:event.target.checked});D.log("INFO","diagnostica","Registrazione attivata");
 });
-$("#forgotButton").addEventListener("click", () => {
-  $("#resetEmail").value = $("#email").value;
-  setMode("reset");
-  $("#resetEmail").focus();
+$("#debugApp").addEventListener("change",event => D.configure({app:event.target.checked}));
+$("#debugVisible").addEventListener("change",event => D.configure({visible:event.target.checked}));
+$("#reloadPage").addEventListener("click",() => location.reload());
+document.querySelectorAll("[data-toggle]").forEach(button => button.addEventListener("click",() => {
+  const input = document.getElementById(button.dataset.toggle), visible = input.type === "password";
+  input.type = visible ? "text":"password";button.textContent = visible ? "Nascondi":"Mostra";
+  button.setAttribute("aria-pressed",String(visible));button.setAttribute("aria-label",visible ? "Nascondi password":"Mostra password");
+}));
+$("#forgotButton").addEventListener("click",() => {
+  if (operation) return;$("#resetEmail").value = $("#email").value;setMode("reset");$("#resetEmail").focus();
 });
-$("#backButton").addEventListener("click", () => setMode("login"));
+$("#backButton").addEventListener("click",() => { if (!operation) setMode("login"); });
+$("#confirmPassword").addEventListener("input",() => $("#confirmPassword").setCustomValidity(""));
 
-$("#loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  if (!requireClient()) return;
-  busy(event.currentTarget, true);
-  $("#message").hidden = true;
+$("#loginForm").addEventListener("submit",async event => {
+  event.preventDefault();if (operation || !requireClient()) return;
+  const form = event.currentTarget, finish = D.start("login","Avvio autenticazione");
+  operation = true;busy(form,true);message("");
   try {
-    const { error } = await client.auth.signInWithPassword({
-      email: $("#email").value.trim(),
-      password: $("#password").value
-    });
+    const {error} = await client.auth.signInWithPassword({email:$("#email").value.trim(),password:$("#password").value});
     if (error) throw error;
-    const { data, error: verifyError } = await client.auth.getUser();
-    if (verifyError || !data.user) throw verifyError || new Error("Utente non verificato");
-    $("#password").value = "";
-    message("Accesso verificato. Apertura dello spazio operativo…", true);
-    redirectToApp();
-  } catch (error) {
-    message(errorText(error));
-  } finally {
-    busy($("#loginForm"), false);
-  }
+    D.log("INFO","login","Credenziali accettate; verifica utente");
+    const {data,error:verifyError} = await client.auth.getUser();
+    if (verifyError || !data.user) throw verifyError || new Error();
+    $("#password").value = "";rememberRecovery(false);
+    finish("Utente verificato");message("Accesso verificato. Apertura dello spazio operativo…",true);redirect();
+  } catch (error) { finish(errorKind(error),"ERRORE");message(errorText(error)); }
+  finally { operation = false;busy(form,false); }
 });
-
-
-$("#resetForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  if (!requireClient()) return;
-  busy(event.currentTarget, true);
+$("#resetForm").addEventListener("submit",async event => {
+  event.preventDefault();if (operation || !requireClient()) return;
+  const form = event.currentTarget,finish = D.start("recupero","Richiesta email di recupero");
+  operation = true;busy(form,true);message("");
   try {
-    const redirect = new URL(location.pathname, location.origin).href;
-    const { error } = await client.auth.resetPasswordForEmail(
-      $("#resetEmail").value.trim(),
-      { redirectTo: redirect }
-    );
+    const url = new URL(location.href);url.search = "";url.hash = "";
+    const {error} = await client.auth.resetPasswordForEmail($("#resetEmail").value.trim(),{redirectTo:url.href});
     if (error) throw error;
-    message("Se l’indirizzo è associato a un account, riceverai un link per recuperare la password. Controlla anche la cartella spam.", true);
-  } catch (error) {
-    message(errorText(error));
-  } finally {
-    busy($("#resetForm"), false);
-  }
+    finish("Richiesta accettata");
+    message("Se l’indirizzo è associato a un account autorizzato, riceverai un link di recupero. Controlla anche la cartella spam.",true);
+  } catch (error) { finish(errorKind(error),"ERRORE");message(errorText(error)); }
+  finally { operation = false;busy(form,false); }
 });
-
-
-
-$("#updateForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  if (!requireClient()) return;
-  if (!recoveryReady) {
-    message("Il link di recupero non è valido o è scaduto. Richiedi un nuovo link.");
-    return;
-  }
+$("#updateForm").addEventListener("submit",async event => {
+  event.preventDefault();if (operation || !requireClient()) return;
+  if (!recoveryReady) { message("Sessione di recupero non valida. Richiedi un nuovo link.");D.log("AVVISO","password","Sessione recupero non pronta");return; }
   if ($("#newPassword").value !== $("#confirmPassword").value) {
-    message("Le due password non coincidono.");
-    $("#confirmPassword").focus();
-    return;
+    $("#confirmPassword").setCustomValidity("Le password non coincidono.");$("#confirmPassword").reportValidity();
+    D.log("AVVISO","password","Conferma password non corrispondente");return;
   }
-  busy(event.currentTarget, true);
+  const form = event.currentTarget,finish = D.start("password","Aggiornamento password");
+  operation = true;busy(form,true);message("");
   try {
-    const { error } = await client.auth.updateUser({ password: $("#newPassword").value });
+    const {error} = await client.auth.updateUser({password:$("#newPassword").value});
     if (error) throw error;
-    const { error: signOutError } = await client.auth.signOut();
-    if (signOutError) {
-      message("Password aggiornata. L’uscita non è riuscita: ricarica la pagina e riprova.");
-      return;
-    }
-    recoveryReady = false;
-    $("#updateForm").reset();
-    history.replaceState(null, "", location.pathname);
-    setMode("login");
-    message("Password aggiornata. Puoi accedere con le nuove credenziali.", true);
-  } catch (error) {
-    message(errorText(error));
-  } finally {
-    busy($("#updateForm"), false);
-  }
+    form.reset();recoveryReady = false;recoveryContext = false;rememberRecovery(false);cleanUrl();
+    finish("Password aggiornata");
+    const {error:exitError} = await client.auth.signOut({scope:"local"});
+    if (exitError) { D.log("AVVISO","password","Password aggiornata ma uscita non riuscita");redirect();return; }
+    setMode("login");message("Password aggiornata. Accedi con la nuova password.",true);
+  } catch (error) { finish(errorKind(error),"ERRORE");message(errorText(error)); }
+  finally { operation = false;busy(form,false); }
 });
 
 async function initialize() {
-  if (!configured) {
-    $("#setupInstructions").hidden = false;
-    message("Pagina pronta per il collegamento. Configura Supabase per attivare l’accesso reale.");
-    return;
-  }
+  const finish = D.start("inizializzazione","Preparazione del servizio di accesso");
+  document.querySelectorAll('form [type="submit"]').forEach(b => b.disabled = true);
   try {
-    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
-    client = createClient(CONFIG.supabaseUrl, CONFIG.supabasePublicKey, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    if (!["http:","https:"].includes(location.protocol)) throw new Error("protocol");
+    D.log("INFO","supabase","Caricamento libreria");
+    const {createClient} = await import("https://esm.sh/@supabase/supabase-js@2");
+    client = createClient(CONFIG.supabaseUrl,CONFIG.supabasePublicKey,{
+      auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:!query.has("code")}
     });
-    client.auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") {
-        recoveryReady = true;
-        setMode("update");
+    D.log("INFO","supabase","Client creato");
+    client.auth.onAuthStateChange(event => {
+      if (["SIGNED_IN","SIGNED_OUT","PASSWORD_RECOVERY","TOKEN_REFRESHED"].includes(event)) D.log("INFO","autenticazione",event);
+      if (event === "PASSWORD_RECOVERY") activateRecovery();
+    });
+    if (hash.has("error") || query.has("error")) {
+      rememberRecovery(false);recoveryContext = false;cleanUrl();setMode("reset");
+      message("Link non valido o scaduto. Richiedi un nuovo link.");finish("Errore nel link ricevuto","AVVISO");return;
+    }
+    if (query.has("code")) {
+      D.log("INFO","recupero","Verifica codice ricevuto, senza registrarne il contenuto");
+      const {error} = await client.auth.exchangeCodeForSession(query.get("code"));
+      if (error) {
+        rememberRecovery(false);recoveryContext = false;cleanUrl();setMode("reset");
+        message("Impossibile verificare il link. Richiedine uno nuovo e aprilo nello stesso browser.");
+        finish("Verifica codice non riuscita","AVVISO");return;
       }
-    });
-    const { data, error } = await client.auth.getSession();
+    }
+    D.log("INFO","sessione","Lettura sessione");
+    const {data,error} = await client.auth.getSession();
     if (error) throw error;
-    if (hasAuthError) {
-      history.replaceState(null, "", location.pathname);
-      setMode("reset");
-      message("Il link di accesso è scaduto o non è valido. Richiedi un nuovo link.");
-      return;
-    }
-    if (isRecovery || mode === "update") {
-      setMode("update");
-      recoveryReady = Boolean(data.session);
-      if (!recoveryReady) {
-        setMode("reset");
-        message("Il link di recupero non è valido o è scaduto. Richiedine uno nuovo.");
+    if (recoveryContext || recoveryReady) {
+      if (!data.session) {
+        rememberRecovery(false);recoveryContext = false;cleanUrl();setMode("reset");
+        message("Link scaduto o non valido. Richiedine uno nuovo.");finish("Sessione recupero assente","AVVISO");return;
       }
-      return;
-    }
-    if (data.session) {
-      const { data: verified, error: verifyError } = await client.auth.getUser();
-      if (!verifyError && verified.user) redirectToApp();
-    }
-  } catch {
-    message("Impossibile inizializzare il servizio di accesso. Verifica configurazione e connessione, poi ricarica la pagina.");
+      const {data:verified,error:verificationError} = await client.auth.getUser();
+      if (verificationError || !verified.user) throw verificationError || new Error();
+      activateRecovery();cleanUrl();
+    } else if (data.session) {
+      D.log("INFO","sessione","Sessione presente; verifica utente");
+      const {data:verified,error:verificationError} = await client.auth.getUser();
+      if (!verificationError && verified.user) { finish("Sessione verificata");redirect();return; }
+      message("La sessione precedente non è verificabile. Accedi nuovamente.");
+      D.log("AVVISO","sessione","Verifica utente non riuscita");
+    } else D.log("INFO","sessione","Nessuna sessione: accesso manuale richiesto");
+    finish("Pagina pronta");
+  } catch (error) {
+    client = null;finish(error.message === "protocol" ? "Protocollo file non supportato":"Inizializzazione non riuscita","ERRORE");
+    message(error.message === "protocol"
+      ? "Apri il sito tramite un server HTTP locale o HTTPS, non con file://."
+      : "Impossibile inizializzare l’accesso. Verifica connessione e configurazione Supabase.");
+  } finally {
+    initializing = false;document.querySelectorAll('form [type="submit"]').forEach(b => b.disabled = false);
   }
 }
 initialize();
