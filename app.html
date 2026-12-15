@@ -327,7 +327,215 @@ async function loadProfile() {
     if (current()) { $("#reloadProfileButton").disabled = false;$("#profilePanel").setAttribute("aria-busy","false"); }
   }
 }
+function qualificationOf(record) { return Array.isArray(record.qualification) ? record.qualification[0]:record.qualification; }
+async function loadQualifications() {
+  if (!user || signingOut) return;
 
+  const current = ticket("qualifications");
+  const finish = D.start("abilitazioni", "Avvio caricamento");
+
+  $("#reloadQualificationsButton").disabled = true;
+  $("#qualificationsPanel").setAttribute("aria-busy", "true");
+  $("#qualificationsList").replaceChildren();
+  $("#qualificationsSummary").textContent = "Caricamento…";
+
+  message(
+    "qualificationsMessage",
+    "Caricamento delle abilitazioni…",
+    "loading"
+  );
+
+  try {
+    const { data, error } = await client
+      .from("volunteer_qualifications")
+      .select(`
+        id,
+        valid_from,
+        expires_at,
+        status,
+        note,
+        qualification:qualifications(
+          id,
+          code,
+          name,
+          description,
+          active
+        )
+      `)
+      .eq("volunteer_id", user.id);
+
+    if (!current()) {
+      finish("Risposta obsoleta ignorata", "AVVISO");
+      return;
+    }
+
+    if (error) throw error;
+
+    const records = data || [];
+    const fragment = document.createDocumentFragment();
+
+    const statuses = {
+      valid: ["Valida", ""],
+      expired: ["Scaduta", "expired"],
+      suspended: ["Sospesa", "suspended"],
+      pending: ["In verifica", "neutral"],
+      revoked: ["Revocata", "suspended"]
+    };
+
+    let unavailable = 0;
+
+    records.sort((a, b) => {
+      const nameA = value(qualificationOf(a)?.name, "");
+      const nameB = value(qualificationOf(b)?.name, "");
+      return nameA.localeCompare(nameB, "it");
+    });
+
+    records.forEach(record => {
+      const qualification = qualificationOf(record);
+
+      if (!qualification) {
+        unavailable++;
+      }
+
+      const item = el("li", "qualification");
+      const article = el("article");
+      const head = el("div", "service-header");
+      const badges = el("div");
+
+      const statusKey = value(record.status, "").toLowerCase();
+      const status = statuses[statusKey] || [
+        value(record.status, "Stato non riconosciuto"),
+        "neutral"
+      ];
+
+      badges.append(badge(...status));
+
+      if (qualification?.active === false) {
+        badges.append(
+          document.createTextNode(" "),
+          badge("Catalogo non attivo", "neutral")
+        );
+      }
+
+      head.append(
+        el(
+          "h3",
+          "",
+          value(
+            qualification?.name,
+            "Dettaglio abilitazione non disponibile"
+          )
+        ),
+        badges
+      );
+
+      article.append(head);
+
+      if (qualification?.code) {
+        article.append(
+          el("p", "notice", `Codice: ${qualification.code}`)
+        );
+      }
+
+      if (qualification?.description) {
+        article.append(
+          el("p", "description", qualification.description)
+        );
+      }
+
+      const details = el("dl", "qualification-meta");
+
+      meta(
+        details,
+        "Validità dal",
+        formatDate(record.valid_from)
+      );
+
+      meta(
+        details,
+        "Scadenza",
+        record.expires_at
+          ? formatDate(record.expires_at)
+          : "Non registrata"
+      );
+
+      meta(
+        details,
+        "Inserita il",
+        formatDate(record.created_at)
+      );
+
+      meta(
+        details,
+        "Aggiornata il",
+        formatDate(record.updated_at)
+      );
+
+      article.append(details);
+
+      if (record.note) {
+        article.append(
+          el("p", "description", "Note: " + record.note)
+        );
+      }
+
+      item.append(article);
+      fragment.append(item);
+    });
+
+    $("#qualificationsList").append(fragment);
+
+    $("#qualificationsSummary").textContent = records.length
+      ? `${records.length} ${
+          records.length === 1
+            ? "abilitazione visibile"
+            : "abilitazioni visibili"
+        }`
+      : "Nessuna abilitazione visibile";
+
+    message(
+      "qualificationsMessage",
+      !records.length
+        ? "Non risultano abilitazioni visibili. Verifica associazioni e permessi con il coordinatore."
+        : unavailable
+          ? "Alcuni dettagli del catalogo non sono visibili."
+          : `${records.length} ${
+              records.length === 1
+                ? "abilitazione caricata"
+                : "abilitazioni caricate"
+            }. Gli stati sono quelli registrati manualmente.`,
+      unavailable ? "warning" : "ready"
+    );
+
+    finish(`${records.length} record caricati`);
+
+    if (unavailable) {
+      D.log(
+        "AVVISO",
+        "abilitazioni",
+        `${unavailable} relazioni di catalogo non visibili`
+      );
+    }
+  } catch (error) {
+    finish("Caricamento non riuscito", "ERRORE");
+    databaseError("abilitazioni", error);
+
+    if (current()) {
+      $("#qualificationsSummary").textContent = "Lettura non riuscita";
+
+      message(
+        "qualificationsMessage",
+        "Impossibile leggere le abilitazioni. Verifica la relazione tra qualification_id e qualifications.id e i permessi SELECT/RLS.",
+        "error"
+      );
+    }
+  } finally {
+    if (current()) {
+      $("#reloadQualificationsButton").disabled = false;
+      $("#qualificationsPanel").setAttribute("aria-busy", "false");
+    }
+  }
+}
 const statusAliases = {programmato:"planned",planned:"planned",in_corso:"ongoing",ongoing:"ongoing",completato:"completed",completed:"completed",annullato:"cancelled",cancelled:"cancelled"};
 const statusLabels = {planned:["Programmato",""],ongoing:["In corso","ongoing"],completed:["Completato","completed"],cancelled:["Annullato","cancelled"]};
 function statusKey(status) { const key = value(status,"").toLowerCase();return statusAliases[key] || key; }
