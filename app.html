@@ -327,53 +327,13 @@ async function loadProfile() {
     if (current()) { $("#reloadProfileButton").disabled = false;$("#profilePanel").setAttribute("aria-busy","false"); }
   }
 }
-function qualificationOf(record) { return Array.isArray(record.qualification) ? record.qualification[0]:record.qualification; }
-async function loadQualifications() {
-  if (!user || signingOut) return;
-  const current = ticket("qualifications"),finish = D.start("abilitazioni","Avvio caricamento");
-  $("#reloadQualificationsButton").disabled = true;$("#qualificationsPanel").setAttribute("aria-busy","true");$("#qualificationsList").replaceChildren();
-  $("#qualificationsSummary").textContent = "Caricamento…";message("qualificationsMessage","Caricamento delle abilitazioni…","loading");
-  try {
-    const {data,error} = await client.from("volunteer_qualifications").select(`
-      id,issued_at,expires_at,status,note,verified_by,verified_at,
-      qualification:qualifications(id,name,description,requires_expiration,active)
-    `).eq("volunteer_id",user.id);
-    if (!current()) { finish("Risposta obsoleta ignorata","AVVISO");return; }
-    if (error) throw error;
-    const records = data || [],fragment = document.createDocumentFragment();
-    const statuses = {valid:["Valida",""],expired:["Scaduta","expired"],suspended:["Sospesa","suspended"]};let unavailable = 0;
-    records.sort((a,b) => value(qualificationOf(a)?.name,"").localeCompare(value(qualificationOf(b)?.name,""),"it"));
-    records.forEach(record => {
-      const q = qualificationOf(record);if (!q) unavailable++;
-      const item = el("li","qualification"),article = el("article"),head = el("div","service-header"),badges = el("div");
-      badges.append(badge(...(statuses[value(record.status,"").toLowerCase()] || ["Stato non riconosciuto","neutral"])));
-      if (q?.active === false) badges.append(document.createTextNode(" "),badge("Catalogo non attivo","neutral"));
-      head.append(el("h3","",value(q?.name,"Dettaglio non disponibile")),badges);article.append(head);
-      if (q?.description) article.append(el("p","description",q.description));
-      const details = el("dl","qualification-meta");
-      meta(details,"Conseguimento",formatDate(record.issued_at));
-      meta(details,"Scadenza registrata",record.expires_at ? formatDate(record.expires_at):q?.requires_expiration === false ? "Non prevista":"Non registrata");
-      meta(details,"Data di verifica",formatDate(record.verified_at));
-      meta(details,"Riferimento verificatore",record.verified_by ? "Registrato nel back-office":"Non registrato");
-      article.append(details);if (record.note) article.append(el("p","description","Note: "+record.note));
-      item.append(article);fragment.append(item);
-    });
-    $("#qualificationsList").append(fragment);
-    $("#qualificationsSummary").textContent = `${records.length} abilitazioni visibili`;
-    message("qualificationsMessage",!records.length ? "Non risultano abilitazioni visibili. Verifica associazioni e permessi con il coordinatore."
-      : unavailable ? "Alcuni dettagli del catalogo non sono visibili.":`${records.length} abilitazioni caricate. Stati registrati manualmente.`,unavailable ? "warning":"ready");
-    finish(`${records.length} record caricati`);
-    if (unavailable) D.log("AVVISO","abilitazioni",`${unavailable} relazioni di catalogo non visibili`);
-  } catch (error) {
-    finish("Caricamento non riuscito","ERRORE");
-    if (current()) {
-      databaseError("abilitazioni",error);$("#qualificationsSummary").textContent = "Lettura non riuscita";
-      message("qualificationsMessage","Impossibile leggere le abilitazioni. Verificare campi, relazione con qualifications e permessi SELECT/RLS.","error");
-    }
-  } finally {
-    if (current()) { $("#reloadQualificationsButton").disabled = false;$("#qualificationsPanel").setAttribute("aria-busy","false"); }
-  }
-}
+id
+code
+name
+description
+active
+created_at
+
 const statusAliases = {programmato:"planned",planned:"planned",in_corso:"ongoing",ongoing:"ongoing",completato:"completed",completed:"completed",annullato:"cancelled",cancelled:"cancelled"};
 const statusLabels = {planned:["Programmato",""],ongoing:["In corso","ongoing"],completed:["Completato","completed"],cancelled:["Annullato","cancelled"]};
 function statusKey(status) { const key = value(status,"").toLowerCase();return statusAliases[key] || key; }
