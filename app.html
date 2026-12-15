@@ -727,14 +727,28 @@ async function initialize() {
       });
       subscription = data.subscription;
     }
-    const {data:session,error:sessionError} = await client.auth.getSession();
-    if (sessionError) throw sessionError;
-    if (!session.session) { redirect(); return; }
-    const {data,error} = await client.auth.getUser();
-    if (error) {
-      if ([401,403].includes(error.status)) { redirect(); return; }
-      throw error;
-    }
+  const { data: session, error: sessionError } =
+  await client.auth.getSession();
+
+if (sessionError) throw sessionError;
+
+if (!session.session) {
+  redirect();
+  return;
+}
+
+const { data: userData, error: userError } =
+  await client.auth.getUser();
+
+if (userError) {
+  if ([401, 403].includes(userError.status)) {
+    redirect();
+    return;
+  }
+
+  throw userError;
+}
+
     if (!data.user) { redirect(); return; }
     user = data.user;
     setAll("[data-user-email]",user.email || "Email non disponibile");
