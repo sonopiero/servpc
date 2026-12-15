@@ -737,8 +737,7 @@ if (!session.session) {
   return;
 }
 
-const { data: userData, error: userError } =
-  await client.auth.getUser();
+const { data, error } = await client.auth.getUser();
 
 if (userError) {
   if ([401, 403].includes(userError.status)) {
