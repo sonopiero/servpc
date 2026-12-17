@@ -58,6 +58,9 @@ summary{cursor:pointer;font-weight:700}.settings p{color:var(--muted);line-heigh
 <main class="layout">
 <section class="visual" aria-label="Presenza, Protezione Civile">
 <div class="fade"><div class="brand"><span class="shield" aria-hidden="true">+</span>presenza<b>.</b></div><div class="brand-sub">Protezione civile · volontari</div></div>
+
+/* FINE PARTE 1 */
+
 <div class="story fade"><div class="eyebrow">Il tuo spazio operativo</div><h1>Una squadra.<br>Un obiettivo.<br><span>Esserci, insieme.</span></h1><p>Servizi, disponibilità e impegni.<br>Un punto di incontro per chi mette il proprio tempo al servizio della comunità.</p></div>
 <div class="terrain" aria-hidden="true"></div><div class="visual-footer">● Il valore di esserci.<br>Il lavoro di una comunità.</div>
 </section>
@@ -139,6 +142,9 @@ window.PresenzaDebug = (() => {
       : "Nessun messaggio. Attiva il file e ripeti l’operazione o ricarica.";
     $("debugOutput").scrollTop = $("debugOutput").scrollHeight;
   }
+
+  /* INDEX.HTML FINE PARTE_2 */
+
   function sync() {
     $("debugToggle").hidden = !enabled() || preferences.visible !== true;
     $("debugPanel").hidden = !enabled() || preferences.visible !== true || !opened;
@@ -199,6 +205,10 @@ window.PresenzaDebug = (() => {
       $("debugStatus").textContent = "Copia automatica non disponibile. Testo selezionato: premi Ctrl+C o usa Copia.";
     }
   });
+
+  /* FINE PARTE 3_ */
+
+
   window.addEventListener("storage",event => {
     if (event.key === SETTINGS || event.key === null) {
       try { preferences = {...defaults(),...JSON.parse(localStorage.getItem(SETTINGS) || "{}")}; } catch {}
@@ -266,6 +276,9 @@ function requireClient() {
   }
   return true;
 }
+
+/* fINE PARTE_4 */
+
 function errorKind(error) {
   const known = ["invalid_credentials","email_not_confirmed","weak_password","same_password","otp_expired"];
   return error?.status === 429 ? "Limite tentativi raggiunto":known.includes(error?.code) ? error.code:"Errore del servizio o della connessione";
@@ -348,6 +361,9 @@ $("#updateForm").addEventListener("submit",async event => {
     D.log("AVVISO","password","Conferma password non corrispondente");return;
   }
   const form = event.currentTarget,finish = D.start("password","Aggiornamento password");
+
+  /* FINE PARTE 5 */
+
   operation = true;busy(form,true);message("");
   try {
     const {error} = await client.auth.updateUser({password:$("#newPassword").value});
@@ -421,3 +437,4 @@ initialize();
 </script>
 </body>
 </html>
+/* FINE PARTE 6 */
