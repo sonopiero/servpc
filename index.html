@@ -94,6 +94,9 @@ summary{cursor:pointer;font-weight:700}.settings p{color:var(--muted);line-heigh
 
 <details class="settings">
 <summary>Diagnostica · strumenti di assistenza</summary>
+
+/* FINE PARTE 1 */ 
+
 <p>Attiva solo i file che vuoi controllare. La scelta resta su questo browser e non modifica le autorizzazioni. Per registrare anche l’avvio della pagina, attiva la diagnostica e ricarica.</p>
 <label class="check"><input id="debugIndex" type="checkbox">Registra index.html · accesso</label>
 <label class="check"><input id="debugApp" type="checkbox">Registra app.html · spazio operativo</label>
@@ -223,6 +226,9 @@ window.PresenzaDebug = (() => {
   });
   sync();
   log("INFO","pagina","Avvio della pagina");
+ 
+  /* FINE PARTE 2 */
+
   return {log,start,configure};
 })();
 </script>
@@ -329,6 +335,9 @@ function activateRecovery() {
   recoveryContext = true;recoveryReady = true;rememberRecovery(true);setMode("update");
   D.log("INFO","recupero","Sessione di recupero pronta");
 }
+
+/* fine parte 3 */
+
 function showPendingLogout() {
   $("#loginForm").hidden = true;
   $("#resetForm").hidden = true;
@@ -413,6 +422,8 @@ $("#resetForm").addEventListener("submit",async event => {
   } catch (error) { finish(errorKind(error),"ERRORE");message(errorText(error)); }
   finally { operation = false;busy(form,false); }
 });
+
+/* fine parte 4 */
 
 $("#updateForm").addEventListener("submit",async event => {
   event.preventDefault();if (operation || recoveryLogoutPending || !requireClient()) return;
@@ -518,3 +529,4 @@ initialize();
 </script>
 </body>
 </html>
+/* fine parte 5 */
