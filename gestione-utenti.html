@@ -132,7 +132,7 @@ label input,label select{display:block;width:100%;margin-top:7px;font-weight:400
   <option value="COORDINATORE">COORDINATORE</option>
   <option value="VOLONTARIO P.C.">VOLONTARIO P.C.</option>
   <option value="FREELANCER P.C.">FREELANCER P.C.</option>
-  <option value="COMPONETE">COMPONETE</option>
+  <option value="COMPONETE">COMPONENTE</option>
   <option value="libero 6">libero 6</option>
   <option value="libero 7">libero 7</option>
   <option value="libero 8">libero 8</option>
@@ -167,7 +167,21 @@ label input,label select{display:block;width:100%;margin-top:7px;font-weight:400
 <label class="full">Email<input name="email" type="email" maxlength="180" autocomplete="email" aria-describedby="emailHelp"></label>
 <p class="help full" id="emailHelp">Richiesta per i nuovi utenti. L’email di Piero non è disponibile nell’anteprima.</p>
 <label>Telefono<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
-<label>Ruolo<select name="role"><option value="volunteer">Volontario</option><option value="admin">Amministratore</option></select></label>
+<label>Ruolo
+  <select name="role" required>
+    <option value="OPERATORE P.C.">OPERATORE P.C.</option>
+    <option value="AMMINISTRATORE">AMMINISTRATORE</option>
+    <option value="COORDINATORE">COORDINATORE</option>
+    <option value="VOLONTARIO P.C.">VOLONTARIO P.C.</option>
+    <option value="FREELANCER P.C.">FREELANCER P.C.</option>
+    <option value="COMPONETE">COMPONENTE</option>
+    <option value="libero 6">libero 6</option>
+    <option value="libero 7">libero 7</option>
+    <option value="libero 8">libero 8</option>
+    <option value="REFERENTE P.C.">REFERENTE P.C.</option>
+  </select>
+</label>
+
 <label class="full">Stato<select name="status"><option value="active">Attivo</option><option value="inactive">Disattivato</option></select></label>
 </div>
 <p class="modal-note">Abilitazione simulata: <b>OPERATORE P.C.</b><br>Assegna il ruolo amministratore solo a persone autorizzate.</p>
