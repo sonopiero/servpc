@@ -125,7 +125,19 @@ label input,label select{display:block;width:100%;margin-top:7px;font-weight:400
 <div class="section-heading"><h2 id="listTitle">Elenco utenti</h2><span>Persone e autorizzazioni</span></div>
 <div class="toolbar">
 <input id="search" type="search" aria-label="Cerca per nome, cognome o email" placeholder="Cerca per nome, cognome o email…">
-<select id="roleFilter" aria-label="Filtra per ruolo"><option value="">Tutti i ruoli</option><option value="admin">Amministratore</option><option value="volunteer">Volontario</option></select>
+<select id="roleFilter" aria-label="Filtra per ruolo">
+  <option value="">Tutti i ruoli</option>
+  <option value="OPERATORE P.C.">OPERATORE P.C.</option>
+  <option value="AMMINISTRATORE">AMMINISTRATORE</option>
+  <option value="COORDINATORE">COORDINATORE</option>
+  <option value="VOLONTARIO P.C.">VOLONTARIO P.C.</option>
+  <option value="FREELANCER P.C.">FREELANCER P.C.</option>
+  <option value="COMPONETE">COMPONETE</option>
+  <option value="libero 6">libero 6</option>
+  <option value="libero 7">libero 7</option>
+  <option value="libero 8">libero 8</option>
+  <option value="REFERENTE P.C.">REFERENTE P.C.</option>
+</select>
 <select id="statusFilter" aria-label="Filtra per stato"><option value="">Tutti gli stati</option><option value="active">Attivi</option><option value="inactive">Disattivati</option></select>
 </div>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabella utenti, scorribile orizzontalmente">
