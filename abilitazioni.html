@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presenza | Abilitazioni utenti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f4f5ef;--ink:#173a3c;--muted:#576e68;--line:#d5ded6;--green:#205c4e;--yellow:#efbd56;--red:#963333;--white:#fcfdf9}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+    button,input,select,textarea{font:inherit}
+    button,a,input,select,textarea{outline-offset:4px}
+    button{cursor:pointer}
+    button:disabled{cursor:not-allowed;opacity:.55}
+    a{color:inherit}
+    h1,h2,h3{font-family:"Barlow Condensed",sans-serif;margin:0;font-weight:600}
+    h1{font-size:clamp(48px,6vw,76px);line-height:1;letter-spacing:-1px}
+    h2{font-size:30px}
+    h3{font-size:24px}
+    p{line-height:1.75}
+    header{border-bottom:1px solid var(--line)}
+    .header-inner,main,footer{max-width:1250px;margin:auto}
+    .header-inner{padding:22px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .brand svg{width:35px;height:42px}
+    .brand strong{font-family:"Barlow Condensed",sans-serif;font-size:29px;letter-spacing:2px}
+    .brand small{display:block;font-size:9px;letter-spacing:1.8px}
+    .back{font-size:12px;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:5px}
+    main{padding:42px 32px}
+    .eyebrow{font-size:10px;letter-spacing:2px;font-weight:700;color:var(--green);margin-bottom:15px}
+    .hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+    .hero p{max-width:680px;font-size:14px;color:var(--muted);margin-bottom:0}
+    .btn{padding:11px 16px;border:1px solid var(--green);border-radius:4px;background:var(--green);color:white;font-size:12px;font-weight:600;transition:transform .2s,background .2s}
+    .btn:hover:not(:disabled){background:var(--ink);transform:translateY(-2px)}
+    .btn:active:not(:disabled){transform:translateY(0)}
+    .btn.secondary{background:transparent;color:var(--green)}
+    .btn.secondary:hover:not(:disabled){background:#e7ece2}
+    .btn.danger{background:transparent;border-color:#cfaeae;color:var(--red)}
+    .connection{padding:15px 20px;background:#e7ece2;border-left:3px solid var(--green);font-size:12px;line-height:1.8;margin-bottom:28px}
+    .connection.error{background:#f4e5e0;border-color:var(--red);color:var(--red)}
+    .workspace{display:grid;grid-template-columns:300px 1fr;border-top:1px solid var(--line);min-height:510px}
+    aside{padding:24px 24px 24px 0;border-right:1px solid var(--line)}
+    .aside-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+    .count{font-size:11px;color:var(--muted)}
+    label{display:block;font-size:12px;font-weight:600;margin-bottom:7px}
+    input,select,textarea{width:100%;padding:11px 12px;border:1px solid #aebfb4;border-radius:4px;background:var(--white);color:var(--ink)}
+    input:focus,select:focus,textarea:focus{outline:2px solid var(--green)}
+    textarea{min-height:95px;resize:vertical}
+    .people{list-style:none;margin:18px 0;padding:0;max-height:520px;overflow:auto}
+    .person{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 10px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink)}
+    .person:hover{background:#e7ece2}
+    .person[aria-pressed="true"]{background:var(--ink);color:white;border-radius:4px}
+    .initials{width:36px;height:36px;border-radius:50%;background:#dce5db;color:var(--green);display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0}
+    .person strong{display:block;font-size:13px}
+    .person small{display:block;font-size:10px;margin-top:4px;opacity:.8}
+    .detail{padding:26px 0 26px 30px;min-width:0}
+    .detail-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
+    .detail-head p{font-size:12px;color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}
+    .stats{display:flex;justify-content:space-between;gap:20px;border-block:1px solid var(--line);padding:18px 0;margin-bottom:22px}
+    .stat strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:34px}
+    .stat span{font-size:11px;color:var(--muted)}
+    .filters{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}
+    .filters select{font-size:12px}
+    .table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th{text-align:left;text-transform:uppercase;letter-spacing:.6px;font-size:10px;color:var(--muted);padding:12px 10px;border-bottom:1px solid var(--line)}
+    td{padding:18px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+    td strong{display:block;font-size:13px}
+    td small{display:block;color:var(--muted);margin-top:5px;max-width:280px;overflow-wrap:anywhere}
+    .badge{display:inline-block;padding:5px 8px;border-radius:3px;font-size:10px;font-weight:700;white-space:nowrap}
+    .active{background:#deeadf;color:#20513d}
+    .soon{background:#f6e4b9;color:#705013}
+    .expired{background:#f4dddd;color:#8c2929}
+    .suspended{background:#e3e5e3;color:#47524c}
+    .edit{background:none;border:0;color:var(--green);text-decoration:underline;font-size:11px;padding:5px}
+    .hint{font-size:11px;color:var(--muted);line-height:1.8}
+    .empty{text-align:center;padding:65px 20px}
+    .empty svg{width:70px;height:70px;margin-bottom:16px}
+    .empty p{font-size:13px;color:var(--muted);max-width:410px;margin:12px auto}
+    footer{padding:24px 32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px}
+    dialog{width:min(620px,calc(100% - 28px));max-height:90vh;padding:28px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+    dialog::backdrop{background:#102b2bcc;backdrop-filter:blur(4px)}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+    .close{background:transparent;border:0;font-size:26px;color:var(--ink)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .full{grid-column:1/-1}
+    .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px;flex-wrap:wrap}
+    .form-error{color:var(--red);font-size:12px;line-height:1.7}
+    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:14px 22px;border-radius:4px;font-size:12px;max-width:90%;z-index:5}
+    [hidden]{display:none!important}
+    .reveal{animation:reveal .5s both}
+    .workspace{animation-delay:.1s}
+    @keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:850px){.workspace{grid-template-columns:240px 1fr}.detail{padding-left:20px}.hero{align-items:start;flex-direction:column}}
+    @media(max-width:620px){.header-inner{padding:18px 20px}main{padding:30px 20px}.brand strong{font-size:24px}.workspace{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:20px 0}.people{max-height:240px}.detail{padding:25px 0}.detail-head,.filters{align-items:start;flex-direction:column}.stats{gap:10px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}footer{padding:20px;flex-direction:column}dialog{padding:22px}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <!--
+    Salva questo file come abilitazioni.html, sostituendo la demo locale precedente.
+    Aprilo dallo stesso sito/origine utilizzato per Gestione Utenti.
+
+    Utilizza esclusivamente:
+      profiles
+      qualifications
+      volunteer_qualifications
+
+    Non crea profili e non salva dati applicativi in un archivio locale.
+    La sessione e le autorizzazioni sono quelle di Supabase.
+    Non modifica né disabilita le politiche RLS.
+
+    Nel menu la scheda Abilitazioni deve avere href="abilitazioni.html".
+  -->
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="./menu-principale.html">
+        <svg viewBox="0 0 40 46" aria-hidden="true">
+          <path d="M3 3h34v22c0 9-17 18-17 18S3 34 3 25Z" fill="none" stroke="#205c4e" stroke-width="1.5"/>
+          <path d="m20 10 12 21H8Z" fill="#efbd56"/>
+          <path d="m20 17 7 12H13Z" fill="#173a3c"/>
+        </svg>
+        <div><strong>PRESENZA</strong><small>PROTEZIONE CIVILE</small></div>
+      </a>
+      <a class="back" href="./menu-principale.html">? Menu principale</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero reveal">
+      <div>
+        <div class="eyebrow">GESTIONE UTENTI / QUALIFICHE</div>
+        <h1>Le competenze,<br>per ogni persona.</h1>
+        <p>Seleziona un utente già configurato e gestisci le sue abilitazioni: assegnazioni, validità, sospensioni e note.</p>
+      </div>
+      <button class="btn secondary" id="reload" disabled>Aggiorna dati</button>
+    </section>
+
+    <div class="connection" id="connection" role="status" aria-live="polite">
+      Connessione a Supabase e verifica della sessione…
+    </div>
+
+    <section class="workspace reveal" aria-label="Gestione abilitazioni degli utenti">
+      <aside>
+        <div class="aside-top"><h2>Utenti</h2><span class="count" id="peopleCount">—</span></div>
+        <label for="search">Cerca nome, cognome o ID</label>
+        <input type="search" id="search" placeholder="Es. Rossi" disabled>
+        <ul class="people" id="people"></ul>
+        <p class="hint" id="peopleEmpty">Caricamento degli utenti…</p>
+        <p class="hint">L’elenco proviene da <strong>profiles</strong> e include anche gli utenti senza abilitazioni, nei limiti delle autorizzazioni della sessione.</p>
+      </aside>
+
+      <div class="detail">
+        <div class="empty" id="noSelection">
+          <svg viewBox="0 0 72 72" fill="none" stroke="#205c4e" stroke-width="1.5" aria-hidden="true">
+            <circle cx="36" cy="23" r="11"/>
+            <path d="M15 60v-5a21 21 0 0 1 42 0v5M26 57h20"/>
+            <circle cx="56" cy="17" r="10" fill="#efbd56" stroke="none"/>
+            <path d="m51 17 3 3 6-7"/>
+          </svg>
+          <h2>Scegli un utente.</h2>
+          <p>Ogni abilitazione viene associata al suo profilo esistente. Non è necessaria una seconda anagrafica volontari.</p>
+        </div>
+
+        <div id="selectedDetail" hidden>
+          <div class="detail-head">
+            <div>
+              <div class="eyebrow">PROFILO SELEZIONATO</div>
+              <h2 id="personName"></h2>
+              <p id="personInfo"></p>
+            </div>
+            <button class="btn" id="addQualification" disabled>+ Assegna abilitazione</button>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong id="activeCount">0</strong><span>Attive · stato registrato</span></div>
+            <div class="stat"><strong id="soonCount">0</strong><span>In scadenza · 30 gg</span></div>
+            <div class="stat"><strong id="otherCount">0</strong><span>Sospese / scadute</span></div>
+          </div>
+          <div class="filters">
+            <h3>Abilitazioni assegnate</h3>
+            <div>
+              <label for="statusFilter">Stato registrato</label>
+              <select id="statusFilter">
+                <option value="all">Tutti gli stati</option>
+                <option value="active">Attive</option>
+                <option value="suspended">Sospese</option>
+                <option value="expired">Scadute</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Abilitazione</th>
+                  <th scope="col">Validità</th>
+                  <th scope="col">Stato</th>
+                  <th scope="col">Azioni</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p class="hint">Lo stato registrato è <code>active</code>, <code>suspended</code> o <code>expired</code>. Le segnalazioni sulle date non modificano automaticamente il database.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>PRESENZA · Abilitazioni degli utenti</span>
+    <span>Profili e qualifiche esistenti · Archivio Supabase</span>
+  </footer>
+
+  <dialog id="qualificationDialog" aria-labelledby="dialogTitle">
+    <form id="qualificationForm">
+      <div class="modal-head">
+        <h2 id="dialogTitle">Assegna abilitazione</h2>
+        <button type="button" class="close" id="closeDialog" aria-label="Chiudi">×</button>
+      </div>
+      <p class="hint" id="dialogPerson"></p>
+      <div class="form-grid">
+        <div class="full">
+          <label for="qualification">Abilitazione *</label>
+          <select id="qualification" required></select>
+          <p class="hint">Le nuove assegnazioni utilizzano le qualifiche attive del catalogo <code>qualifications</code>.</p>
+        </div>
+        <div>
+          <label for="validFrom">Valida dal</label>
+          <input type="date" id="validFrom">
+        </div>
+        <div>
+          <label for="expiresAt">Scadenza</label>
+          <input type="date" id="expiresAt">
+        </div>
+        <div class="full">
+          <label for="qualificationStatus">Stato *</label>
+          <select id="qualificationStatus" required>
+            <option value="active">Attiva</option>
+            <option value="suspended">Sospesa</option>
+            <option value="expired">Scaduta</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="note">Note</label>
+          <textarea id="note" maxlength="4000" placeholder="Rinnovi, limitazioni o informazioni utili"></textarea>
+        </div>
+      </div>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn danger" id="deleteQualification" hidden>Rimuovi assegnazione</button>
+        <button type="button" class="btn secondary" id="cancelDialog">Annulla</button>
+        <button type="submit" class="btn" id="saveQualification">Salva</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const CONFIG = {
+      supabaseUrl: "https://eknasouqfxnjrxgukebe.supabase.co",
+      supabasePublicKey: "sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q",
+      menuPath: "./menu-principale.html",
+      profileActiveColumn: "active",
+      pageSize: 500
+    };
+
+    const $ = id => document.getElementById(id);
+    const stateLabels = {active:"Attiva", suspended:"Sospesa", expired:"Scaduta"};
+    let db;
+    let profiles = [], qualifications = [], assignments = [];
+    let selectedId = null, editingId = null, dialogProfileId = null;
+    let ready = false, busy = false, loading = false;
+    let requestId = 0, toastTimer;
+
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function notify(message) {
+      $("toast").textContent = message;
+      $("toast").hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $("toast").hidden = true, 5000);
+    }
+
+    function connection(message, error = false) {
+      $("connection").textContent = message;
+      $("connection").classList.toggle("error", error);
+    }
+
+    function errorText(error) {
+      return error && error.message ? error.message : "Errore imprevisto.";
+    }
+
+    function profileName(profile) {
+      return [profile.first_name, profile.last_name].filter(Boolean).join(" ") || "Utente senza nome";
+    }
+
+    function datePart(value) {
+      return value ? String(value).slice(0, 10) : "";
+    }
+
+    function validDate(value) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+      const date = new Date(value + "T00:00:00Z");
+      return !isNaN(date) && date.toISOString().slice(0,10) === value;
+    }
+
+    function formatDate(value) {
+      const date = datePart(value);
+      return date && validDate(date)
+        ? new Intl.DateTimeFormat("it-IT").format(new Date(date + "T12:00:00"))
+        : "Non indicata";
+    }
+
+    function daysToExpiry(assignment) {
+      const date = datePart(assignment.expires_at);
+      if (!validDate(date)) return null;
+      const now = new Date();
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      return (Date.parse(date + "T00:00:00Z") - today) / 86400000;
+    }
+
+    async function readAll(table, columns, configure = query => query) {
+      const result = [];
+      for (let start = 0; ; start += CONFIG.pageSize) {
+        const {data, error} = await configure(db.from(table).select(columns))
+          .order("id").range(start, start + CONFIG.pageSize - 1);
+        if (error) throw error;
+        result.push(...data);
+        if (data.length < CONFIG.pageSize) break;
+      }
+      return result;
+    }
+
+    function renderPeople() {
+      const query = $("search").value.trim().toLocaleLowerCase("it");
+      const visible = profiles.filter(p =>
+        `${profileName(p)} ${p.id}`.toLocaleLowerCase("it").includes(query)
+      ).sort((a,b) =>
+        `${a.last_name || ""} ${a.first_name || ""}`.localeCompare(
+          `${b.last_name || ""} ${b.first_name || ""}`, "it"
+        )
+      );
+
+      $("peopleCount").textContent = `${profiles.length} utenti`;
+      $("people").replaceChildren();
+      $("peopleEmpty").hidden = visible.length > 0;
+      $("peopleEmpty").textContent = profiles.length
+        ? "Nessun utente corrisponde alla ricerca."
+        : "Nessun profilo visibile. Verifica i dati e le autorizzazioni RLS.";
+
+      visible.forEach(profile => {
+        const li = el("li");
+        const button = el("button", undefined, "person");
+        button.type = "button";
+        button.disabled = busy;
+        button.setAttribute("aria-pressed", String(profile.id === selectedId));
+        const initials = ((profile.first_name || "?")[0] + (profile.last_name || "")[0]).replace("undefined", "").toUpperCase();
+        button.append(el("span", initials, "initials"));
+        const info = el("span");
+        info.append(
+          el("strong", profileName(profile)),
+          el("small", profile.active === false ? "Profilo disattivato" : profile.active === true ? "Profilo attivo" : "Stato profilo non indicato")
+        );
+        button.append(info);
+        button.addEventListener("click", () => selectProfile(profile.id));
+        li.append(button);
+        $("people").append(li);
+      });
+    }
+
+    function renderDetail() {
+      const profile = profiles.find(p => p.id === selectedId);
+      $("noSelection").hidden = !!profile;
+      $("selectedDetail").hidden = !profile;
+      if (!profile) return;
+
+      $("personName").textContent = profileName(profile);
+      $("personInfo").textContent = `ID: ${profile.id}${profile.phone ? " · " + profile.phone : ""}${profile.active === false ? " · Profilo disattivato" : ""}`;
+      $("addQualification").disabled = !ready || loading || busy || !qualifications.some(q => q.active === true);
+      $("activeCount").textContent = assignments.filter(a => a.status === "active").length;
+      $("soonCount").textContent = assignments.filter(a => {
+        const days = daysToExpiry(a);
+        return a.status === "active" && days !== null && days >= 0 && days <= 30;
+      }).length;
+      $("otherCount").textContent = assignments.filter(a => ["suspended","expired"].includes(a.status)).length;
+
+      $("rows").replaceChildren();
+      if (loading) {
+        tableMessage("Caricamento delle abilitazioni…");
+        return;
+      }
+      const visible = assignments.filter(a =>
+        $("statusFilter").value === "all" || a.status === $("statusFilter").value
+      ).sort((a,b) => {
+        const qa = qualifications.find(q => q.id === a.qualification_id);
+        const qb = qualifications.find(q => q.id === b.qualification_id);
+        return (qa?.name || "").localeCompare(qb?.name || "", "it");
+      });
+
+      if (!visible.length) {
+        tableMessage(assignments.length ? "Nessuna assegnazione corrisponde al filtro." : "Nessuna abilitazione assegnata a questo utente.");
+      }
+
+      visible.forEach(assignment => {
+        const qualification = qualifications.find(q => q.id === assignment.qualification_id);
+        const row = el("tr");
+        const title = el("td");
+        title.append(
+          el("strong", qualification?.name || "Qualifica non visibile"),
+          el("small", qualification?.code || assignment.qualification_id)
+        );
+        if (qualification?.active === false) title.append(el("small", "Qualifica disattivata nel catalogo"));
+        if (assignment.note) title.append(el("small", assignment.note));
+
+        const dates = el("td");
+        dates.append(
+          el("span", "Dal: " + formatDate(assignment.valid_from)),
+          el("small", assignment.expires_at ? "Scade: " + formatDate(assignment.expires_at) : "Nessuna scadenza indicata")
+        );
+
+        const status = el("td");
+        status.append(el("span", stateLabels[assignment.status] || assignment.status, "badge " + assignment.status));
+        const days = daysToExpiry(assignment);
+        if (assignment.status === "active" && days !== null) {
+          if (days < 0) status.append(el("small", "Data di scadenza superata"));
+          else if (days <= 30) status.append(el("span", "Scadenza entro 30 gg", "badge soon"));
+        }
+        if (assignment.status === "active" && datePart(assignment.valid_from)) {
+          const now = new Date();
+          const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+          if (datePart(assignment.valid_from) > today) status.append(el("small", "Validità non ancora iniziata"));
+        }
+
+        const actions = el("td");
+        const edit = el("button", "Modifica", "edit");
+        edit.type = "button";
+        edit.disabled = busy || !ready;
+        edit.setAttribute("aria-label", `Modifica ${qualification?.name || "assegnazione"}`);
+        edit.addEventListener("click", () => openDialog(assignment));
+        actions.append(edit);
+        row.append(title, dates, status, actions);
+        $("rows").append(row);
+      });
+    }
+
+    function tableMessage(text) {
+      const row = el("tr"), cell = el("td", text);
+      cell.colSpan = 4;
+      row.append(cell);
+      $("rows").append(row);
+    }
+
+    async function selectProfile(id) {
+      if (!ready || busy) return;
+      selectedId = id;
+      assignments = [];
+      loading = true;
+      const token = ++requestId;
+      renderPeople();
+      renderDetail();
+
+      try {
+        const records = await readAll(
+          "volunteer_qualifications",
+          "id,volunteer_id,qualification_id,status,valid_from,expires_at,note,created_at,updated_at",
+          query => query.eq("volunteer_id", id)
+        );
+        if (token !== requestId) return;
+        assignments = records;
+        loading = false;
+        renderDetail();
+      } catch (error) {
+        if (token !== requestId) return;
+        loading = false;
+        renderDetail();
+        $("addQualification").disabled = true;
+        $("rows").replaceChildren();
+        tableMessage("Impossibile caricare le assegnazioni. Premi Aggiorna dati per riprovare.");
+        connection("Errore lettura abilitazioni: " + errorText(error), true);
+      }
+    }
+
+    async function loadData() {
+      if (!db || busy) return;
+      const token = ++requestId;
+      ready = false;
+      $("reload").disabled = true;
+      $("search").disabled = true;
+      $("addQualification").disabled = true;
+      connection("Verifica della sessione e caricamento dati…");
+
+      try {
+        const {data: auth, error: authError} = await db.auth.getSession();
+        if (authError) throw authError;
+        if (!auth.session) {
+          throw new Error("Nessuna sessione autenticata. Accedi dalla Gestione Utenti, poi apri questa pagina dallo stesso sito e browser.");
+        }
+
+        const [people, catalog] = await Promise.all([
+          readAll("profiles", "id,first_name,last_name,phone,role,active,created_at"),
+          readAll("qualifications", "id,code,name,description,active,created_at")
+        ]);
+        if (token !== requestId) return;
+        profiles = people;
+        qualifications = catalog;
+        ready = true;
+        $("search").disabled = false;
+        connection(`Connesso a Supabase · ${profiles.length} utenti visibili · ${qualifications.filter(q => q.active === true).length} qualifiche attive. Le operazioni rispettano le autorizzazioni della sessione.`);
+        renderPeople();
+        if (profiles.some(p => p.id === selectedId)) await selectProfile(selectedId);
+        else {
+          selectedId = null;
+          assignments = [];
+          renderDetail();
+        }
+      } catch (error) {
+        if (token !== requestId) return;
+        profiles = [];
+        qualifications = [];
+        assignments = [];
+        selectedId = null;
+        renderPeople();
+        renderDetail();
+        connection(errorText(error), true);
+      } finally {
+        $("reload").disabled = false;
+      }
+    }
+
+    function openDialog(assignment = null) {
+      if (!ready || loading || busy) return;
+      const profile = profiles.find(p => p.id === selectedId);
+      if (!profile) return;
+      editingId = assignment?.id || null;
+      dialogProfileId = profile.id;
+      $("qualificationForm").reset();
+      $("formError").hidden = true;
+      $("dialogTitle").textContent = assignment ? "Modifica abilitazione" : "Assegna abilitazione";
+      $("dialogPerson").textContent = "Utente: " + profileName(profile);
+      $("deleteQualification").hidden = !assignment;
+      $("qualification").replaceChildren(el("option", "Seleziona una qualifica…"));
+      $("qualification").firstChild.value = "";
+
+      const available = qualifications.filter(q => q.active === true || q.id === assignment?.qualification_id)
+        .sort((a,b) => (a.name || "").localeCompare(b.name || "", "it"));
+
+      available.forEach(q => {
+        const option = el("option", `${q.code ? q.code + " · " : ""}${q.name}${q.active === false ? " (disattivata)" : ""}`);
+        option.value = q.id;
+        $("qualification").append(option);
+      });
+
+      if (assignment && !available.some(q => q.id === assignment.qualification_id)) {
+        const option = el("option", "Qualifica assegnata non visibile");
+        option.value = assignment.qualification_id;
+        $("qualification").append(option);
+      }
+
+      if (assignment) {
+        $("qualification").value = assignment.qualification_id;
+        $("validFrom").value = datePart(assignment.valid_from);
+        $("expiresAt").value = datePart(assignment.expires_at);
+        $("qualificationStatus").value = assignment.status;
+        $("note").value = assignment.note || "";
+      }
+      $("qualificationDialog").showModal();
+    }
+
+    function setBusy(value) {
+      busy = value;
+      $("qualificationForm").querySelectorAll("button,input,select,textarea").forEach(node => node.disabled = value);
+      $("reload").disabled = value;
+      renderPeople();
+      renderDetail();
+    }
+
+    function formError(message) {
+      $("formError").textContent = message;
+      $("formError").hidden = false;
+    }
+
+    async function requireSession() {
+      const {data, error} = await db.auth.getSession();
+      if (error) throw error;
+      if (!data.session) throw new Error("Sessione scaduta: accedi nuovamente dalla Gestione Utenti.");
+    }
+
+    $("qualificationForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (busy || !ready) return;
+      $("formError").hidden = true;
+
+      const qualificationId = $("qualification").value;
+      const validFrom = $("validFrom").value;
+      const expiresAt = $("expiresAt").value;
+      const status = $("qualificationStatus").value;
+      if (!qualificationId || !Object.hasOwn(stateLabels, status)) return formError("Seleziona una qualifica e uno stato valido.");
+      if ((validFrom && !validDate(validFrom)) || (expiresAt && !validDate(expiresAt))) return formError("Inserisci date valide.");
+      if (validFrom && expiresAt && expiresAt < validFrom) return formError("La scadenza non può precedere l’inizio della validità.");
+
+      const original = assignments.find(a => a.id === editingId);
+      const catalogEntry = qualifications.find(q => q.id === qualificationId);
+      if (qualificationId !== original?.qualification_id && catalogEntry?.active !== true) {
+        return formError("Per una nuova assegnazione scegli una qualifica attiva.");
+      }
+      if (assignments.some(a => a.id !== editingId && a.qualification_id === qualificationId)) {
+        return formError("Questa qualifica è già associata all’utente. Modifica l’assegnazione esistente.");
+      }
+
+      const profileId = dialogProfileId;
+      const payload = {
+        qualification_id: qualificationId,
+        status,
+        valid_from: validFrom || null,
+        expires_at: expiresAt || null,
+        note: $("note").value.trim() || null
+      };
+      setBusy(true);
+      try {
+        await requireSession();
+        let query;
+        if (editingId) {
+          query = db.from("volunteer_qualifications")
+            .update({...payload, updated_at: new Date().toISOString()})
+            .eq("id", editingId).eq("volunteer_id", profileId);
+        } else {
+          query = db.from("volunteer_qualifications").insert({...payload, volunteer_id: profileId});
+        }
+        const {data, error} = await query.select("id").single();
+        if (error) throw error;
+        if (!data) throw new Error("Nessuna assegnazione salvata. Verifica le autorizzazioni.");
+        $("qualificationDialog").close();
+        notify("Abilitazione salvata su Supabase.");
+      } catch (error) {
+        formError("Salvataggio non riuscito: " + errorText(error));
+        return;
+      } finally {
+        setBusy(false);
+      }
+      await selectProfile(profileId);
+    });
+
+    $("deleteQualification").addEventListener("click", async () => {
+      if (!editingId || busy || !confirm("Rimuovere questa assegnazione dall’utente? Il profilo e la qualifica del catalogo non saranno eliminati.")) return;
+      const profileId = dialogProfileId;
+      setBusy(true);
+      try {
+        await requireSession();
+        const {data, error} = await db.from("volunteer_qualifications")
+          .delete().eq("id", editingId).eq("volunteer_id", profileId).select("id").single();
+        if (error) throw error;
+        if (!data) throw new Error("Nessuna riga rimossa. Verifica le autorizzazioni.");
+        $("qualificationDialog").close();
+        notify("Assegnazione rimossa.");
+      } catch (error) {
+        formError("Rimozione non riuscita: " + errorText(error));
+        return;
+      } finally {
+        setBusy(false);
+      }
+      await selectProfile(profileId);
+    });
+
+    $("closeDialog").addEventListener("click", () => { if (!busy) $("qualificationDialog").close(); });
+    $("cancelDialog").addEventListener("click", () => { if (!busy) $("qualificationDialog").close(); });
+    $("qualificationDialog").addEventListener("cancel", event => { if (busy) event.preventDefault(); });
+    $("addQualification").addEventListener("click", () => openDialog());
+    $("search").addEventListener("input", renderPeople);
+    $("statusFilter").addEventListener("change", renderDetail);
+    $("reload").addEventListener("click", loadData);
+
+    if (!window.supabase) {
+      connection("Impossibile caricare la libreria Supabase. Verifica la connessione Internet e ricarica la pagina.", true);
+      $("peopleEmpty").textContent = "Connessione non disponibile.";
+    } else {
+      db = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabasePublicKey);
+      db.auth.onAuthStateChange(event => {
+        if (event === "SIGNED_OUT") {
+          ++requestId;
+          ready = false;
+          profiles = [];
+          qualifications = [];
+          assignments = [];
+          selectedId = null;
+          $("search").disabled = true;
+          if (!busy) $("qualificationDialog").close();
+          renderPeople();
+          renderDetail();
+          connection("Sessione terminata. Accedi nuovamente dalla Gestione Utenti e aggiorna questa pagina.", true);
+        }
+      });
+      loadData();
+    }
+  </script>
+</body>
+</html>
