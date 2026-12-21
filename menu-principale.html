@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Presidio | Menu principale</title>
+  <title>Presenza | Menu principale</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
     :root {
       --bg: #f4f5ef;
@@ -17,353 +16,85 @@
       --green: #205c4e;
       --yellow: #efbd56;
     }
-
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "DM Sans", sans-serif;
-    }
-
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "DM Sans", sans-serif; }
     a { color: inherit; }
     button { font: inherit; }
     a, button { outline-offset: 6px; }
-
+    [hidden] { display: none !important; }
     header { border-bottom: 1px solid var(--line); }
-
     .header-inner {
-      max-width: 1250px;
-      margin: auto;
-      padding: 23px 36px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      max-width: 1250px; margin: auto; padding: 23px 36px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
     .brand svg { width: 35px; height: 42px; }
-
-    .brand strong {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 29px;
-      letter-spacing: 2px;
+    .brand strong { font-family: "Barlow Condensed", sans-serif; font-size: 29px; letter-spacing: 2px; }
+    .brand small { display: block; font-size: 9px; letter-spacing: 1.8px; margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 20px; }
+    .environment { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+    .environment::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .logout {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 10px 15px; border: 1px solid var(--green); border-radius: 4px;
+      background: transparent; color: var(--green); font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: background .2s, color .2s, transform .2s;
     }
-
-    .brand small {
-      display: block;
-      font-size: 9px;
-      letter-spacing: 1.8px;
-      margin-top: 2px;
-    }
-
-    .environment {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .environment::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      flex-shrink: 0;
-    }
-
-    main {
-      max-width: 1250px;
-      margin: auto;
-      padding: 55px 36px 30px;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 50px;
-      align-items: center;
-      margin-bottom: 48px;
-    }
-
-    .eyebrow {
-      font-size: 10px;
-      letter-spacing: 2px;
-      font-weight: 700;
-      color: var(--green);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 25px;
-      height: 2px;
-      background: var(--green);
-    }
-
+    .logout svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .logout:hover:not(:disabled) { background: var(--green); color: white; }
+    .logout:active:not(:disabled) { transform: scale(.97); }
+    .logout:disabled { opacity: .55; cursor: wait; }
+    main { max-width: 1250px; margin: auto; padding: 55px 36px 30px; }
+    .auth-notice { margin-bottom: 26px; padding: 14px 18px; border-left: 3px solid var(--green); background: #e7ece2; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+    .auth-notice.error { border-color: #9b4936; background: #f4e8df; color: #713c30; }
+    .auth-notice a { font-weight: 600; }
+    .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 50px; align-items: center; margin-bottom: 48px; }
+    .eyebrow { font-size: 10px; letter-spacing: 2px; font-weight: 700; color: var(--green); display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--green); }
     h1, h2, h3, p { margin: 0; }
-
-    h1, h2, h3 {
-      font-family: "Barlow Condensed", sans-serif;
-    }
-
-    h1 {
-      font-size: clamp(48px, 6.6vw, 82px);
-      line-height: .98;
-      font-weight: 600;
-      letter-spacing: -1px;
-    }
-
+    h1, h2, h3 { font-family: "Barlow Condensed", sans-serif; }
+    h1 { font-size: clamp(48px, 6.6vw, 82px); line-height: .98; font-weight: 600; letter-spacing: -1px; }
     h1 span { color: var(--green); }
-
-    .intro {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.8;
-      max-width: 470px;
-      margin-top: 23px;
-    }
-
-    .visual {
-      height: 245px;
-      position: relative;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      background: radial-gradient(ellipse at center, #e3eadd 0%, transparent 70%);
-    }
-
+    .intro { font-size: 14px; color: var(--muted); line-height: 1.8; max-width: 470px; margin-top: 23px; }
+    .visual { height: 245px; position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at center, #e3eadd 0%, transparent 70%); }
     .visual svg { height: 230px; width: 100%; }
-
-    .visual-label {
-      position: absolute;
-      bottom: 5px;
-      right: 15px;
-      font-size: 9px;
-      letter-spacing: 2px;
-      color: var(--muted);
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      border-top: 1px solid var(--line);
-      padding: 23px 0;
-    }
-
+    .visual-label { position: absolute; bottom: 5px; right: 15px; font-size: 9px; letter-spacing: 2px; color: var(--muted); }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; border-top: 1px solid var(--line); padding: 23px 0; }
     h2 { font-size: 27px; font-weight: 600; }
     .section-head span { font-size: 11px; color: var(--muted); }
-
-    .menu {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
+    .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0; }
     .menu li { min-width: 0; }
-
-    /* Tutte le sezioni condividono lo stesso aspetto. */
-    .module {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100%;
-      min-height: 230px;
-      padding: 25px;
-      background: var(--ink);
-      color: #fff;
-      border: 1px solid var(--ink);
-      border-radius: 5px;
-      text-decoration: none;
-      position: relative;
-      transition: transform .2s, border-color .2s, box-shadow .2s;
-    }
-
-    .module:hover {
-      transform: translateY(-4px);
-      border-color: var(--green);
-      box-shadow: 0 10px 25px #173a3c18;
-    }
-
+    .module { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 230px; padding: 25px; background: var(--ink); color: #fff; border: 1px solid var(--ink); border-radius: 5px; text-decoration: none; position: relative; transition: transform .2s, border-color .2s, box-shadow .2s; }
+    .module:hover { transform: translateY(-4px); border-color: var(--green); box-shadow: 0 10px 25px #173a3c18; }
     .module:active { transform: translateY(-1px); }
-
-    a.module:focus-visible,
-    .module:has(.unavailable-trigger:focus-visible) {
-      outline: 3px solid var(--yellow);
-      outline-offset: 4px;
-    }
-
-    .module-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .icon {
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .status {
-      font-size: 9px;
-      letter-spacing: .7px;
-      padding: 5px 8px;
-      border: 1px solid #ffffff30;
-      border-radius: 3px;
-      color: var(--yellow);
-    }
-
+    a.module:focus-visible, .module:has(.unavailable-trigger:focus-visible) { outline: 3px solid var(--yellow); outline-offset: 4px; }
+    .module-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 24px; }
+    .icon { width: 30px; height: 30px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .status { font-size: 9px; letter-spacing: .7px; padding: 5px 8px; border: 1px solid #ffffff30; border-radius: 3px; color: var(--yellow); }
     h3 { font-size: 28px; font-weight: 600; }
-
-    .module p {
-      font-size: 12px;
-      line-height: 1.7;
-      color: #c4d4ce;
-      margin-top: 8px;
-      max-width: 270px;
-    }
-
-    .module-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 21px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .arrow {
-      font-size: 21px;
-      font-weight: 400;
-      transition: transform .2s;
-    }
-
+    .module p { font-size: 12px; line-height: 1.7; color: #c4d4ce; margin-top: 8px; max-width: 270px; }
+    .module-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 21px; font-size: 11px; font-weight: 600; }
+    .arrow { font-size: 21px; font-weight: 400; transition: transform .2s; }
     .module:hover .arrow { transform: translateX(4px); }
-
-    /* Pulsante trasparente: rende cliccabile tutta la sezione
-       non disponibile senza alterarne la grafica. */
-    .unavailable-trigger {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      border: 0;
-      border-radius: inherit;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .guide {
-      margin-top: 30px;
-      display: grid;
-      grid-template-columns: 40px 1fr auto;
-      gap: 17px;
-      align-items: start;
-      padding: 23px;
-      background: #e7ece2;
-      border-left: 3px solid var(--green);
-    }
-
-    .guide-icon {
-      width: 32px;
-      height: 32px;
-      border: 1px solid #bdcfc0;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-style: italic;
-      color: var(--green);
-    }
-
+    .unavailable-trigger { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+    .guide { margin-top: 30px; display: grid; grid-template-columns: 40px 1fr auto; gap: 17px; align-items: start; padding: 23px; background: #e7ece2; border-left: 3px solid var(--green); }
+    .guide-icon { width: 32px; height: 32px; border: 1px solid #bdcfc0; border-radius: 50%; display: grid; place-items: center; font-style: italic; color: var(--green); }
     .guide h3 { font-size: 22px; margin-bottom: 6px; }
     .guide p { font-size: 12px; line-height: 1.8; color: var(--muted); }
-
-    code {
-      font-size: 11px;
-      background: #ffffff80;
-      padding: 2px 5px;
-      border-radius: 3px;
-    }
-
-    .guide button {
-      background: none;
-      border: none;
-      color: var(--green);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 7px 0;
-    }
-
+    .guide p + p { margin-top: 8px; }
+    code { font-size: 11px; background: #ffffff80; padding: 2px 5px; border-radius: 3px; }
+    .guide button { background: none; border: none; color: var(--green); font-size: 11px; font-weight: 600; cursor: pointer; padding: 7px 0; }
     .guide button:hover { text-decoration: underline; }
-
-    #details {
-      margin-top: 15px;
-      border-top: 1px solid #cbd7c8;
-      padding-top: 14px;
-    }
-
-    #details ul {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      font-size: 12px;
-      line-height: 1.9;
-      color: var(--muted);
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 25px;
-      padding: 28px 0 5px;
-      margin-top: 18px;
-      border-top: 1px solid var(--line);
-      font-size: 10px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
+    #details { margin-top: 15px; border-top: 1px solid #cbd7c8; padding-top: 14px; }
+    #details ul { margin: 8px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.9; color: var(--muted); }
+    footer { display: flex; justify-content: space-between; gap: 25px; padding: 28px 0 5px; margin-top: 18px; border-top: 1px solid var(--line); font-size: 10px; color: var(--muted); line-height: 1.7; }
     .reveal { animation: reveal .55s both; }
     .menu li:nth-child(2) { animation-delay: .07s; }
     .menu li:nth-child(3) { animation-delay: .14s; }
     .menu li:nth-child(4) { animation-delay: .21s; }
     .menu li:nth-child(5) { animation-delay: .28s; }
     .menu li:nth-child(6) { animation-delay: .35s; }
-
-    @keyframes reveal {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     @media (max-width: 850px) {
       .menu { grid-template-columns: repeat(2, 1fr); }
       .hero { gap: 20px; }
@@ -371,11 +102,12 @@
       .visual svg { height: 190px; }
       .guide { grid-template-columns: 32px 1fr; }
       .guide button { grid-column: 2; justify-self: start; }
+      .header-actions { gap: 12px; }
     }
-
     @media (max-width: 560px) {
-      .header-inner { padding: 18px 22px; }
-      .environment { font-size: 9px; }
+      .header-inner { padding: 18px 22px; flex-wrap: wrap; }
+      .header-actions { width: 100%; justify-content: space-between; }
+      .environment { font-size: 10px; }
       .brand strong { font-size: 24px; }
       .brand small { font-size: 8px; }
       main { padding: 35px 22px 20px; }
@@ -384,46 +116,57 @@
       .intro { font-size: 13px; }
       .menu { grid-template-columns: 1fr; }
       .module { min-height: 205px; }
-      .section-head span { font-size: 10px; }
+      .section-head span { font-size: 10px; text-align: right; }
       .guide { padding: 18px 14px; gap: 10px; }
       footer { flex-direction: column; gap: 7px; }
     }
-
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
-
 <body>
   <!--
-    Salva questo file completo come menu-principale.html.
+    Sostituire interamente menu-principale.html con questo documento.
+    Il pulsante Esci usa Supabase Auth e non richiede una Edge Function.
 
-    I collegamenti a app.html sono stati mantenuti come nel file ricevuto:
-    sia Gestione utenti sia Servizi e turni aprono app.html.
-    app.html deve trovarsi nella stessa cartella del menu.
+    IMPORTANTE: URL, chiave pubblica e auth.storageKey devono corrispondere
+    alla configurazione di index.html. Il valore predefinito di storageKey
+    viene usato se AUTH_STORAGE_KEY è vuoto.
+    Non inserire mai service_role o altre chiavi segrete nel browser.
 
-    Le altre quattro sezioni mostrano un avvertimento al clic.
+    Il logoff usa scope: "local": termina la sessione corrente, non tutte
+    le sessioni dell'utente su altri dispositivi. I token di accesso già
+    emessi restano validi fino alla loro scadenza.
+    Le autorizzazioni delle sezioni devono essere applicate anche lato server.
   -->
-
   <header>
     <div class="header-inner">
-      <a class="brand" href="menu-principale.html" aria-label="Presidio, menu principale">
+      <a class="brand" href="menu-principale.html" aria-label="Presenza, menu principale">
         <svg viewBox="0 0 40 46" aria-hidden="true">
           <path d="M3 3h34v22c0 9-17 18-17 18S3 34 3 25Z" fill="none" stroke="#205c4e" stroke-width="1.5"/>
           <path d="m20 10 12 21H8Z" fill="#efbd56"/>
           <path d="m20 17 7 12H13Z" fill="#173a3c"/>
         </svg>
-        <div>
-          <strong>PRESENZE</strong>
-          <small>PROTEZIONE CIVILE</small>
-        </div>
+        <div><strong>PRESENZA</strong><small>PROTEZIONE CIVILE</small></div>
       </a>
-      <div class="environment">Progetto in sviluppo</div>
+      <div class="header-actions">
+        <div class="environment" id="sessionStatus" role="status">Verifica sessione…</div>
+        <button class="logout" id="logoutButton" type="button" disabled aria-label="Esci dalla sessione e torna alla pagina di accesso">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 4H4v16h5M14 8l4 4-4 4M8 12h12"/>
+          </svg>
+          <span id="logoutText">Esci</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
+    <div class="auth-notice" id="authNotice" role="status" aria-live="polite" hidden></div>
+    <noscript>
+      <div class="auth-notice error">Per effettuare il logoff è necessario abilitare JavaScript. Tornare alla pagina di accesso da solo non termina la sessione.</div>
+    </noscript>
     <section class="hero reveal" aria-labelledby="title">
       <div>
         <div class="eyebrow">MENU PRINCIPALE</div>
@@ -434,21 +177,17 @@
           Le sezioni ancora da sviluppare mostrano un avviso.
         </p>
       </div>
-
       <div class="visual" aria-hidden="true">
         <svg viewBox="0 0 400 250">
           <g fill="none" stroke="#b8cabc" stroke-width="1">
-            <circle cx="200" cy="125" r="105"/>
-            <circle cx="200" cy="125" r="78"/>
-            <circle cx="200" cy="125" r="49"/>
+            <circle cx="200" cy="125" r="105"/><circle cx="200" cy="125" r="78"/><circle cx="200" cy="125" r="49"/>
             <path d="M65 125h270M200 0v250M105 30l190 190M105 220 295 30" stroke-dasharray="3 7"/>
           </g>
           <path d="m200 26 81 143H119Z" fill="#efbd56" opacity=".9"/>
           <path d="m200 73 53 94H147Z" fill="#205c4e"/>
           <path d="M160 191h80" stroke="#205c4e" stroke-width="2"/>
           <circle cx="200" cy="125" r="7" fill="#f4f5ef"/>
-          <circle cx="95" cy="125" r="4" fill="#205c4e"/>
-          <circle cx="305" cy="125" r="4" fill="#205c4e"/>
+          <circle cx="95" cy="125" r="4" fill="#205c4e"/><circle cx="305" cy="125" r="4" fill="#205c4e"/>
         </svg>
         <span class="visual-label">COORDINARE · SUPPORTARE · PROTEGGERE</span>
       </div>
@@ -457,133 +196,76 @@
     <nav aria-labelledby="sections-title">
       <div class="section-head">
         <h2 id="sections-title">Le sezioni del progetto</h2>
-        <span>02 collegate · 04 da sviluppare</span>
+        <span>03 collegate · 03 da sviluppare</span>
       </div>
-
       <ul class="menu">
         <li class="reveal">
-  <a class="module primary" href="gestione-utenti.html">
-    <div class="module-top">
-      <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="12" cy="10" r="5"/>
-        <path d="M3 28v-3a9 9 0 0 1 18 0v3M23 6a5 5 0 0 1 0 9m1 5a7 7 0 0 1 5 7"/>
-      </svg>
-      <span class="status">ANTEPRIMA</span>
-    </div>
-    <h3>Gestione utenti</h3>
-    <p>Creazione e manutenzione dei profili, ruoli e stato degli utenti.</p>
-    <div class="module-bottom">
-      <span>Apri la sezione</span>
-      <span class="arrow" aria-hidden="true">&rarr;</span>
-    </div>
-  </a>
-</li>
-
-        <li class="reveal">
-          <article class="module primary">
+          <a class="module" href="gestione-utenti.html">
             <div class="module-top">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-                <circle cx="16" cy="9" r="5"/>
-                <path d="M6 28v-3a10 10 0 0 1 20 0v3M12 22h8"/>
-              </svg>
+              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="10" r="5"/><path d="M3 28v-3a9 9 0 0 1 18 0v3M23 6a5 5 0 0 1 0 9m1 5a7 7 0 0 1 5 7"/></svg>
+              <span class="status">COLLEGATA</span>
+            </div>
+            <h3>Gestione utenti</h3>
+            <p>Creazione e manutenzione dei profili, ruoli e stato degli utenti.</p>
+            <div class="module-bottom"><span>Apri la sezione</span><span class="arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+        </li>
+        <li class="reveal">
+          <article class="module">
+            <div class="module-top">
+              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="5"/><path d="M6 28v-3a10 10 0 0 1 20 0v3M12 22h8"/></svg>
               <span class="status">DA SVILUPPARE</span>
             </div>
             <h3 id="volontari-title">Anagrafica volontari</h3>
             <p>Dati personali, recapiti e informazioni dei volontari.</p>
-            <div class="module-bottom">
-              <span>Sezione non ancora disponibile</span>
-            </div>
-            <button
-              class="unavailable-trigger"
-              type="button"
-              data-section="Anagrafica volontari"
-              aria-labelledby="volontari-title"
-              aria-describedby="unavailable-description">
-            </button>
+            <div class="module-bottom"><span>Sezione non ancora disponibile</span></div>
+            <button class="unavailable-trigger" type="button" data-section="Anagrafica volontari" aria-labelledby="volontari-title" aria-describedby="unavailable-description"></button>
           </article>
         </li>
-
-<li class="reveal">
-  <a class="module primary" href="abilitazioni.html">
-    <div class="module-top">
-      <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M7 4h18v21H7ZM11 10h10M11 15h6m-6 14 5-4 5 4"/>
-        <path d="m17 19 2 2 4-4"/>
-      </svg>
-      <span class="status">DISPONIBILE</span>
-    </div>
-    <h3>Abilitazioni</h3>
-    <p>Qualifiche, assegnazioni e stato delle abilitazioni.</p>
-    <div class="module-bottom">
-      <span>Apri la sezione</span>
-      <span class="arrow" aria-hidden="true">&rarr;</span>
-    </div>
-  </a>
-</li>
-
         <li class="reveal">
-          <a class="module primary" href="app.html">
+          <a class="module" href="abilitazioni.html">
             <div class="module-top">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-                <rect x="4" y="7" width="24" height="22" rx="2"/>
-                <path d="M10 3v8M22 3v8M4 15h24m-18 6h4m4 0h4"/>
-              </svg>
+              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h18v21H7ZM11 10h10M11 15h6m-6 14 5-4 5 4"/><path d="m17 19 2 2 4-4"/></svg>
+              <span class="status">DISPONIBILE</span>
+            </div>
+            <h3>Abilitazioni</h3>
+            <p>Qualifiche, assegnazioni e stato delle abilitazioni.</p>
+            <div class="module-bottom"><span>Apri la sezione</span><span class="arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="module" href="app.html">
+            <div class="module-top">
+              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="22" rx="2"/><path d="M10 3v8M22 3v8M4 15h24m-18 6h4m4 0h4"/></svg>
               <span class="status">DISPONIBILE</span>
             </div>
             <h3>Servizi e turni</h3>
             <p>Calendario delle attività e organizzazione delle presenze.</p>
-            <div class="module-bottom">
-              <span>Apri la sezione</span>
-              <span class="arrow" aria-hidden="true">&rarr;</span>
-            </div>
+            <div class="module-bottom"><span>Apri la sezione</span><span class="arrow" aria-hidden="true">&rarr;</span></div>
           </a>
         </li>
-
         <li class="reveal">
-          <article class="module primary">
+          <article class="module">
             <div class="module-top">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-                <path d="M3 23V12h17v11H3Zm17-7h5l4 5v2h-9M7 8h9"/>
-                <circle cx="9" cy="25" r="3"/>
-                <circle cx="25" cy="25" r="3"/>
-              </svg>
+              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23V12h17v11H3Zm17-7h5l4 5v2h-9M7 8h9"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="25" r="3"/></svg>
               <span class="status">DA SVILUPPARE</span>
             </div>
             <h3 id="mezzi-title">Mezzi e attrezzature</h3>
             <p>Inventario delle risorse e monitoraggio delle disponibilità.</p>
-            <div class="module-bottom">
-              <span>Sezione non ancora disponibile</span>
-            </div>
-            <button
-              class="unavailable-trigger"
-              type="button"
-              data-section="Mezzi e attrezzature"
-              aria-labelledby="mezzi-title"
-              aria-describedby="unavailable-description">
-            </button>
+            <div class="module-bottom"><span>Sezione non ancora disponibile</span></div>
+            <button class="unavailable-trigger" type="button" data-section="Mezzi e attrezzature" aria-labelledby="mezzi-title" aria-describedby="unavailable-description"></button>
           </article>
         </li>
-
         <li class="reveal">
-          <article class="module primary">
+          <article class="module">
             <div class="module-top">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-                <path d="M8 3h11l6 6v20H8ZM19 3v7h6M12 16h9M12 21h9M12 26h5"/>
-              </svg>
+              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l6 6v20H8ZM19 3v7h6M12 16h9M12 21h9M12 26h5"/></svg>
               <span class="status">DA SVILUPPARE</span>
             </div>
             <h3 id="documenti-title">Documenti</h3>
             <p>Procedure, modulistica e documentazione condivisa.</p>
-            <div class="module-bottom">
-              <span>Sezione non ancora disponibile</span>
-            </div>
-            <button
-              class="unavailable-trigger"
-              type="button"
-              data-section="Documenti"
-              aria-labelledby="documenti-title"
-              aria-describedby="unavailable-description">
-            </button>
+            <div class="module-bottom"><span>Sezione non ancora disponibile</span></div>
+            <button class="unavailable-trigger" type="button" data-section="Documenti" aria-labelledby="documenti-title" aria-describedby="unavailable-description"></button>
           </article>
         </li>
       </ul>
@@ -599,45 +281,72 @@
           non è ancora stato collegato un file da aprire.
         </p>
         <p>
-          Salva questa pagina come <code>menu-principale.html</code>.
-          Nel menu attuale, Gestione utenti e Servizi e turni sono entrambi
-          collegati a <code>app.html</code>, nella stessa cartella.
+          Per terminare la sessione corrente, premi <strong>Esci</strong> in alto:
+          dopo il logoff verrai riportato alla pagina di accesso.
         </p>
         <div id="details" hidden>
-          <p><strong>Il prossimo passo sarà collegare la gestione utenti al backend.</strong></p>
+          <p><strong>Collegamenti e accesso</strong></p>
           <ul>
-            <li>L’interfaccia utenti attuale è un’anteprima: non crea account reali e non salva sul database.</li>
-            <li>Prima di usare dati reali, serviranno autenticazione, verifica del ruolo amministratore e autorizzazioni lato server.</li>
-            <li>La creazione degli account Supabase Auth dovrà essere gestita da una funzione backend protetta, mai esponendo la chiave <code>service_role</code> nel browser.</li>
-            <li>Lo stato dell’account di accesso e il campo <code>profiles.active</code> dovranno essere gestiti in modo coerente: modificare il profilo da solo non blocca necessariamente il login.</li>
+            <li>Gestione utenti apre <code>gestione-utenti.html</code>.</li>
+            <li>Abilitazioni apre <code>abilitazioni.html</code>.</li>
+            <li>Servizi e turni apre <code>app.html</code>.</li>
+            <li>I file devono trovarsi nella stessa cartella di questo menu.</li>
+            <li>Il pulsante Esci termina la sessione corrente con Supabase Auth e apre <code>index.html</code>. Non richiede la Edge Function di creazione utenti.</li>
+            <li>La creazione di nuovi utenti richiede invece la funzione backend configurata per Gestione utenti.</li>
+            <li>La presenza di un collegamento nel menu non attribuisce permessi: ogni sezione deve verificare l’accesso e applicare le autorizzazioni lato server.</li>
           </ul>
         </div>
       </div>
-      <button id="toggleDetails" type="button" aria-expanded="false" aria-controls="details">
-        Dettagli del prossimo passo +
-      </button>
+      <button id="toggleDetails" type="button" aria-expanded="false" aria-controls="details">Dettagli dei collegamenti +</button>
     </section>
 
     <footer>
-      <span>PRESIDIO · Strumenti per la Protezione Civile</span>
-      <span>Menu di progetto · Nessuna connessione al database</span>
+      <span>PRESENZA · Strumenti per la Protezione Civile</span>
+      <span>Menu di progetto · Accesso tramite Supabase Auth</span>
     </footer>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    'use strict';
+
+    const SUPABASE_URL = 'https://eknasouqfxnjrxgukebe.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q';
+    // Se index.html usa una storageKey personalizzata, copiare qui lo stesso valore.
+    const AUTH_STORAGE_KEY = '';
+    const LOGIN_PAGE = './index.html';
+
     const toggle = document.getElementById('toggleDetails');
     const details = document.getElementById('details');
+    const logoutButton = document.getElementById('logoutButton');
+    const logoutText = document.getElementById('logoutText');
+    const sessionStatus = document.getElementById('sessionStatus');
+    const authNotice = document.getElementById('authNotice');
+
+    let authClient = null;
+    let signingOut = false;
+    let redirecting = false;
+
+    function showNotice(message, isError = false) {
+      authNotice.textContent = message;
+      authNotice.classList.toggle('error', isError);
+      authNotice.hidden = false;
+    }
+
+    function goToLogin() {
+      if (redirecting) return;
+      redirecting = true;
+      window.location.replace(LOGIN_PAGE);
+    }
 
     toggle.addEventListener('click', () => {
       const expanded = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!expanded));
       details.hidden = expanded;
-      toggle.textContent = expanded
-        ? 'Dettagli del prossimo passo +'
-        : 'Nascondi dettagli -';
+      toggle.textContent = expanded ? 'Dettagli dei collegamenti +' : 'Nascondi dettagli -';
     });
 
-    document.querySelectorAll('.unavailable-trigger').forEach((button) => {
+    document.querySelectorAll('.unavailable-trigger').forEach(button => {
       button.addEventListener('click', () => {
         window.alert(
           button.dataset.section + '\n\n' +
@@ -647,6 +356,112 @@
         );
       });
     });
+
+    logoutButton.addEventListener('click', async () => {
+      if (!authClient || signingOut) return;
+
+      signingOut = true;
+      logoutButton.disabled = true;
+      logoutButton.setAttribute('aria-busy', 'true');
+      logoutText.textContent = 'Uscita…';
+      showNotice('Chiusura della sessione corrente in corso…');
+
+      try {
+        const { error } = await authClient.auth.signOut({ scope: 'local' });
+        if (error) throw error;
+        goToLogin();
+      } catch (error) {
+        sessionStatus.textContent = 'Uscita non completata';
+        showNotice(
+          'Non è stato possibile completare il logoff. Verifica la connessione e riprova. ' +
+          'Non considerare terminata la sessione finché l’uscita non riesce.',
+          true
+        );
+        console.error('Logoff Supabase non riuscito:', error);
+      } finally {
+        if (!redirecting) {
+          signingOut = false;
+          logoutButton.disabled = false;
+          logoutButton.removeAttribute('aria-busy');
+          logoutText.textContent = 'Riprova uscita';
+        }
+      }
+    });
+
+    async function verifySession() {
+      if (!authClient || signingOut || redirecting) return;
+      try {
+        const { data, error } = await authClient.auth.getSession();
+        if (error) throw error;
+        if (!data.session) {
+          goToLogin();
+          return;
+        }
+        sessionStatus.textContent = 'Sessione presente';
+        logoutButton.disabled = false;
+      } catch (error) {
+        sessionStatus.textContent = 'Sessione da verificare';
+        showNotice(
+          'Impossibile leggere la sessione. Verifica la connessione e che URL, chiave pubblica e storageKey coincidano con quelli di index.html. Puoi provare il pulsante Esci.',
+          true
+        );
+        logoutButton.disabled = false;
+        console.error('Verifica sessione non riuscita:', error);
+      }
+    }
+
+    async function initializeAuth() {
+      try {
+        if (!window.supabase) {
+          throw new Error('Libreria Supabase non disponibile.');
+        }
+        const authOptions = {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: false
+        };
+        if (AUTH_STORAGE_KEY) authOptions.storageKey = AUTH_STORAGE_KEY;
+
+        authClient = window.supabase.createClient(
+          SUPABASE_URL,
+          SUPABASE_ANON_KEY,
+          { auth: authOptions }
+        );
+
+        authClient.auth.onAuthStateChange((event, session) => {
+          // Il reindirizzamento del logoff manuale avviene dopo signOut().
+          if (event === 'SIGNED_OUT' && !signingOut) {
+            goToLogin();
+          } else if (session && !signingOut && !redirecting) {
+            sessionStatus.textContent = 'Sessione presente';
+            logoutButton.disabled = false;
+          }
+        });
+
+        await verifySession();
+      } catch (error) {
+        sessionStatus.textContent = 'Autenticazione non disponibile';
+        showNotice(
+          'Il componente di autenticazione non è stato caricato. Verifica la connessione e ricarica la pagina. Il logoff non è stato effettuato.',
+          true
+        );
+        logoutButton.disabled = true;
+        console.error('Inizializzazione Supabase non riuscita:', error);
+      }
+    }
+
+    // Ricontrolla anche quando il browser ripristina la pagina dalla propria cache.
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        redirecting = false;
+        signingOut = false;
+        logoutButton.removeAttribute('aria-busy');
+        logoutText.textContent = 'Esci';
+        verifySession();
+      }
+    });
+
+    initializeAuth();
   </script>
 </body>
 </html>
