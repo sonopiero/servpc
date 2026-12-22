@@ -176,7 +176,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const allowedRoles = new Set([
   "operator", "admin", "coordinator", "volunteer", "freelancer",
-  "component", "free_6", "free_7", "free_8", "referent"
+   "referent"
 ]);
 
 Deno.serve(async (req: Request) => {
@@ -288,7 +288,7 @@ const CONFIG = {
   storageKey: ''
 };
 // Se index.html usa auth.storageKey personalizzata, impostare lo stesso valore sopra.
-const FUNCTION_NAME = 'gestione-utenti';
+const FUNCTION_NAME = 'invito-utenti';
 const roleLabels = new Map([
   ['operator','OPERATORE P.C.'],['admin','AMMINISTRATORE'],
   ['coordinator','COORDINATORE'],['volunteer','VOLONTARIO P.C.'],
