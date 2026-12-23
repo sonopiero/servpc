@@ -41,13 +41,14 @@ input::placeholder{color:var(--muted)}input:focus{border-color:var(--ink)}.passw
 .back{margin-bottom:20px}.invite{border-top:1px solid var(--line);padding-top:23px;margin-top:30px;font-size:12px}.invite p{color:var(--muted);line-height:1.7}
 footer{text-align:center;color:var(--muted);font-size:10px;line-height:1.7;margin-top:auto}
 .settings{max-width:400px;width:100%;margin:0 auto 25px;border-top:1px solid var(--line);padding-top:18px;font-size:12px}
-summary{cursor:pointer;font-weight:700}.settings p{color:var(--muted);line-height:1.7}.check{display:flex;align-items:center;gap:10px;margin:13px 0}.check input{accent-color:var(--ink);width:18px;height:18px}
+summary{cursor:pointer;font-weight:700}.settings p{color:var(--muted);line-height:1.7}.check{display:flex;align-items:center;gap:10px;margin:13px 0}.check input{accent-color:var(--ink);width:18px;height:18px;flex-shrink:0}
 .fade{animation:reveal .6s both}.story{animation-delay:.1s}.form-area{animation-delay:.2s}
 @keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .debug-toggle{position:fixed;bottom:16px;right:16px;z-index:90;background:var(--ink);color:white;border:1px solid #8daaa0;border-radius:7px;padding:11px 16px;font-size:12px;box-shadow:0 4px 20px #0002}
+.debug-toggle:hover{background:#2c5553}
 .debug-panel{position:fixed;z-index:100;bottom:16px;right:16px;width:min(650px,calc(100vw - 32px));max-height:75svh;display:flex;flex-direction:column;background:#fff;color:var(--ink);border:1px solid #bacac0;border-radius:10px;box-shadow:0 15px 60px #0003}
 .debug-head{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.debug-head h2{margin:0;font-size:16px}
-.debug-tools{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap}.debug-tools button,.debug-head button{padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:5px;font-size:12px}.debug-tools button:hover{background:#e3ecdf}
+.debug-tools{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap}.debug-tools button,.debug-head button{padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:5px;font-size:12px}.debug-tools button:hover,.debug-head button:hover{background:#e3ecdf}
 .debug-help,.debug-status{margin:0;padding:0 16px 12px;font-size:11px;line-height:1.6;color:var(--muted)}
 .debug-output{margin:0;padding:14px 16px;overflow:auto;border-top:1px solid var(--line);font-family:"DM Sans",sans-serif;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;min-height:100px}
 @media(min-width:850px){.layout{grid-template-columns:.92fr 1.08fr}.visual{padding:48px 52px}.story{margin:auto 0;padding:65px 0 90px}.visual-footer{display:block}.terrain{bottom:-270px}.access{padding:40px 48px 25px}.form-area{margin:auto;padding:55px 0 35px}}
@@ -84,24 +85,23 @@ summary{cursor:pointer;font-weight:700}.settings p{color:var(--muted);line-heigh
 <div class="field"><label for="confirmPassword">Conferma password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Ripeti la nuova password" required></div>
 <button class="primary" type="submit"><span>Salva la nuova password</span> →</button>
 </form>
-
 <!-- Disponibile soltanto se la password è stata salvata ma l'uscita è fallita. -->
 <button class="primary" id="retryRecoveryLogout" type="button" hidden>Riprova l’uscita dalla sessione</button>
-
 <div class="invite"><strong>Non hai ancora un account?</strong><p>L’accesso è destinato ai volontari autorizzati. Contatta il coordinatore per ricevere le credenziali.</p></div>
 <noscript><p class="message">Abilita JavaScript per accedere.</p></noscript>
 </div>
 
 <details class="settings">
 <summary>Diagnostica · strumenti di assistenza</summary>
-
-/* FINE PARTE 1 */ 
-
 <p>Attiva solo i file che vuoi controllare. La scelta resta su questo browser e non modifica le autorizzazioni. Per registrare anche l’avvio della pagina, attiva la diagnostica e ricarica.</p>
-<label class="check"><input id="debugIndex" type="checkbox">Registra index.html · accesso</label>
-<label class="check"><input id="debugApp" type="checkbox">Registra app.html · spazio operativo</label>
-<label class="check"><input id="debugVisible" type="checkbox">Mostra il pannello nella pagina</label>
+<label class="check"><input id="debugIndex" type="checkbox" data-debug-key="index">Registra index.html · accesso</label>
+<label class="check"><input id="debugApp" type="checkbox" data-debug-key="app">Registra app.html · spazio operativo</label>
+<label class="check"><input id="debugMenu" type="checkbox" data-debug-key="menu">Registra menu-principale.html · menu principale</label>
+<label class="check"><input id="debugUtenti" type="checkbox" data-debug-key="utenti">Registra gestione-utenti.html · gestione utenti</label>
+<label class="check"><input id="debugAbilitazioni" type="checkbox" data-debug-key="abilitazioni">Registra abilitazioni.html · abilitazioni</label>
+<label class="check"><input id="debugVisible" type="checkbox" data-debug-key="visible">Mostra il pannello nella pagina</label>
 <p>I messaggi sono disponibili anche nella console del browser. “Copia log” permette di inviarli a chi ti assiste. Controllali comunque prima di condividerli.</p>
+<p>Le nuove voci salvano le preferenze. La registrazione dei rispettivi file sarà disponibile dopo l’integrazione della diagnostica in ciascun file, un file alla volta.</p>
 <button class="link" id="reloadPage" type="button">Ricarica per tracciare dall’inizio ↻</button>
 </details>
 <footer>Presenza · Coordinamento volontari<br>Non condividere la password. Su un dispositivo condiviso, esci al termine.</footer>
@@ -112,30 +112,54 @@ summary{cursor:pointer;font-weight:700}.settings p{color:var(--muted);line-heigh
 <section id="debugPanel" class="debug-panel" aria-labelledby="debugTitle" hidden>
 <div class="debug-head"><h2 id="debugTitle">Diagnostica · index.html</h2><button id="debugClose" type="button">Chiudi</button></div>
 <div class="debug-tools"><button id="debugCopy" type="button">Copia log</button><button id="debugClear" type="button">Svuota log</button><button id="debugDisable" type="button">Disattiva questo file</button></div>
-<p class="debug-help">Sequenza degli eventi diagnostici dei file attivati, non di ogni istruzione. Massimo 300 messaggi per scheda. Password, email, token e contenuti del database non vengono registrati.</p>
+<p class="debug-help">Sequenza degli eventi diagnostici dei file attivati e integrati, non di ogni istruzione. Massimo 300 messaggi per scheda. Password, email, token e contenuti del database non vengono registrati.</p>
 <p id="debugStatus" class="debug-status" role="status" aria-live="polite"></p>
 <pre id="debugOutput" class="debug-output" tabindex="0" aria-label="Registro diagnostico"></pre>
 </section>
 
 <script>
 /*
+  Aggiornamento limitato alla diagnostica di index.html.
+  Nuove preferenze: menu, utenti, abilitazioni.
+  Chiavi esistenti mantenute per compatibilità con index e app.
+  Gli altri file devono integrare separatamente il sistema diagnostico:
+  menu-principale.html -> menu
+  gestione-utenti.html -> utenti
+  abilitazioni.html -> abilitazioni
+
   Preferenze: localStorage (browser).
-  Registro limitato: sessionStorage (scheda), condiviso tra index e app.
-  Non invia log a un server. Non registra oggetti Supabase o messaggi grezzi.
+  Registro: sessionStorage (scheda), massimo 300 messaggi.
+  Non invia log a un server e non registra dati sensibili.
 */
 window.PresenzaDebug = (() => {
   const FILE = "index.html";
-  const SETTINGS = "presenza:diagnostics:v1", LOGS = "presenza:diagnostics:logs:v1";
-  const defaults = () => ({index:false,app:false,visible:true});
+  const FILE_KEYS = {
+    "index.html":"index",
+    "app.html":"app",
+    "menu-principale.html":"menu",
+    "gestione-utenti.html":"utenti",
+    "abilitazioni.html":"abilitazioni"
+  };
+  const SETTINGS = "presenza:diagnostics:v1";
+  const LOGS = "presenza:diagnostics:logs:v1";
+  const defaults = () => ({
+    index:false, app:false, menu:false, utenti:false,
+    abilitazioni:false, visible:true
+  });
   let preferences = defaults(), records = [], sequence = 0, opened = false;
   const $ = id => document.getElementById(id);
-  try { preferences = {...defaults(),...JSON.parse(localStorage.getItem(SETTINGS) || "{}")}; } catch {}
+
+  try {
+    preferences = {...defaults(),...JSON.parse(localStorage.getItem(SETTINGS) || "{}")};
+  } catch {}
   try {
     const stored = JSON.parse(sessionStorage.getItem(LOGS) || "[]");
-    if (Array.isArray(stored)) records = stored.filter(r => r && typeof r.text === "string" && typeof r.time === "string").slice(-300);
+    if (Array.isArray(stored)) {
+      records = stored.filter(r => r && typeof r.text === "string" && typeof r.time === "string").slice(-300);
+    }
   } catch {}
   sequence = records.reduce((n,r) => Math.max(n,Number(r.number) || 0),0);
-  const enabled = () => preferences[FILE === "index.html" ? "index":"app"] === true;
+  const enabled = () => preferences[FILE_KEYS[FILE]] === true;
 
   function saveRecords() {
     try { sessionStorage.setItem(LOGS,JSON.stringify(records)); } catch {}
@@ -150,27 +174,32 @@ window.PresenzaDebug = (() => {
     $("debugToggle").hidden = !enabled() || preferences.visible !== true;
     $("debugPanel").hidden = !enabled() || preferences.visible !== true || !opened;
     $("debugToggle").setAttribute("aria-expanded",String(!$("debugPanel").hidden));
-    if ($("debugIndex")) $("debugIndex").checked = preferences.index === true;
-    if ($("debugApp")) $("debugApp").checked = preferences.app === true;
-    if ($("debugVisible")) $("debugVisible").checked = preferences.visible === true;
+    document.querySelectorAll("[data-debug-key]").forEach(input => {
+      input.checked = preferences[input.dataset.debugKey] === true;
+    });
     render();
   }
   function configure(patch) {
     preferences = {...preferences,...patch};
     try { localStorage.setItem(SETTINGS,JSON.stringify(preferences)); }
-    catch { $("debugStatus").textContent = "Preferenze valide solo per questa pagina: memoria del browser non disponibile."; }
+    catch {
+      $("debugStatus").textContent = "Preferenze valide solo per questa pagina: memoria del browser non disponibile.";
+    }
     sync();
   }
   function log(level,area,text) {
     if (!enabled()) return;
     const record = {
-      number:++sequence,time:new Date().toISOString(),file:FILE,
-      level,text:`${area} — ${text}`
+      number:++sequence,
+      time:new Date().toISOString(),
+      file:FILE,
+      level,
+      text:`${area} — ${text}`
     };
     records.push(record);
     if (records.length > 300) records.shift();
     saveRecords();
-    const method = level === "ERRORE" ? "error" : level === "AVVISO" ? "warn":"info";
+    const method = level === "ERRORE" ? "error" : level === "AVVISO" ? "warn" : "info";
     console[method](`[Presenza][${FILE}][${level}] ${record.text}`);
     render();
   }
@@ -185,17 +214,23 @@ window.PresenzaDebug = (() => {
     };
   }
 
-  $("debugToggle").addEventListener("click",() => { opened = true;sync();$("debugClose").focus(); });
-  $("debugClose").addEventListener("click",() => { opened = false;sync();$("debugToggle").focus(); });
+  $("debugToggle").addEventListener("click",() => {
+    opened = true; sync(); $("debugClose").focus();
+  });
+  $("debugClose").addEventListener("click",() => {
+    opened = false; sync(); $("debugToggle").focus();
+  });
   $("debugPanel").addEventListener("keydown",event => {
-    if (event.key === "Escape") { opened = false;sync();$("debugToggle").focus(); }
+    if (event.key === "Escape") {
+      opened = false; sync(); $("debugToggle").focus();
+    }
   });
   $("debugClear").addEventListener("click",() => {
-    records = [];sequence = 0;saveRecords();render();
+    records = []; sequence = 0; saveRecords(); render();
     $("debugStatus").textContent = "Registro svuotato.";
   });
   $("debugDisable").addEventListener("click",() => {
-    configure({[FILE === "index.html" ? "index":"app"]:false});
+    configure({[FILE_KEYS[FILE]]:false});
   });
   $("debugCopy").addEventListener("click",async () => {
     const text = $("debugOutput").textContent;
@@ -206,14 +241,29 @@ window.PresenzaDebug = (() => {
       const selection = window.getSelection(), range = document.createRange();
       range.selectNodeContents($("debugOutput"));
       if (selection) {
-        selection.removeAllRanges();selection.addRange(range);
+        selection.removeAllRanges(); selection.addRange(range);
       }
       $("debugStatus").textContent = "Copia automatica non disponibile. Seleziona il testo e usa Copia.";
     }
   });
+
+  // Preferenze gestite qui, indipendentemente dal modulo di autenticazione.
+  document.querySelectorAll("[data-debug-key]").forEach(input => {
+    input.addEventListener("change",event => {
+      const key = event.target.dataset.debugKey;
+      configure({[key]:event.target.checked});
+      if (key === FILE_KEYS[FILE] && event.target.checked) {
+        log("INFO","diagnostica","Registrazione attivata");
+      }
+    });
+  });
+  $("reloadPage").addEventListener("click",() => location.reload());
+
   window.addEventListener("storage",event => {
     if (event.key === SETTINGS || event.key === null) {
-      try { preferences = {...defaults(),...JSON.parse(localStorage.getItem(SETTINGS) || "{}")}; } catch {}
+      try {
+        preferences = {...defaults(),...JSON.parse(localStorage.getItem(SETTINGS) || "{}")};
+      } catch {}
       sync();
     }
   });
@@ -226,21 +276,17 @@ window.PresenzaDebug = (() => {
   });
   sync();
   log("INFO","pagina","Avvio della pagina");
- 
-  /* FINE PARTE 2 */
-
   return {log,start,configure};
 })();
 </script>
 
 <script type="module">
 /*
-  Modifiche:
-  - Login e sessione già verificata aprono menu-principale.html.
-  - Testi e layout originali mantenuti.
-  - Dopo il salvataggio della password, un'uscita fallita non apre il menu:
-    resta qui e permette di riprovare soltanto l'uscita.
+  Logica di autenticazione mantenuta:
+  - Login e sessione verificata aprono menu-principale.html.
   - Il recupero password continua ad aprire index.html.
+  - Se l'uscita dopo il salvataggio password fallisce, resta qui
+    e permette di riprovare soltanto l'uscita.
 */
 const CONFIG = {
   supabaseUrl:"https://eknasouqfxnjrxgukebe.supabase.co",
@@ -274,7 +320,7 @@ function rememberPendingLogout(enabled) {
   } catch {}
 }
 function message(text,success = false) {
-  $("#message").textContent = text;$("#message").hidden = !text;
+  $("#message").textContent = text; $("#message").hidden = !text;
   $("#message").classList.toggle("success",success);
 }
 function setMode(mode) {
@@ -283,25 +329,28 @@ function setMode(mode) {
   $("#updateForm").hidden = mode !== "update";
   $("#backButton").hidden = mode !== "reset";
   $("#retryRecoveryLogout").hidden = true;
-  $("#formTitle").textContent = {login:"Accedi a Presenza.",reset:"Recupera l’accesso.",update:"Una nuova password."}[mode];
+  $("#formTitle").textContent = {
+    login:"Accedi a Presenza.",reset:"Recupera l’accesso.",update:"Una nuova password."
+  }[mode];
   $("#formEyebrow").textContent = mode === "login" ? "Bentornato in squadra":"Gestione dell’accesso";
   $("#formIntro").textContent = {
     login:"Utilizza l’email associata al tuo account e la tua password per entrare nello spazio operativo.",
     reset:"Inserisci l’email del tuo account. Ti invieremo un link per scegliere una nuova password.",
     update:"Scegli una password di almeno 12 caratteri, diversa da quelle che usi per altri servizi."
   }[mode];
-  message("");D.log("INFO","vista",`Modalità ${mode}`);
+  message(""); D.log("INFO","vista",`Modalità ${mode}`);
 }
 function busy(form,enabled) {
   const button = form.querySelector('[type="submit"]');
   button.dataset.label ||= button.querySelector("span").textContent;
-  button.disabled = enabled;form.setAttribute("aria-busy",String(enabled));
+  button.disabled = enabled; form.setAttribute("aria-busy",String(enabled));
   button.querySelector("span").textContent = enabled ? "Operazione in corso…":button.dataset.label;
 }
 function requireClient() {
   if (initializing || !client) {
     message(initializing ? "Preparazione del servizio in corso. Attendi qualche istante.":"Servizio non disponibile. Controlla la connessione e ricarica.");
-    D.log("AVVISO","servizio","Operazione bloccata: client non pronto");return false;
+    D.log("AVVISO","servizio","Operazione bloccata: client non pronto");
+    return false;
   }
   return true;
 }
@@ -319,7 +368,7 @@ function errorText(error) {
   }[error?.code] || "Operazione non riuscita. Verifica la connessione e riprova; se persiste, contatta il coordinatore.";
 }
 function cleanUrl() {
-  const url = new URL(location.href);url.hash = "";
+  const url = new URL(location.href); url.hash = "";
   ["code","type","error","error_code","error_description"].forEach(k => url.searchParams.delete(k));
   history.replaceState(null,"",url.pathname+url.search);
 }
@@ -327,17 +376,14 @@ function redirect() {
   const target = new URL(CONFIG.menuPath,location.href);
   if (target.origin !== location.origin || target.pathname === location.pathname) {
     message("Percorso del menu principale non valido.");
-    D.log("ERRORE","redirect","Configurazione percorso non valida");return;
+    D.log("ERRORE","redirect","Configurazione percorso non valida"); return;
   }
-  D.log("INFO","redirect","Apertura di menu-principale.html");location.replace(target.href);
+  D.log("INFO","redirect","Apertura di menu-principale.html"); location.replace(target.href);
 }
 function activateRecovery() {
-  recoveryContext = true;recoveryReady = true;rememberRecovery(true);setMode("update");
+  recoveryContext = true; recoveryReady = true; rememberRecovery(true); setMode("update");
   D.log("INFO","recupero","Sessione di recupero pronta");
 }
-
-/* fine parte 3 */
-
 function showPendingLogout() {
   $("#loginForm").hidden = true;
   $("#resetForm").hidden = true;
@@ -348,8 +394,8 @@ function showPendingLogout() {
 }
 function finishRecoveryLogout() {
   rememberPendingLogout(false);
-  recoveryReady = false;recoveryContext = false;
-  rememberRecovery(false);cleanUrl();
+  recoveryReady = false; recoveryContext = false;
+  rememberRecovery(false); cleanUrl();
   setMode("login");
   message("Password aggiornata. Accedi con la nuova password.",true);
 }
@@ -370,21 +416,15 @@ async function logoutAfterRecovery() {
   }
 }
 
-$("#debugIndex").addEventListener("change",event => {
-  D.configure({index:event.target.checked});D.log("INFO","diagnostica","Registrazione attivata");
-});
-$("#debugApp").addEventListener("change",event => D.configure({app:event.target.checked}));
-$("#debugVisible").addEventListener("change",event => D.configure({visible:event.target.checked}));
-$("#reloadPage").addEventListener("click",() => location.reload());
-
 document.querySelectorAll("[data-toggle]").forEach(button => button.addEventListener("click",() => {
   const input = document.getElementById(button.dataset.toggle), visible = input.type === "password";
-  input.type = visible ? "text":"password";button.textContent = visible ? "Nascondi":"Mostra";
-  button.setAttribute("aria-pressed",String(visible));button.setAttribute("aria-label",visible ? "Nascondi password":"Mostra password");
+  input.type = visible ? "text":"password"; button.textContent = visible ? "Nascondi":"Mostra";
+  button.setAttribute("aria-pressed",String(visible));
+  button.setAttribute("aria-label",visible ? "Nascondi password":"Mostra password");
 }));
 $("#forgotButton").addEventListener("click",() => {
   if (operation || recoveryLogoutPending) return;
-  $("#resetEmail").value = $("#email").value;setMode("reset");$("#resetEmail").focus();
+  $("#resetEmail").value = $("#email").value; setMode("reset"); $("#resetEmail").focus();
 });
 $("#backButton").addEventListener("click",() => {
   if (!operation && !recoveryLogoutPending) setMode("login");
@@ -393,50 +433,61 @@ $("#confirmPassword").addEventListener("input",() => $("#confirmPassword").setCu
 $("#newPassword").addEventListener("input",() => $("#confirmPassword").setCustomValidity(""));
 
 $("#loginForm").addEventListener("submit",async event => {
-  event.preventDefault();if (operation || recoveryLogoutPending || !requireClient()) return;
+  event.preventDefault();
+  if (operation || recoveryLogoutPending || !requireClient()) return;
   const form = event.currentTarget, finish = D.start("login","Avvio autenticazione");
-  operation = true;busy(form,true);message("");
+  operation = true; busy(form,true); message("");
   try {
-    const {error} = await client.auth.signInWithPassword({email:$("#email").value.trim(),password:$("#password").value});
+    const {error} = await client.auth.signInWithPassword({
+      email:$("#email").value.trim(),password:$("#password").value
+    });
     if (error) throw error;
     D.log("INFO","login","Credenziali accettate; verifica utente");
     const {data,error:verifyError} = await client.auth.getUser();
     if (verifyError || !data.user) throw verifyError || new Error();
-    $("#password").value = "";rememberRecovery(false);
-    recoveryContext = false;recoveryReady = false;
-    finish("Utente verificato");message("Accesso verificato. Apertura dello spazio operativo…",true);redirect();
-  } catch (error) { finish(errorKind(error),"ERRORE");message(errorText(error)); }
-  finally { operation = false;busy(form,false); }
+    $("#password").value = ""; rememberRecovery(false);
+    recoveryContext = false; recoveryReady = false;
+    finish("Utente verificato");
+    message("Accesso verificato. Apertura dello spazio operativo…",true); redirect();
+  } catch (error) {
+    finish(errorKind(error),"ERRORE"); message(errorText(error));
+  } finally {
+    operation = false; busy(form,false);
+  }
 });
 
 $("#resetForm").addEventListener("submit",async event => {
-  event.preventDefault();if (operation || recoveryLogoutPending || !requireClient()) return;
-  const form = event.currentTarget,finish = D.start("recupero","Richiesta email di recupero");
-  operation = true;busy(form,true);message("");
+  event.preventDefault();
+  if (operation || recoveryLogoutPending || !requireClient()) return;
+  const form = event.currentTarget, finish = D.start("recupero","Richiesta email di recupero");
+  operation = true; busy(form,true); message("");
   try {
-    const url = new URL(location.href);url.search = "";url.hash = "";
+    const url = new URL(location.href); url.search = ""; url.hash = "";
     const {error} = await client.auth.resetPasswordForEmail($("#resetEmail").value.trim(),{redirectTo:url.href});
     if (error) throw error;
     finish("Richiesta accettata");
     message("Se l’indirizzo è associato a un account autorizzato, riceverai un link di recupero. Controlla anche la cartella spam.",true);
-  } catch (error) { finish(errorKind(error),"ERRORE");message(errorText(error)); }
-  finally { operation = false;busy(form,false); }
+  } catch (error) {
+    finish(errorKind(error),"ERRORE"); message(errorText(error));
+  } finally {
+    operation = false; busy(form,false);
+  }
 });
 
-/* fine parte 4 */
-
 $("#updateForm").addEventListener("submit",async event => {
-  event.preventDefault();if (operation || recoveryLogoutPending || !requireClient()) return;
+  event.preventDefault();
+  if (operation || recoveryLogoutPending || !requireClient()) return;
   if (!recoveryReady) {
     message("Sessione di recupero non valida. Richiedi un nuovo link.");
-    D.log("AVVISO","password","Sessione recupero non pronta");return;
+    D.log("AVVISO","password","Sessione recupero non pronta"); return;
   }
   if ($("#newPassword").value !== $("#confirmPassword").value) {
-    $("#confirmPassword").setCustomValidity("Le password non coincidono.");$("#confirmPassword").reportValidity();
-    D.log("AVVISO","password","Conferma password non corrispondente");return;
+    $("#confirmPassword").setCustomValidity("Le password non coincidono.");
+    $("#confirmPassword").reportValidity();
+    D.log("AVVISO","password","Conferma password non corrispondente"); return;
   }
-  const form = event.currentTarget,finish = D.start("password","Aggiornamento password");
-  operation = true;busy(form,true);message("");
+  const form = event.currentTarget, finish = D.start("password","Aggiornamento password");
+  operation = true; busy(form,true); message("");
   try {
     const {error} = await client.auth.updateUser({password:$("#newPassword").value});
     if (error) throw error;
@@ -446,8 +497,11 @@ $("#updateForm").addEventListener("submit",async event => {
     cleanUrl();
     finish("Password aggiornata");
     await logoutAfterRecovery();
-  } catch (error) { finish(errorKind(error),"ERRORE");message(errorText(error)); }
-  finally { operation = false;busy(form,false); }
+  } catch (error) {
+    finish(errorKind(error),"ERRORE"); message(errorText(error));
+  } finally {
+    operation = false; busy(form,false);
+  }
 });
 
 $("#retryRecoveryLogout").addEventListener("click",async () => {
@@ -469,32 +523,33 @@ async function initialize() {
     });
     D.log("INFO","supabase","Client creato");
     client.auth.onAuthStateChange(event => {
-      if (["SIGNED_IN","SIGNED_OUT","PASSWORD_RECOVERY","TOKEN_REFRESHED"].includes(event)) D.log("INFO","autenticazione",event);
+      if (["SIGNED_IN","SIGNED_OUT","PASSWORD_RECOVERY","TOKEN_REFRESHED"].includes(event)) {
+        D.log("INFO","autenticazione",event);
+      }
       if (event === "PASSWORD_RECOVERY" && !recoveryLogoutPending) activateRecovery();
     });
 
-    // Mantiene il blocco del redirect anche dopo una ricarica,
-    // se la password è stata salvata ma l'uscita resta da completare.
+    // Blocca il redirect anche dopo una ricarica se l'uscita resta da completare.
     if (recoveryLogoutPending) {
       const {data,error} = await client.auth.getSession();
       if (error) throw error;
       if (!data.session) finishRecoveryLogout();
       else showPendingLogout();
-      finish("Stato uscita dopo recupero verificato");
-      return;
+      finish("Stato uscita dopo recupero verificato"); return;
     }
 
     if (hash.has("error") || query.has("error")) {
-      rememberRecovery(false);recoveryContext = false;cleanUrl();setMode("reset");
-      message("Link non valido o scaduto. Richiedi un nuovo link.");finish("Errore nel link ricevuto","AVVISO");return;
+      rememberRecovery(false); recoveryContext = false; cleanUrl(); setMode("reset");
+      message("Link non valido o scaduto. Richiedi un nuovo link.");
+      finish("Errore nel link ricevuto","AVVISO"); return;
     }
     if (query.has("code")) {
       D.log("INFO","recupero","Verifica codice ricevuto, senza registrarne il contenuto");
       const {error} = await client.auth.exchangeCodeForSession(query.get("code"));
       if (error) {
-        rememberRecovery(false);recoveryContext = false;cleanUrl();setMode("reset");
+        rememberRecovery(false); recoveryContext = false; cleanUrl(); setMode("reset");
         message("Impossibile verificare il link. Richiedine uno nuovo e aprilo nello stesso browser.");
-        finish("Verifica codice non riuscita","AVVISO");return;
+        finish("Verifica codice non riuscita","AVVISO"); return;
       }
     }
     D.log("INFO","sessione","Lettura sessione");
@@ -502,31 +557,37 @@ async function initialize() {
     if (error) throw error;
     if (recoveryContext || recoveryReady) {
       if (!data.session) {
-        rememberRecovery(false);recoveryContext = false;cleanUrl();setMode("reset");
-        message("Link scaduto o non valido. Richiedine uno nuovo.");finish("Sessione recupero assente","AVVISO");return;
+        rememberRecovery(false); recoveryContext = false; cleanUrl(); setMode("reset");
+        message("Link scaduto o non valido. Richiedine uno nuovo.");
+        finish("Sessione recupero assente","AVVISO"); return;
       }
       const {data:verified,error:verificationError} = await client.auth.getUser();
       if (verificationError || !verified.user) throw verificationError || new Error();
-      activateRecovery();cleanUrl();
+      activateRecovery(); cleanUrl();
     } else if (data.session) {
       D.log("INFO","sessione","Sessione presente; verifica utente");
       const {data:verified,error:verificationError} = await client.auth.getUser();
-      if (!verificationError && verified.user) { finish("Sessione verificata");redirect();return; }
+      if (!verificationError && verified.user) {
+        finish("Sessione verificata"); redirect(); return;
+      }
       message("La sessione precedente non è verificabile. Accedi nuovamente.");
       D.log("AVVISO","sessione","Verifica utente non riuscita");
-    } else D.log("INFO","sessione","Nessuna sessione: accesso manuale richiesto");
+    } else {
+      D.log("INFO","sessione","Nessuna sessione: accesso manuale richiesto");
+    }
     finish("Pagina pronta");
   } catch (error) {
-    client = null;finish(error.message === "protocol" ? "Protocollo file non supportato":"Inizializzazione non riuscita","ERRORE");
+    client = null;
+    finish(error.message === "protocol" ? "Protocollo file non supportato":"Inizializzazione non riuscita","ERRORE");
     message(error.message === "protocol"
       ? "Apri il sito tramite un server HTTP locale o HTTPS, non con file://."
       : "Impossibile inizializzare l’accesso. Verifica connessione e configurazione Supabase.");
   } finally {
-    initializing = false;document.querySelectorAll('form [type="submit"]').forEach(b => b.disabled = false);
+    initializing = false;
+    document.querySelectorAll('form [type="submit"]').forEach(b => b.disabled = false);
   }
 }
 initialize();
 </script>
 </body>
 </html>
-/* fine parte 5 */

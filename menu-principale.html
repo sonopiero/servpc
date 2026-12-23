@@ -95,6 +95,46 @@
     .menu li:nth-child(5) { animation-delay: .28s; }
     .menu li:nth-child(6) { animation-delay: .35s; }
     @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Diagnostica: visibile solo se abilitata dalle preferenze di index.html. */
+    .debug-toggle {
+      position: fixed; bottom: 16px; right: 16px; z-index: 90;
+      padding: 11px 16px; background: var(--ink); color: white;
+      border: 1px solid #8daaa0; border-radius: 7px; font-size: 12px;
+      cursor: pointer; box-shadow: 0 4px 20px #0002;
+      transition: background .2s, transform .2s;
+    }
+    .debug-toggle:hover { background: var(--green); }
+    .debug-toggle:active { transform: scale(.98); }
+    .debug-panel {
+      position: fixed; bottom: 16px; right: 16px; z-index: 100;
+      width: min(650px, calc(100vw - 32px)); max-height: 75svh;
+      display: flex; flex-direction: column; background: white;
+      color: var(--ink); border: 1px solid #bacac0;
+      border-radius: 10px; box-shadow: 0 15px 60px #0003;
+    }
+    .debug-head {
+      padding: 16px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .debug-head h2 { font-size: 23px; }
+    .debug-tools { padding: 12px 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .debug-tools button, .debug-head button {
+      padding: 8px 10px; background: var(--bg); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 5px; font-size: 12px;
+      cursor: pointer; transition: background .2s, transform .2s;
+    }
+    .debug-tools button:hover, .debug-head button:hover { background: #e3ecdf; }
+    .debug-tools button:active, .debug-head button:active { transform: scale(.98); }
+    .debug-help, .debug-status {
+      padding: 0 16px 12px; font-size: 11px; line-height: 1.6; color: var(--muted);
+    }
+    .debug-output {
+      margin: 0; padding: 14px 16px; overflow: auto;
+      border-top: 1px solid var(--line); min-height: 100px;
+      font-family: "DM Sans", sans-serif; font-size: 12px;
+      line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere;
+    }
     @media (max-width: 850px) {
       .menu { grid-template-columns: repeat(2, 1fr); }
       .hero { gap: 20px; }
@@ -118,7 +158,7 @@
       .module { min-height: 205px; }
       .section-head span { font-size: 10px; text-align: right; }
       .guide { padding: 18px 14px; gap: 10px; }
-      footer { flex-direction: column; gap: 7px; }
+      footer { flex-direction: column; gap: 7px; padding-bottom: 60px; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
@@ -127,18 +167,29 @@
 </head>
 <body>
   <!--
-    Sostituire interamente menu-principale.html con questo documento.
-    Il pulsante Esci usa Supabase Auth e non richiede una Edge Function.
+    FILE: menu-principale.html
 
-    IMPORTANTE: URL, chiave pubblica e auth.storageKey devono corrispondere
-    alla configurazione di index.html. Il valore predefinito di storageKey
-    viene usato se AUTH_STORAGE_KEY è vuoto.
+    Diagnostica integrata con la versione aggiornata di index.html.
+    Attivazione da index.html:
+    “Registra menu-principale.html · menu principale”.
+
+    Preferenze: presenza:diagnostics:v1, proprietà menu.
+    Registro condiviso: presenza:diagnostics:logs:v1.
+    Il registro resta nella scheda del browser e contiene massimo 300 messaggi.
+    Nessun log viene inviato a un server.
+    Non vengono registrati email, password, token o oggetti Supabase.
+
+    Layout, collegamenti e comportamento di autenticazione mantenuti.
+    La lettura getSession() controlla la presenza locale della sessione:
+    non sostituisce la verifica server dell'utente o le autorizzazioni RLS.
+
+    URL, chiave pubblica e auth.storageKey devono corrispondere a index.html.
     Non inserire mai service_role o altre chiavi segrete nel browser.
 
     Il logoff usa scope: "local": termina la sessione corrente, non tutte
     le sessioni dell'utente su altri dispositivi. I token di accesso già
     emessi restano validi fino alla loro scadenza.
-    Le autorizzazioni delle sezioni devono essere applicate anche lato server.
+    Le autorizzazioni delle sezioni devono essere applicate lato server.
   -->
   <header>
     <div class="header-inner">
@@ -306,6 +357,258 @@
     </footer>
   </main>
 
+  <button id="debugToggle" class="debug-toggle" type="button" aria-controls="debugPanel" aria-expanded="false" hidden>Diagnostica</button>
+  <section id="debugPanel" class="debug-panel" aria-labelledby="debugTitle" hidden>
+    <div class="debug-head">
+      <h2 id="debugTitle">Diagnostica · menu-principale.html</h2>
+      <button id="debugClose" type="button">Chiudi</button>
+    </div>
+    <div class="debug-tools">
+      <button id="debugCopy" type="button">Copia log</button>
+      <button id="debugClear" type="button">Svuota log</button>
+      <button id="debugReload" type="button">Ricarica per tracciare dall’inizio</button>
+      <button id="debugDisable" type="button">Disattiva questo file</button>
+    </div>
+    <p class="debug-help">
+      Registro condiviso con index.html e gli altri file integrati e attivati.
+      Massimo 300 messaggi per scheda. Vengono tracciati i passaggi diagnostici,
+      non ogni istruzione. Email, password, token e contenuti del database
+      non vengono registrati. Controlla i log prima di condividerli.
+    </p>
+    <p id="debugStatus" class="debug-status" role="status" aria-live="polite"></p>
+    <pre id="debugOutput" class="debug-output" tabindex="0" aria-label="Registro diagnostico"></pre>
+  </section>
+
+  <!--
+    Il diagnostico viene inizializzato PRIMA del caricamento di Supabase,
+    per registrare anche l'avvio e un eventuale errore della libreria.
+    Un oggetto window non passa da una pagina all'altra: qui viene definita
+    la stessa API di index.html, usando le medesime preferenze e il registro.
+  -->
+  <script>
+    window.PresenzaDebug = (() => {
+      'use strict';
+
+      const FILE = 'menu-principale.html';
+      const FILE_KEY = 'menu';
+      const SETTINGS = 'presenza:diagnostics:v1';
+      const LOGS = 'presenza:diagnostics:logs:v1';
+      const defaults = () => ({
+        index: false, app: false, menu: false,
+        utenti: false, abilitazioni: false, visible: true
+      });
+      const $ = id => document.getElementById(id);
+      let preferences = defaults();
+      let records = [];
+      let sequence = 0;
+      let opened = false;
+
+      function readPreferences() {
+        try {
+          preferences = {
+            ...defaults(),
+            ...JSON.parse(localStorage.getItem(SETTINGS) || '{}')
+          };
+        } catch {}
+      }
+
+      function readRecords() {
+        try {
+          const stored = JSON.parse(sessionStorage.getItem(LOGS) || '[]');
+          if (Array.isArray(stored)) {
+            records = stored.filter(record =>
+              record &&
+              typeof record.text === 'string' &&
+              typeof record.time === 'string'
+            ).slice(-300);
+          }
+        } catch {}
+        sequence = records.reduce(
+          (highest, record) => Math.max(highest, Number(record.number) || 0),
+          0
+        );
+      }
+
+      function saveRecords() {
+        try {
+          sessionStorage.setItem(LOGS, JSON.stringify(records));
+        } catch {
+          $('debugStatus').textContent =
+            'Memoria della scheda non disponibile: questi log restano solo nella pagina corrente.';
+        }
+      }
+
+      const enabled = () => preferences[FILE_KEY] === true;
+
+      function render() {
+        const output = $('debugOutput');
+        output.textContent = records.length
+          ? records.map(record =>
+              `${record.number}. ${record.time} [${record.file}] [${record.level}] ${record.text}`
+            ).join('\n')
+          : 'Nessun messaggio. Ripeti l’operazione o ricarica per tracciare dall’inizio.';
+        output.scrollTop = output.scrollHeight;
+      }
+
+      function sync() {
+        const visible = enabled() && preferences.visible === true;
+        $('debugToggle').hidden = !visible;
+        $('debugPanel').hidden = !visible || !opened;
+        $('debugToggle').setAttribute(
+          'aria-expanded',
+          String(!$('debugPanel').hidden)
+        );
+        render();
+      }
+
+      function configure(patch) {
+        readPreferences();
+        preferences = { ...preferences, ...patch };
+        try {
+          localStorage.setItem(SETTINGS, JSON.stringify(preferences));
+        } catch {
+          $('debugStatus').textContent =
+            'Preferenze valide solo per questa pagina: memoria del browser non disponibile.';
+        }
+        sync();
+      }
+
+      function log(level, area, text) {
+        if (!enabled()) return;
+        const record = {
+          number: ++sequence,
+          time: new Date().toISOString(),
+          file: FILE,
+          level,
+          text: `${area} — ${text}`
+        };
+        records.push(record);
+        if (records.length > 300) records.shift();
+        saveRecords();
+
+        const method = level === 'ERRORE'
+          ? 'error'
+          : level === 'AVVISO' ? 'warn' : 'info';
+        console[method](`[Presenza][${FILE}][${level}] ${record.text}`);
+        render();
+      }
+
+      function start(area, text) {
+        const began = performance.now();
+        log('INFO', area, text);
+        let finished = false;
+        return (outcome = 'Operazione completata', level = 'INFO') => {
+          if (finished) return;
+          finished = true;
+          log(level, area, `${outcome} · ${Math.round(performance.now() - began)} ms`);
+        };
+      }
+
+      $('debugToggle').addEventListener('click', () => {
+        opened = true;
+        sync();
+        $('debugClose').focus();
+      });
+
+      $('debugClose').addEventListener('click', () => {
+        opened = false;
+        sync();
+        $('debugToggle').focus();
+      });
+
+      $('debugPanel').addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          opened = false;
+          sync();
+          $('debugToggle').focus();
+        }
+      });
+
+      $('debugClear').addEventListener('click', () => {
+        records = [];
+        sequence = 0;
+        saveRecords();
+        render();
+        $('debugStatus').textContent = 'Registro condiviso svuotato.';
+      });
+
+      $('debugDisable').addEventListener('click', () => {
+        configure({ menu: false });
+      });
+
+      $('debugReload').addEventListener('click', () => {
+        location.reload();
+      });
+
+      $('debugCopy').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText($('debugOutput').textContent);
+          $('debugStatus').textContent =
+            'Log copiati. Controllali prima di inviarli a chi ti assiste.';
+        } catch {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents($('debugOutput'));
+          if (selection) {
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+          $('debugStatus').textContent =
+            'Copia automatica non disponibile. Seleziona il testo e usa Copia.';
+        }
+      });
+
+      window.addEventListener('storage', event => {
+        if (event.key === SETTINGS || event.key === null) {
+          readPreferences();
+          sync();
+        }
+      });
+
+      // Recupera registro e preferenze anche dopo un ripristino dalla cache.
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+          readPreferences();
+          readRecords();
+          sync();
+          log('INFO', 'pagina', 'Pagina ripristinata dalla cache del browser');
+        }
+      });
+
+      window.addEventListener('error', event => {
+        // Non registra il testo dell'errore, che potrebbe contenere dati.
+        if (event.target instanceof HTMLScriptElement) {
+          log('ERRORE', 'browser', 'Caricamento di uno script non riuscito');
+          return;
+        }
+        if (event instanceof ErrorEvent) {
+          const line = Number(event.lineno) || 0;
+          log(
+            'ERRORE',
+            'browser',
+            `Errore JavaScript non gestito${line ? ' alla riga ' + line : ''}; controllare la console.`
+          );
+        }
+      }, true);
+
+      window.addEventListener('unhandledrejection', () => {
+        log(
+          'ERRORE',
+          'browser',
+          'Operazione asincrona non gestita; controllare la console.'
+        );
+      });
+
+      readPreferences();
+      readRecords();
+      sync();
+      log('INFO', 'pagina', 'Avvio della pagina');
+      log('INFO', 'supabase', 'Avvio caricamento libreria');
+
+      return { log, start, configure };
+    })();
+  </script>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     'use strict';
@@ -316,6 +619,7 @@
     const AUTH_STORAGE_KEY = '';
     const LOGIN_PAGE = './index.html';
 
+    const D = window.PresenzaDebug;
     const toggle = document.getElementById('toggleDetails');
     const details = document.getElementById('details');
     const logoutButton = document.getElementById('logoutButton');
@@ -327,15 +631,31 @@
     let signingOut = false;
     let redirecting = false;
 
+    // Classificazione sintetica: mai registrare oggetti di errore o dati utente.
+    function diagnosticError(error) {
+      if (error?.status === 429) return 'Limite tentativi raggiunto';
+      const known = {
+        session_not_found: 'Sessione non trovata',
+        refresh_token_not_found: 'Token di rinnovo non disponibile',
+        refresh_token_already_used: 'Token di rinnovo già utilizzato',
+        user_not_found: 'Utente non disponibile'
+      };
+      return known[error?.code] || 'Errore del servizio o della connessione';
+    }
+
     function showNotice(message, isError = false) {
       authNotice.textContent = message;
       authNotice.classList.toggle('error', isError);
       authNotice.hidden = false;
     }
 
-    function goToLogin() {
-      if (redirecting) return;
+    function goToLogin(reason = 'Ritorno alla pagina di accesso') {
+      if (redirecting) {
+        D.log('INFO', 'redirect', 'Reindirizzamento già in corso');
+        return;
+      }
       redirecting = true;
+      D.log('INFO', 'redirect', `${reason}; apertura di index.html`);
       window.location.replace(LOGIN_PAGE);
     }
 
@@ -343,11 +663,33 @@
       const expanded = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!expanded));
       details.hidden = expanded;
-      toggle.textContent = expanded ? 'Dettagli dei collegamenti +' : 'Nascondi dettagli -';
+      toggle.textContent = expanded
+        ? 'Dettagli dei collegamenti +'
+        : 'Nascondi dettagli -';
+      D.log('INFO', 'interfaccia', expanded
+        ? 'Dettagli dei collegamenti nascosti'
+        : 'Dettagli dei collegamenti mostrati');
+    });
+
+    // Registra solo destinazioni statiche note, senza intercettare la navigazione.
+    document.querySelectorAll('a.module, a.brand').forEach(link => {
+      const destinations = {
+        'menu-principale.html': 'menu-principale.html',
+        'gestione-utenti.html': 'gestione-utenti.html',
+        'abilitazioni.html': 'abilitazioni.html',
+        'app.html': 'app.html'
+      };
+      link.addEventListener('click', () => {
+        const destination = destinations[link.getAttribute('href')];
+        if (destination) {
+          D.log('INFO', 'navigazione', `Richiesta apertura di ${destination}`);
+        }
+      });
     });
 
     document.querySelectorAll('.unavailable-trigger').forEach(button => {
       button.addEventListener('click', () => {
+        D.log('AVVISO', 'navigazione', 'Richiesta di una sezione non ancora disponibile');
         window.alert(
           button.dataset.section + '\n\n' +
           'Attività non ancora disponibile: nessun file è stato collegato ' +
@@ -358,8 +700,16 @@
     });
 
     logoutButton.addEventListener('click', async () => {
-      if (!authClient || signingOut) return;
+      if (!authClient || signingOut) {
+        D.log(
+          'AVVISO',
+          'logoff',
+          !authClient ? 'Client non pronto' : 'Uscita già in corso'
+        );
+        return;
+      }
 
+      const finish = D.start('logoff', 'Chiusura della sessione corrente: scope local');
       signingOut = true;
       logoutButton.disabled = true;
       logoutButton.setAttribute('aria-busy', 'true');
@@ -369,52 +719,68 @@
       try {
         const { error } = await authClient.auth.signOut({ scope: 'local' });
         if (error) throw error;
-        goToLogin();
+        finish('Uscita completata');
+        goToLogin('Logoff completato');
       } catch (error) {
+        finish(diagnosticError(error), 'ERRORE');
         sessionStatus.textContent = 'Uscita non completata';
         showNotice(
           'Non è stato possibile completare il logoff. Verifica la connessione e riprova. ' +
           'Non considerare terminata la sessione finché l’uscita non riesce.',
           true
         );
-        console.error('Logoff Supabase non riuscito:', error);
+        // Messaggio generico anche in Console, senza esporre l'oggetto di errore.
+        console.error('Logoff Supabase non riuscito. Verifica la connessione e riprova.');
       } finally {
         if (!redirecting) {
           signingOut = false;
           logoutButton.disabled = false;
           logoutButton.removeAttribute('aria-busy');
           logoutText.textContent = 'Riprova uscita';
+          D.log('INFO', 'logoff', 'Pulsante disponibile per riprovare l’uscita');
         }
       }
     });
 
     async function verifySession() {
-      if (!authClient || signingOut || redirecting) return;
+      if (!authClient || signingOut || redirecting) {
+        D.log('INFO', 'sessione', 'Lettura sessione saltata: client non pronto o navigazione/uscita in corso');
+        return;
+      }
+
+      const finish = D.start('sessione', 'Lettura della sessione locale');
       try {
         const { data, error } = await authClient.auth.getSession();
         if (error) throw error;
         if (!data.session) {
-          goToLogin();
+          finish('Nessuna sessione presente');
+          goToLogin('Sessione assente');
           return;
         }
         sessionStatus.textContent = 'Sessione presente';
         logoutButton.disabled = false;
+        finish('Sessione locale presente; pulsante Esci abilitato');
       } catch (error) {
+        finish(diagnosticError(error), 'ERRORE');
         sessionStatus.textContent = 'Sessione da verificare';
         showNotice(
           'Impossibile leggere la sessione. Verifica la connessione e che URL, chiave pubblica e storageKey coincidano con quelli di index.html. Puoi provare il pulsante Esci.',
           true
         );
         logoutButton.disabled = false;
-        console.error('Verifica sessione non riuscita:', error);
+        console.error('Verifica sessione non riuscita. Controlla connessione e configurazione.');
       }
     }
 
     async function initializeAuth() {
+      const finish = D.start('inizializzazione', 'Preparazione del servizio di autenticazione');
       try {
         if (!window.supabase) {
+          D.log('ERRORE', 'supabase', 'Libreria Supabase non disponibile');
           throw new Error('Libreria Supabase non disponibile.');
         }
+        D.log('INFO', 'supabase', 'Libreria disponibile');
+
         const authOptions = {
           persistSession: true,
           autoRefreshToken: true,
@@ -422,31 +788,53 @@
         };
         if (AUTH_STORAGE_KEY) authOptions.storageKey = AUTH_STORAGE_KEY;
 
+        D.log(
+          'INFO',
+          'supabase',
+          AUTH_STORAGE_KEY
+            ? 'Creazione client con storageKey personalizzata'
+            : 'Creazione client con storageKey predefinita'
+        );
         authClient = window.supabase.createClient(
           SUPABASE_URL,
           SUPABASE_ANON_KEY,
           { auth: authOptions }
         );
+        D.log('INFO', 'supabase', 'Client creato');
 
         authClient.auth.onAuthStateChange((event, session) => {
+          const knownEvents = [
+            'INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT',
+            'PASSWORD_RECOVERY', 'TOKEN_REFRESHED', 'USER_UPDATED'
+          ];
+          if (knownEvents.includes(event)) {
+            D.log('INFO', 'autenticazione', event);
+          }
+
           // Il reindirizzamento del logoff manuale avviene dopo signOut().
           if (event === 'SIGNED_OUT' && !signingOut) {
-            goToLogin();
+            goToLogin('Evento SIGNED_OUT fuori dal logoff manuale');
+          } else if (event === 'SIGNED_OUT' && signingOut) {
+            D.log('INFO', 'logoff', 'Evento SIGNED_OUT ricevuto; attesa completamento signOut');
           } else if (session && !signingOut && !redirecting) {
             sessionStatus.textContent = 'Sessione presente';
             logoutButton.disabled = false;
+            D.log('INFO', 'sessione', 'Sessione presente nell’evento di autenticazione');
           }
         });
+        D.log('INFO', 'autenticazione', 'Ascolto degli eventi attivato');
 
         await verifySession();
+        finish('Inizializzazione completata');
       } catch (error) {
+        finish('Inizializzazione Supabase non riuscita', 'ERRORE');
         sessionStatus.textContent = 'Autenticazione non disponibile';
         showNotice(
           'Il componente di autenticazione non è stato caricato. Verifica la connessione e ricarica la pagina. Il logoff non è stato effettuato.',
           true
         );
         logoutButton.disabled = true;
-        console.error('Inizializzazione Supabase non riuscita:', error);
+        console.error('Inizializzazione Supabase non riuscita. Controlla connessione e configurazione.');
       }
     }
 
@@ -457,6 +845,7 @@
         signingOut = false;
         logoutButton.removeAttribute('aria-busy');
         logoutText.textContent = 'Esci';
+        D.log('INFO', 'sessione', 'Nuovo controllo dopo il ripristino dalla cache');
         verifySession();
       }
     });

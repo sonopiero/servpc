@@ -29,7 +29,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-heig
 h1{font-size:clamp(42px,5vw,62px);font-weight:600;letter-spacing:-1px}
 .heading p{color:var(--muted);margin-top:14px}.actions{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid var(--line);border-radius:4px;color:var(--ink);padding:11px 16px;font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
-.btn:hover{background:#e7eee7}.btn:active{transform:scale(.97)}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.primary:hover{background:#10503e}
+.btn:hover:not(:disabled){background:#e7eee7}.btn:active:not(:disabled){transform:scale(.97)}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.primary:hover:not(:disabled){background:#10503e}
 button:disabled{opacity:.5;cursor:not-allowed}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stat{padding:20px 0}.stat+.stat{border-left:1px solid var(--line);padding-left:28px}.stat span{display:block;font-size:12px;color:var(--muted)}
@@ -45,7 +45,7 @@ td,th{padding:18px 20px;border-bottom:1px solid var(--line)}td{font-size:12px}tb
 .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e5ece7;color:var(--green);font-weight:700;flex-shrink:0}
 .badge{display:inline-block;padding:5px 9px;border-radius:4px;font-size:11px;background:#edf1f2;color:#476169}
 .badge.admin{background:#f8edda;color:#825511}.badge.active{background:#e6f3eb;color:#226b46}.badge.inactive{background:#f4e9e7;color:#954a3c}
-.edit{background:none;border:0;padding:8px;color:var(--green);border-radius:4px}.edit:hover{background:#e7eee7}
+.edit{background:none;border:0;padding:8px;color:var(--green);border-radius:4px}.edit:hover:not(:disabled){background:#e7eee7}
 .table-foot{display:flex;justify-content:space-between;gap:16px;margin-top:16px;font-size:11px;color:var(--muted)}
 .info{padding:22px;margin-top:28px;background:#eaf0e9;border-left:3px solid var(--green)}
 .info h3{font-size:23px;margin-bottom:7px}.info p,.notice{font-size:12px;color:var(--muted)}
@@ -57,26 +57,46 @@ dialog::backdrop{background:#10282b85;backdrop-filter:blur(3px)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 label{font-size:12px;font-weight:600}label input,label select{display:block;width:100%;margin-top:7px;font-weight:400}.full{grid-column:1/-1}
 .help{font-size:11px;color:var(--muted);font-weight:400}.error{font-size:12px;color:#873b30;margin-top:12px;overflow-wrap:anywhere}
-.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
 .empty{text-align:center;padding:35px;color:var(--muted);white-space:normal}
-#toast{position:fixed;bottom:22px;right:22px;max-width:calc(100% - 44px);background:var(--ink);color:white;padding:15px 20px;border-radius:5px;z-index:5}#toast:empty{display:none}
-.connection{padding:18px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}.connection p{font-size:12px}
+#toast{position:fixed;bottom:75px;right:22px;max-width:calc(100% - 44px);background:var(--ink);color:white;padding:15px 20px;border-radius:5px;z-index:5;overflow-wrap:anywhere}#toast:empty{display:none}
+.connection{padding:18px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}.connection p{font-size:12px;overflow-wrap:anywhere}
 details{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}summary{cursor:pointer;font-weight:600}details p,details li{margin-top:12px;font-size:13px}code{overflow-wrap:anywhere}
 .content>*{animation:reveal .5s both}.content>:nth-child(3){animation-delay:.1s}.content>:nth-child(4){animation-delay:.2s}
 @keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 [hidden]{display:none!important}
+.debug-toggle{position:fixed;bottom:16px;right:16px;z-index:90;padding:11px 16px;background:var(--ink);color:white;border:1px solid #8daaa0;border-radius:7px;font-size:12px;box-shadow:0 4px 20px #0002}
+.debug-panel{position:fixed;bottom:16px;right:16px;z-index:100;width:min(650px,calc(100vw - 32px));max-height:75svh;display:flex;flex-direction:column;background:white;border:1px solid #bacac0;border-radius:10px;box-shadow:0 15px 60px #0003}
+.debug-head{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.debug-head h2{font-size:23px;margin:0}
+.debug-tools{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.debug-tools button,.debug-head button{padding:8px 10px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:5px;font-size:12px}
+.debug-toggle,.debug-tools button,.debug-head button{transition:background .2s,transform .2s}
+.debug-toggle:hover{background:var(--green)}.debug-tools button:hover,.debug-head button:hover{background:#e3ecdf}
+.debug-toggle:active,.debug-tools button:active,.debug-head button:active{transform:scale(.98)}
+.debug-help,.debug-status{margin:0;padding:0 16px 12px;font-size:11px;line-height:1.6;color:var(--muted)}
+.debug-output{margin:0;padding:14px 16px;overflow:auto;border-top:1px solid var(--line);min-height:100px;font-family:'DM Sans',sans-serif;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:1050px){.app{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:25px 14px}.content{padding:30px 24px}.topbar{padding:15px 24px}.toolbar{flex-wrap:wrap}.toolbar input{flex-basis:100%}}
-@media(max-width:700px){.app{display:block}.sidebar{padding:16px 20px}.brand{margin-bottom:12px}.sidebar nav{display:flex;gap:8px}.nav-label,.side-foot{display:none}.nav-item{font-size:12px;margin:0}.topbar{padding:15px 20px}.content{padding:30px 20px}.heading,.connection{flex-direction:column;align-items:flex-start}.stat+.stat{padding-left:12px}.stat span{font-size:10px}.toolbar select{flex:1;min-width:0;width:auto}.fields{grid-template-columns:1fr}.full{grid-column:auto}.table-foot,footer{flex-direction:column;gap:8px}}
+@media(max-width:700px){.app{display:block}.sidebar{padding:16px 20px}.brand{margin-bottom:12px}.sidebar nav{display:flex;gap:8px}.nav-label,.side-foot{display:none}.nav-item{font-size:12px;margin:0}.topbar{padding:15px 20px}.content{padding:30px 20px}.heading,.connection{flex-direction:column;align-items:flex-start}.stat+.stat{padding-left:12px}.stat span{font-size:10px}.toolbar select{flex:1;min-width:0;width:auto}.fields{grid-template-columns:1fr}.full{grid-column:auto}.table-foot,footer{flex-direction:column;gap:8px}footer{padding-bottom:50px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <!--
-Salvare come gestione-utenti.html.
-La creazione richiede la Edge Function gestione-utenti: codice scaricabile
-nelle istruzioni in fondo alla pagina. Non è sufficiente caricare questo HTML.
-Nessuna chiave privilegiata deve essere inserita nel browser.
-Il nome tecnico presidio.profiles.config è mantenuto per compatibilità.
+FILE: gestione-utenti.html
+Diagnostica: preferenza "utenti" in presenza:diagnostics:v1.
+Registro condiviso: presenza:diagnostics:logs:v1 (sessionStorage, 300 messaggi).
+Nessun dato personale, contenuto del modulo o token nei log diagnostici.
+Il blocco originale che stampava l'ID Auth in console è stato rimosso.
+Layout e operazioni applicative mantenuti; nessuna modifica alle policy RLS.
+
+Il nome FUNCTION_NAME originale "invito-utenti" è mantenuto.
+Le istruzioni di distribuzione sono allineate a questo nome.
+Se la funzione distribuita ha un altro nome, modificare FUNCTION_NAME
+e usare lo stesso nome nella cartella e nel comando di deploy.
+
+La creazione richiede una Edge Function distribuita: questo HTML da solo
+non basta. Nessuna chiave privilegiata deve essere inserita nel browser.
+Configurazione Auth da allineare a index.html.
 -->
 <div class="app">
 <aside class="sidebar" aria-label="Navigazione principale">
@@ -99,14 +119,15 @@ Il nome tecnico presidio.profiles.config è mantenuto per compatibilità.
 <div class="heading">
 <div><h1>Le persone, al centro.</h1><p>Inserisci nuovi utenti e gestisci i profili della squadra.</p></div>
 <div class="actions">
-<button class="btn" id="linkUser" disabled>Collega profilo</button>
-<button class="btn primary" id="newUser" disabled>+ Nuovo utente</button>
+<button type="button" class="btn" id="linkUser" disabled>Collega profilo</button>
+<button type="button" class="btn primary" id="newUser" disabled>+ Nuovo utente</button>
 </div>
 </div>
 <section class="connection" aria-label="Stato del collegamento">
-<p id="connectionStatus" role="status">Verifica della sessione in corso…</p>
-<div class="actions"><button class="btn" id="reload">Aggiorna elenco</button><a class="btn" href="./index.html">Accesso</a></div>
+<p id="connectionStatus" role="status" aria-live="polite">Verifica della sessione in corso…</p>
+<div class="actions"><button type="button" class="btn" id="reload">Aggiorna elenco</button><a class="btn" href="./index.html">Accesso</a></div>
 </section>
+<noscript><p class="error">Abilita JavaScript per utilizzare la gestione utenti.</p></noscript>
 <section class="stats" aria-label="Riepilogo dei profili visibili">
 <div class="stat"><span>Profili visibili</span><strong id="total">—</strong></div>
 <div class="stat"><span>Profili attivi</span><strong id="active">—</strong></div>
@@ -132,18 +153,19 @@ Il nome tecnico presidio.profiles.config è mantenuto per compatibilità.
 <details id="setup">
 <summary>Configurazione necessaria per attivare “Nuovo utente”</summary>
 <p>Questo file è il frontend completo. La creazione richiede anche la funzione server inclusa qui sotto: senza distribuirla, il pulsante restituisce un errore e non crea account.</p>
+<p><b>Nome della funzione configurata:</b> <code id="functionNameInfo">invito-utenti</code>. Il nome deve corrispondere alla funzione effettivamente distribuita. È stato mantenuto il valore del frontend originale.</p>
 <ol>
-<li>Scarica il codice e salvalo in <code>supabase/functions/gestione-utenti/index.ts</code>.</li>
+<li>Scarica il codice e salvalo in <code>supabase/functions/invito-utenti/index.ts</code>.</li>
 <li>Configura nei segreti della funzione <code>APP_ORIGIN</code> con l’origine esatta del sito, senza slash finale, ad esempio <code>https://tuo-sito.it</code>. Per lo sviluppo locale usa la relativa origine HTTP. Non aprire la pagina come file locale.</li>
 <li>Configura facoltativamente <code>INVITE_REDIRECT_URL</code> con una pagina già predisposta per completare l’invito e impostare la password; autorizzala anche nelle Redirect URLs di Supabase Auth. Se omessa, Auth usa la propria configurazione predefinita.</li>
 <li>La funzione usa <code>SUPABASE_URL</code> e <code>SUPABASE_SERVICE_ROLE_KEY</code> solo nell’ambiente server. Non copiarle in questo HTML.</li>
-<li>Distribuisci con <code>supabase functions deploy gestione-utenti --no-verify-jwt</code>. La funzione verifica esplicitamente ogni token con Auth: questa opzione evita incompatibilità del gateway con alcune configurazioni di chiavi.</li>
+<li>Distribuisci con <code>supabase functions deploy invito-utenti --no-verify-jwt</code>. La funzione verifica esplicitamente ogni token con Auth: questa opzione evita incompatibilità del gateway con alcune configurazioni di chiavi.</li>
 <li>Verifica che RLS consenta la lettura autorizzata e impedisca aggiornamenti diretti non autorizzati dei ruoli. La modifica dalla pagina usa il client con RLS, non la chiave server.</li>
 <li>Configura e testa l’invio email e il completamento dell’invito. Per creare account solo tramite amministrazione, disabilita la registrazione pubblica nelle impostazioni Auth.</li>
 </ol>
-<p>La protezione dell’ultimo amministratore in questa pagina è preventiva. Per una garanzia anche con aggiornamenti simultanei serve un vincolo transazionale nel database o un backend dedicato. Il coordinatore, in questa versione, crea volontari ma non modifica profili esistenti: non vengono aggiunti permessi di modifica non concordati.</p>
+<p>La protezione dell’ultimo amministratore in questa pagina è preventiva. Per una garanzia anche con aggiornamenti simultanei serve un vincolo transazionale nel database o un backend dedicato. Il coordinatore crea volontari ma non modifica profili esistenti.</p>
 <button type="button" class="btn" id="downloadBackend">Scarica la Edge Function</button>
-<p><b>Test:</b> accedi da index.html; controlla il ruolo rilevato; crea un volontario con email nuova; verifica Auth, profiles e ricezione dell’invito. Prova poi come coordinatore: il ruolo deve restare volontario. Non considerare questa integrazione già testata sul tuo progetto.</p>
+<p><b>Test:</b> accedi da index.html; controlla il ruolo rilevato; crea un volontario con email nuova; verifica Auth, profiles e ricezione dell’invito. Prova poi come coordinatore: il ruolo deve restare volontario. Questa integrazione non è stata testata sul tuo progetto.</p>
 </details>
 <footer><span>PRESENZA · Gestione Protezione Civile</span><span>Database · profiles</span></footer>
 </main>
@@ -170,13 +192,28 @@ Il nome tecnico presidio.profiles.config è mantenuto per compatibilità.
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- Codice server scaricabile. Non viene eseguito nel browser. -->
+<button id="debugToggle" class="debug-toggle" type="button" aria-controls="debugPanel" aria-expanded="false" hidden>Diagnostica</button>
+<section id="debugPanel" class="debug-panel" aria-labelledby="debugTitle" hidden>
+<div class="debug-head"><h2 id="debugTitle">Diagnostica · gestione-utenti.html</h2><button id="debugClose" type="button">Chiudi</button></div>
+<div class="debug-tools">
+<button id="debugCopy" type="button">Copia log</button>
+<button id="debugClear" type="button">Svuota log</button>
+<button id="debugReload" type="button">Ricarica per tracciare dall’inizio</button>
+<button id="debugDisable" type="button">Disattiva questo file</button>
+</div>
+<p class="debug-help">Registro condiviso con i file integrati e attivati. Massimo 300 messaggi per scheda. Non registra dati personali, contenuti del modulo, password o token. Controlla i log prima di condividerli. Chiudi il modulo utente per consultare il pannello.</p>
+<p id="debugStatus" class="debug-status" role="status" aria-live="polite"></p>
+<pre id="debugOutput" class="debug-output" tabindex="0" aria-label="Registro diagnostico"></pre>
+</section>
+
+<!-- Codice server scaricabile: non viene eseguito nel browser. -->
 <script id="backendSource" type="text/plain">
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+// Mantenere questi ruoli coerenti con i vincoli effettivi del database.
 const allowedRoles = new Set([
   "operator", "admin", "coordinator", "volunteer", "freelancer",
-   "referent"
+  "component", "free_6", "free_7", "free_8", "referent"
 ]);
 
 Deno.serve(async (req: Request) => {
@@ -209,7 +246,6 @@ Deno.serve(async (req: Request) => {
     const admin = createClient(url, secret, {
       auth: { persistSession: false, autoRefreshToken: false }
     });
-    // Verifica il token con Auth: non fidarsi di un JWT decodificato nel browser.
     const { data: identity, error: authError } =
       await admin.auth.getUser(authHeader.slice(7));
     if (authError || !identity.user)
@@ -218,13 +254,13 @@ Deno.serve(async (req: Request) => {
     const { data: caller, error: callerError } = await admin.from("profiles")
       .select("role,active").eq("id", identity.user.id).maybeSingle();
     if (callerError) return reply(500, { error: "Impossibile verificare i permessi." });
-    if (!caller?.active || !["admin", "coordinator"].includes(caller.role))
+    if (caller?.active !== true || !["admin", "coordinator"].includes(caller.role))
       return reply(403, { error: "Creazione riservata ad amministratore e coordinatore attivi." });
 
     let body;
     try { body = await req.json(); }
     catch { return reply(400, { error: "Richiesta JSON non valida." }); }
-    if (!body || typeof body !== "object")
+    if (!body || typeof body !== "object" || Array.isArray(body))
       return reply(400, { error: "Richiesta non valida." });
 
     const clean = (value: unknown) => typeof value === "string" ? value.trim() : "";
@@ -232,7 +268,6 @@ Deno.serve(async (req: Request) => {
     const first = clean(body.first_name);
     const last = clean(body.last_name);
     const phone = clean(body.phone);
-    // Un coordinatore non può scegliere un ruolo diverso, neppure manipolando la richiesta.
     const role = caller.role === "coordinator" ? "volunteer" : clean(body.role);
     if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       return reply(400, { error: "Email non valida." });
@@ -245,26 +280,23 @@ Deno.serve(async (req: Request) => {
     const { data: invited, error: inviteError } =
       await admin.auth.admin.inviteUserByEmail(email, {
         ...(redirectTo ? { redirectTo } : {}),
-        // Anche eventuali trigger ricevono il ruolo già autorizzato.
         data: { first_name: first, last_name: last, role }
       });
     if (inviteError || !invited.user) {
-      console.error("Invito Auth non riuscito:", inviteError?.code);
+      console.error("Invito Auth non riuscito.");
       return reply(400, {
         error: "Invito non riuscito. Verifica che l’email non appartenga già a un account e controlla la configurazione email di Auth."
       });
     }
 
     const id = invited.user.id;
-    // Compatibile con trigger che creano automaticamente profiles.
     const { error: profileError } = await admin.from("profiles").upsert({
       id, first_name: first, last_name: last, phone: phone || null,
       role, active: body.active, updated_at: new Date().toISOString()
     }, { onConflict: "id" });
 
     if (profileError) {
-      console.error("Salvataggio profilo non riuscito:", profileError.code);
-      // Auth e profiles non sono un'unica transazione. Non inviare nuovamente l'invito.
+      console.error("Salvataggio profilo non riuscito.");
       return reply(409, {
         partial: true,
         authUserId: id,
@@ -272,279 +304,401 @@ Deno.serve(async (req: Request) => {
       });
     }
     return reply(201, { ok: true, id, role });
-  } catch (error) {
-    console.error("Errore gestione-utenti:", error instanceof Error ? error.name : "unknown");
+  } catch {
+    console.error("Errore server nella funzione invito-utenti.");
     return reply(500, { error: "Errore server. Verificare i log della funzione senza condividere chiavi o token." });
   }
 });
 </script>
 
+<script>
+window.PresenzaDebug=(()=>{
+  'use strict';
+  const FILE='gestione-utenti.html',KEY='utenti';
+  const SETTINGS='presenza:diagnostics:v1',LOGS='presenza:diagnostics:logs:v1';
+  const defaults=()=>({index:false,app:false,menu:false,utenti:false,abilitazioni:false,visible:true});
+  const $=id=>document.getElementById(id);
+  let preferences=defaults(),records=[],sequence=0,opened=false;
+  function readPreferences(){
+    try{preferences={...defaults(),...JSON.parse(localStorage.getItem(SETTINGS)||'{}')};}catch{}
+  }
+  function readRecords(){
+    try{
+      const stored=JSON.parse(sessionStorage.getItem(LOGS)||'[]');
+      if(Array.isArray(stored))records=stored.filter(r=>r&&typeof r.text==='string'&&typeof r.time==='string').slice(-300);
+    }catch{}
+    sequence=records.reduce((n,r)=>Math.max(n,Number(r.number)||0),0);
+  }
+  function saveRecords(){
+    try{sessionStorage.setItem(LOGS,JSON.stringify(records));}
+    catch{$('debugStatus').textContent='Memoria della scheda non disponibile: i nuovi log restano solo in questa pagina.';}
+  }
+  function render(){
+    const output=$('debugOutput');
+    output.textContent=records.length?records.map(r=>`${r.number}. ${r.time} [${r.file}] [${r.level}] ${r.text}`).join('\n'):
+      'Nessun messaggio. Ripeti l’operazione o ricarica per tracciare dall’inizio.';
+    output.scrollTop=output.scrollHeight;
+  }
+  function sync(){
+    const visible=preferences[KEY]===true&&preferences.visible===true;
+    $('debugToggle').hidden=!visible;
+    $('debugPanel').hidden=!visible||!opened;
+    $('debugToggle').setAttribute('aria-expanded',String(!$('debugPanel').hidden));
+    render();
+  }
+  function configure(patch){
+    readPreferences();preferences={...preferences,...patch};
+    try{localStorage.setItem(SETTINGS,JSON.stringify(preferences));}
+    catch{$('debugStatus').textContent='Preferenze valide solo per questa pagina: memoria del browser non disponibile.';}
+    sync();
+  }
+  function log(level,area,text){
+    if(preferences[KEY]!==true)return;
+    const record={number:++sequence,time:new Date().toISOString(),file:FILE,level,text:`${area} — ${text}`};
+    records.push(record);if(records.length>300)records.shift();saveRecords();
+    const method=level==='ERRORE'?'error':level==='AVVISO'?'warn':'info';
+    console[method](`[Presenza][${FILE}][${level}] ${record.text}`);render();
+  }
+  function start(area,text){
+    const began=performance.now();let finished=false;log('INFO',area,text);
+    return(outcome='Operazione completata',level='INFO')=>{
+      if(finished)return;finished=true;
+      log(level,area,`${outcome} · ${Math.round(performance.now()-began)} ms`);
+    };
+  }
+  $('debugToggle').addEventListener('click',()=>{opened=true;sync();$('debugClose').focus();});
+  function close(){opened=false;sync();$('debugToggle').focus();}
+  $('debugClose').addEventListener('click',close);
+  $('debugPanel').addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  $('debugClear').addEventListener('click',()=>{records=[];sequence=0;saveRecords();render();$('debugStatus').textContent='Registro condiviso svuotato.';});
+  $('debugDisable').addEventListener('click',()=>configure({utenti:false}));
+  $('debugReload').addEventListener('click',()=>location.reload());
+  $('debugCopy').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText($('debugOutput').textContent);$('debugStatus').textContent='Log copiati. Controllali prima di condividerli.';}
+    catch{
+      const range=document.createRange(),selection=window.getSelection();range.selectNodeContents($('debugOutput'));
+      if(selection){selection.removeAllRanges();selection.addRange(range);}
+      $('debugStatus').textContent='Copia automatica non disponibile. Seleziona il testo e usa Copia.';
+    }
+  });
+  window.addEventListener('storage',e=>{if(e.key===SETTINGS||e.key===null){readPreferences();sync();}});
+  window.addEventListener('pageshow',e=>{if(e.persisted){readPreferences();readRecords();sync();log('INFO','pagina','Pagina ripristinata dalla cache del browser');}});
+  window.addEventListener('error',e=>{
+    if(e.target instanceof HTMLScriptElement)log('ERRORE','browser','Caricamento di uno script non riuscito');
+    else if(e instanceof ErrorEvent)log('ERRORE','browser',`Errore JavaScript non gestito${Number(e.lineno)?' alla riga '+Number(e.lineno):''}; controllare la console.`);
+  },true);
+  window.addEventListener('unhandledrejection',()=>log('ERRORE','browser','Operazione asincrona non gestita; controllare la console.'));
+  readPreferences();readRecords();sync();
+  log('INFO','pagina','Avvio della pagina');
+  log('INFO','supabase','Avvio caricamento libreria');
+  return{log,start,configure};
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
-const CONFIG = {
-  url: 'https://eknasouqfxnjrxgukebe.supabase.co',
-  anonKey: 'sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q',
-  storageKey: ''
+const CONFIG={
+  url:'https://eknasouqfxnjrxgukebe.supabase.co',
+  anonKey:'sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q',
+  storageKey:''
 };
-// Se index.html usa auth.storageKey personalizzata, impostare lo stesso valore sopra.
-const FUNCTION_NAME = 'invito-utenti';
-const roleLabels = new Map([
+// Se index.html usa auth.storageKey personalizzata, impostare lo stesso valore.
+const FUNCTION_NAME='invito-utenti';
+const roleLabels=new Map([
   ['operator','OPERATORE P.C.'],['admin','AMMINISTRATORE'],
   ['coordinator','COORDINATORE'],['volunteer','VOLONTARIO P.C.'],
   ['freelancer','FREELANCER P.C.'],['component','COMPONENTE'],
   ['free_6','libero 6'],['free_7','libero 7'],['free_8','libero 8'],
   ['referent','REFERENTE P.C.']
 ]);
-const $ = id => document.getElementById(id);
-const form = $('userForm'), dialog = $('userDialog');
-const columns = 'id,first_name,last_name,phone,role,active,created_at,updated_at';
-const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-let client, users=[], own=null, ready=false, loading=false, saving=false;
-let mode='create', editing=null, timer, authSubscription, sessionVersion=0;
+const $=id=>document.getElementById(id),D=window.PresenzaDebug;
+const form=$('userForm'),dialog=$('userDialog');
+const columns='id,first_name,last_name,phone,role,active,created_at,updated_at';
+const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+let client,users=[],own=null,ready=false,loading=false,saving=false;
+let mode='create',editing=null,timer,authSubscription,sessionVersion=0;
 
-for (const [value,label] of roleLabels) {
-  const option=document.createElement('option');
-  option.value=value; option.textContent=label; $('roleFilter').append(option);
+$('functionNameInfo').textContent=FUNCTION_NAME;
+for(const [value,label]of roleLabels){
+  const option=document.createElement('option');option.value=value;option.textContent=label;$('roleFilter').append(option);
 }
-function notify(text) {
-  $('toast').textContent=text; clearTimeout(timer);
-  timer=setTimeout(()=>$('toast').textContent='',9000);
+function diagnosticError(error){
+  const known={
+    '42501':'Permessi insufficienti o controllo RLS',
+    '23505':'Violazione di un vincolo di unicità',
+    '23503':'Riferimento Auth non valido',
+    '23514':'Violazione di un vincolo della tabella',
+    '23502':'Campo obbligatorio mancante',
+    '42703':'Colonna non disponibile',
+    '42P01':'Tabella non disponibile',
+    'PGRST116':'Numero di righe inatteso',
+    'PGRST204':'Colonna non disponibile nella cache API',
+    'PGRST205':'Tabella non disponibile nella cache API',
+    'session_not_found':'Sessione non trovata'
+  };
+  return known[error?.code]||'Errore del servizio, della sessione o della connessione';
 }
-function status(text) { $('connectionStatus').textContent=text; }
-function isAdmin() { return ready && own?.active===true && own.role==='admin'; }
-function canCreate() {
-  return ready && own?.active===true && ['admin','coordinator'].includes(own.role);
+function notify(text){
+  $('toast').textContent=text;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',9000);
 }
-function syncControls() {
+function status(text){$('connectionStatus').textContent=text;}
+function isAdmin(){return ready&&own?.active===true&&own.role==='admin';}
+function canCreate(){return ready&&own?.active===true&&['admin','coordinator'].includes(own.role);}
+function syncControls(){
   $('newUser').disabled=!canCreate()||loading||saving;
   $('linkUser').disabled=!isAdmin()||loading||saving;
   $('reload').disabled=loading||saving;
 }
-function cell(row,text='') {
-  const td=document.createElement('td'); td.textContent=text; row.append(td); return td;
+function cell(row,text=''){
+  const td=document.createElement('td');td.textContent=text;row.append(td);return td;
 }
-function render() {
+function render(){
   $('total').textContent=ready?users.length:'—';
   $('active').textContent=ready?users.filter(u=>u.active===true).length:'—';
   $('admins').textContent=ready?users.filter(u=>u.role==='admin'&&u.active===true).length:'—';
   const term=$('search').value.trim().toLocaleLowerCase('it');
-  const filtered=users.filter(u =>
-    [u.first_name,u.last_name,u.phone].join(' ').toLocaleLowerCase('it').includes(term) &&
-    (!$('roleFilter').value||u.role===$('roleFilter').value) &&
-    (!$('statusFilter').value||($('statusFilter').value==='active'?u.active===true:u.active===false))
-  );
+  const filtered=users.filter(u=>
+    [u.first_name,u.last_name,u.phone].join(' ').toLocaleLowerCase('it').includes(term)&&
+    (!$('roleFilter').value||u.role===$('roleFilter').value)&&
+    (!$('statusFilter').value||($('statusFilter').value==='active'?u.active===true:u.active===false)));
   $('rows').replaceChildren();
-  for (const u of filtered) {
-    const tr=document.createElement('tr'), wrap=document.createElement('div');
-    wrap.className='person';
-    const avatar=document.createElement('div'); avatar.className='avatar'; avatar.setAttribute('aria-hidden','true');
+  for(const u of filtered){
+    const tr=document.createElement('tr'),wrap=document.createElement('div');wrap.className='person';
+    const avatar=document.createElement('div');avatar.className='avatar';avatar.setAttribute('aria-hidden','true');
     avatar.textContent=((Array.from(u.first_name||'')[0]||'')+(Array.from(u.last_name||'')[0]||'')).toLocaleUpperCase('it');
-    const details=document.createElement('div'), name=document.createElement('b'), id=document.createElement('small');
+    const details=document.createElement('div'),name=document.createElement('b'),id=document.createElement('small');
     name.textContent=[u.first_name,u.last_name].filter(Boolean).join(' ')||'Profilo senza nome';
-    id.textContent=u.id; details.append(name,id); wrap.append(avatar,details); cell(tr).append(wrap);
+    id.textContent=u.id;details.append(name,id);wrap.append(avatar,details);cell(tr).append(wrap);
     cell(tr,u.phone||'—');
-    const role=document.createElement('span'); role.className='badge'+(u.role==='admin'?' admin':'');
-    role.textContent=roleLabels.get(u.role)||u.role||'Non impostato'; cell(tr).append(role);
-    const state=document.createElement('span'); state.className='badge'+(u.active===true?' active':u.active===false?' inactive':'');
-    state.textContent=u.active===true?'Attivo':u.active===false?'Disattivato':'Non impostato'; cell(tr).append(state);
-    const button=document.createElement('button'); button.type='button'; button.className='edit'; button.textContent='Modifica ?';
-    button.disabled=!isAdmin()||loading||saving;
-    button.setAttribute('aria-label','Modifica '+name.textContent);
-    button.addEventListener('click',()=>openUser('edit',u)); cell(tr).append(button); $('rows').append(tr);
+    const role=document.createElement('span');role.className='badge'+(u.role==='admin'?' admin':'');
+    role.textContent=roleLabels.get(u.role)||u.role||'Non impostato';cell(tr).append(role);
+    const state=document.createElement('span');state.className='badge'+(u.active===true?' active':u.active===false?' inactive':'');
+    state.textContent=u.active===true?'Attivo':u.active===false?'Disattivato':'Non impostato';cell(tr).append(state);
+    const button=document.createElement('button');button.type='button';button.className='edit';button.textContent='Modifica ?';
+    button.disabled=!isAdmin()||loading||saving;button.setAttribute('aria-label','Modifica '+name.textContent);
+    button.addEventListener('click',()=>openUser('edit',u));cell(tr).append(button);$('rows').append(tr);
   }
-  if(!filtered.length) {
-    const tr=document.createElement('tr');
-    const td=cell(tr,ready?'Nessun profilo visibile corrisponde ai filtri.':'In attesa della sessione e dei profili.');
-    td.colSpan=5; td.className='empty'; $('rows').append(tr);
+  if(!filtered.length){
+    const tr=document.createElement('tr'),td=cell(tr,ready?'Nessun profilo visibile corrisponde ai filtri.':'In attesa della sessione e dei profili.');
+    td.colSpan=5;td.className='empty';$('rows').append(tr);
   }
   $('count').textContent=ready?filtered.length+' di '+users.length+' profili visibili':'';
   syncControls();
+  D.log('INFO','rendering',`Elenco aggiornato: ${filtered.length} profili visibili su ${users.length}`);
 }
-function dbMessage(error) {
-  if(error.code==='42501') return 'Operazione non autorizzata dalle policy RLS.';
-  if(error.code==='23505') return 'Il profilo esiste già. Aggiorna l’elenco e usa Modifica.';
-  if(error.code==='23503') return 'L’ID non corrisponde a un account Auth collegabile.';
-  if(error.code==='23514') return 'Ruolo o stato non rispettano i vincoli della tabella.';
-  return error.message||'Operazione non riuscita.';
+function dbMessage(error){
+  if(error?.code==='42501')return'Operazione non autorizzata dalle policy RLS.';
+  if(error?.code==='23505')return'Il profilo esiste già. Aggiorna l’elenco e usa Modifica.';
+  if(error?.code==='23503')return'L’ID non corrisponde a un account Auth collegabile.';
+  if(error?.code==='23514')return'Ruolo o stato non rispettano i vincoli della tabella.';
+  return error?.message||'Operazione non riuscita.';
 }
-async function fetchProfiles() {
-  const result=[], pageSize=500;
-  for(let from=0;;from+=pageSize) {
-    const {data,error}=await client.from('profiles').select(columns).order('id').range(from,from+pageSize-1);
-    if(error) throw error; result.push(...data); if(data.length<pageSize) break;
-  }
-  return result;
+async function fetchProfiles(){
+  const finish=D.start('lettura','Avvio lettura paginata di profiles');
+  const result=[],pageSize=500;let page=0;
+  try{
+    for(let from=0;;from+=pageSize){
+      page++;D.log('INFO','lettura',`profiles: richiesta pagina ${page}`);
+      const {data,error}=await client.from('profiles').select(columns).order('id').range(from,from+pageSize-1);
+      if(error)throw error;
+      result.push(...data);D.log('INFO','lettura',`profiles: pagina ${page} ricevuta, ${data.length} righe`);
+      if(data.length<pageSize)break;
+    }
+    finish(`Lettura completata: ${result.length} profili`);return result;
+  }catch(error){finish(diagnosticError(error),'ERRORE');throw error;}
 }
-async function loadUsers() {
-  if(!client||loading||saving) return;
+async function loadUsers(){
+  if(!client||loading||saving){D.log('AVVISO','caricamento','Aggiornamento bloccato: client non pronto o operazione in corso');return;}
+  const finish=D.start('caricamento','Verifica identità e aggiornamento profili');
   const version=sessionVersion;
-  loading=true; ready=false; own=null; users=[]; render();
-  status('Verifica della sessione e caricamento dei profili…');
-  try {
+  loading=true;ready=false;own=null;users=[];render();status('Verifica della sessione e caricamento dei profili…');
+  try{
+    D.log('INFO','sessione','Verifica dell’identità tramite Auth getUser()');
     const {data,error}=await client.auth.getUser();
-    if(error) throw error;
-    if(!data.user) throw new Error('Sessione assente. Accedi da index.html.');
+    if(error)throw error;
+    if(!data.user){D.log('AVVISO','sessione','Identità autenticata assente');throw new Error('Sessione assente. Accedi da index.html.');}
+    D.log('INFO','sessione','Identità verificata da Auth');
     const profiles=await fetchProfiles();
-    // Legge il profilo del richiedente anche separatamente, sempre sotto RLS.
-    const {data:current,error:currentError}=await client.from('profiles')
-      .select(columns).eq('id',data.user.id).maybeSingle();
-    if(currentError) throw currentError;
-    if(version!==sessionVersion) return;
-    users=profiles; own=current; ready=true;
+    D.log('INFO','lettura','Lettura separata del profilo personale sotto RLS');
+    const {data:current,error:currentError}=await client.from('profiles').select(columns).eq('id',data.user.id).maybeSingle();
+    if(currentError)throw currentError;
+    if(version!==sessionVersion){finish('Risposta superata da un cambiamento di sessione','AVVISO');return;}
+    users=profiles;own=current;ready=true;
     $('accountName').textContent=data.user.email||'Utente autenticato';
     $('accountRole').textContent=own?(roleLabels.get(own.role)||own.role||'Ruolo non impostato'):'Profilo personale non visibile';
+    D.log('INFO','permessi',`Profilo personale ${own?'visibile':'non visibile'}; creazione ${canCreate()?'disponibile':'non disponibile'}; modifica ${isAdmin()?'disponibile':'non disponibile'}`);
     status('Collegato · '+users.length+' profili visibili.'+
       (canCreate()?'':' Creazione non disponibile: è richiesto un profilo amministratore o coordinatore attivo.'));
-  } catch(error) {
-    if(version===sessionVersion) {
+    finish(`Caricamento completato: ${users.length} profili`);
+  }catch(error){
+    finish(diagnosticError(error),'ERRORE');
+    if(version===sessionVersion){
       $('accountName').textContent='Collegamento non disponibile';
-      $('accountRole').textContent='Verifica sessione e configurazione';
-      status(dbMessage(error));
+      $('accountRole').textContent='Verifica sessione e configurazione';status(dbMessage(error));
     }
-  } finally { loading=false; render(); }
+  }finally{loading=false;render();}
 }
-function openUser(nextMode,user=null) {
-  if(loading||saving||!ready) return;
-  if(nextMode==='create'?!canCreate():!isAdmin()) return;
-  mode=nextMode; editing=user;
-  form.reset(); $('formError').textContent='';
+function openUser(nextMode,user=null){
+  if(loading||saving||!ready){D.log('AVVISO','modulo','Apertura bloccata: dati non pronti o operazione in corso');return;}
+  if(nextMode==='create'?!canCreate():!isAdmin()){D.log('AVVISO','permessi','Apertura modulo non autorizzata');return;}
+  mode=nextMode;editing=user;form.reset();$('formError').textContent='';
   const creating=mode==='create';
   $('modalTitle').textContent=creating?'Nuovo utente':mode==='edit'?'Modifica utente':'Collega profilo';
   $('modalDescription').textContent=creating?
     'L’account viene creato dal servizio amministrativo. Supabase invia un invito per completare l’accesso.':
     'Questi dati vengono salvati in profiles. Non vengono create o modificate credenziali Auth.';
-  $('emailLabel').hidden=!creating; form.elements.email.disabled=!creating; form.elements.email.required=creating;
-  $('idLabel').hidden=creating; $('idHelp').hidden=creating;
-  form.elements.id.disabled=creating; form.elements.id.required=!creating;
-  form.elements.id.readOnly=mode==='edit'; form.elements.id.value=user?.id||'';
+  $('emailLabel').hidden=!creating;form.elements.email.disabled=!creating;form.elements.email.required=creating;
+  $('idLabel').hidden=creating;$('idHelp').hidden=creating;
+  form.elements.id.disabled=creating;form.elements.id.required=!creating;
+  form.elements.id.readOnly=mode==='edit';form.elements.id.value=user?.id||'';
   $('idHelp').textContent=mode==='edit'?'ID non modificabile.':'UUID di un account Auth già esistente. Se il profilo esiste, usa Modifica.';
-  form.elements.first.value=user?.first_name||'';
-  form.elements.last.value=user?.last_name||'';
-  form.elements.phone.value=user?.phone||'';
+  form.elements.first.value=user?.first_name||'';form.elements.last.value=user?.last_name||'';form.elements.phone.value=user?.phone||'';
   form.elements.role.replaceChildren();
   const roles=creating&&own.role==='coordinator'?[['volunteer',roleLabels.get('volunteer')]]:[...roleLabels];
-  for(const [value,label] of roles) {
-    const option=document.createElement('option'); option.value=value; option.textContent=label; form.elements.role.append(option);
-  }
+  for(const [value,label]of roles){const option=document.createElement('option');option.value=value;option.textContent=label;form.elements.role.append(option);}
   form.elements.role.value=user?.role||'volunteer';
   form.elements.status.value=user?(user.active===true?'active':user.active===false?'inactive':''):'active';
   $('saveUser').textContent=creating?'Crea e invia invito':'Salva nel database';
   dialog.showModal();
+  D.log('INFO','modulo',creating?'Modulo creazione aperto':mode==='edit'?'Modulo modifica aperto':'Modulo collegamento aperto');
 }
-function modalBusy(value) {
-  saving=value;
-  for(const element of form.elements) element.disabled=value;
-  if(!value) {
-    form.elements.email.disabled=mode!=='create';
-    form.elements.id.disabled=mode==='create';
-  }
-  syncControls();
+function modalBusy(value){
+  saving=value;form.setAttribute('aria-busy',String(value));
+  for(const element of form.elements)element.disabled=value;
+  if(!value){form.elements.email.disabled=mode!=='create';form.elements.id.disabled=mode==='create';}
+  syncControls();D.log('INFO','interfaccia',value?'Scrittura in corso: controlli bloccati':'Controlli ripristinati');
 }
-async function createUser(payload,email) {
-  const {data:session,error:sessionError}=await client.auth.getSession();
-  if(sessionError||!session.session) throw new Error('Sessione assente. Accedi nuovamente.');
-  const {data,error}=await client.functions.invoke(FUNCTION_NAME,{
-    body:{...payload,email},
-    headers:{Authorization:'Bearer '+session.session.access_token}
-  });
-  if(error) {
-    let body=null;
-    if(error.context instanceof Response) {
-      try { body=await error.context.json(); } catch {}
+async function createUser(payload,email){
+  const finish=D.start('invito','Avvio creazione tramite Edge Function');
+  try{
+    D.log('INFO','sessione','Controllo sessione prima della chiamata server');
+    const {data:session,error:sessionError}=await client.auth.getSession();
+    if(sessionError||!session.session){D.log('AVVISO','sessione','Sessione locale non disponibile');throw new Error('Sessione assente. Accedi nuovamente.');}
+    D.log('INFO','edge-function',`Invocazione di ${FUNCTION_NAME}; contenuto e credenziali non registrati`);
+    const {data,error}=await client.functions.invoke(FUNCTION_NAME,{
+      body:{...payload,email},headers:{Authorization:'Bearer '+session.session.access_token}
+    });
+    if(error){
+      let body=null;
+      if(error.context instanceof Response){
+        const httpStatus=Number(error.context.status);
+        if(Number.isInteger(httpStatus))D.log('AVVISO','edge-function',`Risposta HTTP ${httpStatus}`);
+        try{body=await error.context.json();}catch{D.log('AVVISO','edge-function','Risposta di errore non leggibile come JSON');}
+      }
+      if(body?.partial){
+        finish('Esito parziale: account Auth creato, profilo non completato','AVVISO');
+        dialog.close();notify((body.error||'Creazione parziale: non ripetere l’invito.')+' ID Auth: '+(body.authUserId||'non disponibile'));
+        return{partial:true};
+      }
+      throw new Error(body?.error||`Creazione non riuscita. Verifica che la Edge Function ${FUNCTION_NAME} sia distribuita, con origine e segreti corretti. Non ripetere alla cieca: controlla prima Auth.`);
     }
-    if(body?.partial) {
-      // Impedisce di ripetere un invito dopo un salvataggio parziale.
-      dialog.close();
-      notify(body.error+' ID Auth: '+body.authUserId);
-      return {partial:true};
-    }
-    throw new Error(body?.error||'Creazione non riuscita. Verifica che la Edge Function gestione-utenti sia distribuita, con origine e segreti corretti. Non ripetere alla cieca: controlla prima Auth.');
-  }
-  if(!data?.ok) throw new Error(data?.error||'Risposta server non valida.');
-  return data;
+    if(!data?.ok){D.log('AVVISO','edge-function','Risposta priva della conferma attesa');throw new Error(data?.error||'Risposta server non valida.');}
+    finish('Creazione confermata dalla funzione; ricezione email da verificare');return data;
+  }catch(error){finish(diagnosticError(error),'ERRORE');throw error;}
 }
 form.addEventListener('submit',async event=>{
   event.preventDefault();
-  if(saving||loading||!ready||!client) return;
-  if(mode==='create'?!canCreate():!isAdmin()) {
-    $('formError').textContent='Operazione non autorizzata.'; return;
+  if(saving||loading||!ready||!client){D.log('AVVISO','salvataggio','Invio bloccato: dati non pronti o operazione in corso');return;}
+  if(mode==='create'?!canCreate():!isAdmin()){
+    D.log('AVVISO','permessi','Invio non autorizzato');$('formError').textContent='Operazione non autorizzata.';return;
   }
+  D.log('INFO','validazione','Controllo del modulo utente');
   const data=Object.fromEntries(new FormData(form));
-  for(const key of ['id','email','first','last','phone']) if(typeof data[key]==='string') data[key]=data[key].trim();
+  for(const key of['id','email','first','last','phone'])if(typeof data[key]==='string')data[key]=data[key].trim();
   const fail=text=>$('formError').textContent=text;
-  if(mode!=='create'&&!uuidPattern.test(data.id||'')) return fail('Inserisci un UUID Auth valido.');
-  if(!data.first||!data.last) return fail('Inserisci nome e cognome.');
-  if(!roleLabels.has(data.role)||!['active','inactive'].includes(data.status)) return fail('Seleziona ruolo e stato validi.');
+  const invalid=(text,reason)=>{D.log('AVVISO','validazione',reason);fail(text);};
+  if(mode!=='create'&&!uuidPattern.test(data.id||''))return invalid('Inserisci un UUID Auth valido.','Formato UUID non valido');
+  if(!data.first||!data.last)return invalid('Inserisci nome e cognome.','Campi anagrafici obbligatori mancanti');
+  if(!roleLabels.has(data.role)||!['active','inactive'].includes(data.status))return invalid('Seleziona ruolo e stato validi.','Ruolo o stato non valido');
   const payload={first_name:data.first,last_name:data.last,phone:data.phone||null,
     role:mode==='create'&&own.role==='coordinator'?'volunteer':data.role,active:data.status==='active'};
-  modalBusy(true); fail('');
-  let saved=false;
-  try {
-    if(mode==='create') {
+  const finish=D.start('salvataggio',mode==='create'?'Avvio creazione utente':mode==='edit'?'Avvio modifica profilo':'Avvio collegamento profilo');
+  modalBusy(true);fail('');let saved=false;
+  try{
+    if(mode==='create'){
       const result=await createUser(payload,data.email);
-      if(!result.partial) { dialog.close(); notify('Account creato: invito richiesto a Supabase. Verifica la ricezione dell’email.'); }
-      saved=true;
-    } else {
-      if(editing?.role==='admin'&&editing.active===true&&(payload.role!=='admin'||!payload.active)) {
+      if(!result.partial){dialog.close();notify('Account creato: invito richiesto a Supabase. Verifica la ricezione dell’email.');}
+      saved=true;finish(result.partial?'Esito parziale: necessario controllo amministrativo':'Creazione completata',result.partial?'AVVISO':'INFO');
+    }else{
+      if(editing?.role==='admin'&&editing.active===true&&(payload.role!=='admin'||!payload.active)){
+        D.log('INFO','protezione','Verifica preventiva della presenza di un altro amministratore attivo');
         const latest=await fetchProfiles();
-        if(!latest.some(u=>u.id!==editing.id&&u.role==='admin'&&u.active===true))
+        if(!latest.some(u=>u.id!==editing.id&&u.role==='admin'&&u.active===true)){
+          D.log('AVVISO','protezione','Nessun altro amministratore attivo visibile');
           throw new Error('Mantieni almeno un amministratore attivo tra i profili visibili.');
+        }
+        D.log('INFO','protezione','Verifica preventiva superata; non sostituisce un vincolo transazionale');
       }
       let query;
-	  /* BLOCCO CHE ESEGUE LA SCRITTURA IN profiles */
-      if(mode==='edit') {
+      if(mode==='edit'){
+        D.log('INFO','scrittura','UPDATE su profiles sotto RLS');
         query=client.from('profiles').update({...payload,updated_at:new Date().toISOString()}).eq('id',editing.id);
-        if(editing.updated_at) query=query.eq('updated_at',editing.updated_at);
-      } else query=client.from('profiles').insert({id:data.id,...payload});
-/* verifica utente collegato dalla console inizio */
-const { data: { user }, error } = await client.auth.getUser();
-console.log("Utente collegato:", user?.id);
-console.log("Errore nel recupero utente:", error?.message);
-/* per vrifica utente collegato dalla console fine */
+        if(editing.updated_at){query=query.eq('updated_at',editing.updated_at);D.log('INFO','concorrenza','Applicato controllo sulla versione del profilo');}
+      }else{
+        D.log('INFO','scrittura','INSERT su profiles sotto RLS');
+        query=client.from('profiles').insert({id:data.id,...payload});
+      }
       const {data:stored,error}=await query.select(columns).maybeSingle();
-      if(error) throw error;
-      if(!stored) throw new Error('Nessun profilo restituito: modifica concorrente o autorizzazioni insufficienti. Aggiorna prima di riprovare.');
-      dialog.close(); notify(mode==='edit'?'Profilo aggiornato nel database.':'Profilo collegato nel database.'); saved=true;
+      if(error)throw error;
+      if(!stored){
+        D.log('AVVISO','scrittura','Nessuna riga restituita: possibile conflitto o autorizzazioni insufficienti');
+        throw new Error('Nessun profilo restituito: modifica concorrente o autorizzazioni insufficienti. Aggiorna prima di riprovare.');
+      }
+      finish('Scrittura confermata da Supabase');
+      dialog.close();notify(mode==='edit'?'Profilo aggiornato nel database.':'Profilo collegato nel database.');saved=true;
     }
-  } catch(error) { fail(dbMessage(error)); }
-  finally { modalBusy(false); render(); }
-  if(saved) await loadUsers();
+  }catch(error){finish(diagnosticError(error),'ERRORE');fail(dbMessage(error));}
+  finally{modalBusy(false);render();}
+  if(saved){D.log('INFO','salvataggio','Rilettura profili dopo l’operazione');await loadUsers();}
 });
 $('newUser').addEventListener('click',()=>openUser('create'));
 $('linkUser').addEventListener('click',()=>openUser('link'));
-for(const id of ['closeDialog','cancel']) $(id).addEventListener('click',()=>{if(!saving)dialog.close();});
-dialog.addEventListener('cancel',event=>{if(saving)event.preventDefault();});
+for(const id of['closeDialog','cancel'])$(id).addEventListener('click',()=>{if(!saving)dialog.close();});
+dialog.addEventListener('cancel',event=>{if(saving){event.preventDefault();D.log('AVVISO','modulo','Chiusura impedita durante una scrittura');}});
+dialog.addEventListener('close',()=>D.log('INFO','modulo','Modulo chiuso'));
+form.addEventListener('invalid',()=>D.log('AVVISO','validazione','Validazione HTML: campo obbligatorio o valore non valido'),true);
 form.addEventListener('input',()=>$('formError').textContent='');
 $('search').addEventListener('input',render);
-for(const id of ['roleFilter','statusFilter']) $(id).addEventListener('change',render);
-$('reload').addEventListener('click',loadUsers);
+for(const id of['roleFilter','statusFilter'])$(id).addEventListener('change',()=>{D.log('INFO','filtri','Filtro elenco modificato');render();});
+$('reload').addEventListener('click',()=>{D.log('INFO','interfaccia','Richiesto aggiornamento elenco');loadUsers();});
 $('downloadBackend').addEventListener('click',()=>{
   const blob=new Blob([$('backendSource').textContent.trim()+'\n'],{type:'text/plain;charset=utf-8'});
-  const url=URL.createObjectURL(blob), a=document.createElement('a');
-  a.href=url; a.download='index.ts'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='index.ts';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  D.log('INFO','configurazione','Richiesto download del codice server');
 });
+document.querySelectorAll('a[href="./menu-principale.html"]').forEach(a=>a.addEventListener('click',()=>D.log('INFO','navigazione','Richiesta apertura di menu-principale.html')));
+document.querySelector('a[href="./index.html"]').addEventListener('click',()=>D.log('INFO','navigazione','Richiesta apertura di index.html'));
+
 (async()=>{
-  render();
-  try {
-    if(!window.supabase) throw new Error('Libreria Supabase non caricata. Verifica connessione e CSP.');
+  render();const finish=D.start('inizializzazione','Preparazione del client Supabase');
+  try{
+    if(!window.supabase)throw new Error('Libreria Supabase non caricata. Verifica connessione e CSP.');
+    D.log('INFO','supabase','Libreria disponibile');
     const auth={persistSession:true,autoRefreshToken:true,detectSessionInUrl:false};
-    if(CONFIG.storageKey) auth.storageKey=CONFIG.storageKey;
+    if(CONFIG.storageKey)auth.storageKey=CONFIG.storageKey;
+    D.log('INFO','autenticazione',CONFIG.storageKey?'Configurazione con chiave di sessione personalizzata':'Configurazione con chiave di sessione predefinita');
     client=window.supabase.createClient(CONFIG.url,CONFIG.anonKey,{auth});
-    const {data}=client.auth.onAuthStateChange((event)=>{
-      if(event==='SIGNED_OUT'||event==='SIGNED_IN') {
-        sessionVersion++;
-        ready=false; own=null; users=[]; render();
-        if(dialog.open) dialog.close();
-        if(event==='SIGNED_OUT') {
-          $('accountName').textContent='Sessione terminata'; $('accountRole').textContent='Supabase Auth';
+    D.log('INFO','supabase','Client creato');
+    const {data}=client.auth.onAuthStateChange(event=>{
+      if(['INITIAL_SESSION','SIGNED_IN','SIGNED_OUT','PASSWORD_RECOVERY','TOKEN_REFRESHED','USER_UPDATED'].includes(event))
+        D.log('INFO','autenticazione',event);
+      if(event==='SIGNED_OUT'||event==='SIGNED_IN'){
+        sessionVersion++;ready=false;own=null;users=[];render();
+        if(dialog.open)dialog.close();
+        if(event==='SIGNED_OUT'){
+          $('accountName').textContent='Sessione terminata';$('accountRole').textContent='Supabase Auth';
           status('Sessione terminata. Accedi da index.html.');
-        } else setTimeout(()=>loadUsers(),0);
+          D.log('AVVISO','sessione','Sessione terminata: dati visualizzati rimossi');
+        }else setTimeout(()=>loadUsers(),0);
       }
     });
     authSubscription=data.subscription;
-    await loadUsers();
-  } catch(error) { status(dbMessage(error)); }
+    D.log('INFO','autenticazione','Ascolto degli eventi attivato');
+    finish('Inizializzazione completata');await loadUsers();
+  }catch(error){
+    finish(diagnosticError(error),'ERRORE');status(dbMessage(error));
+  }
 })();
 </script>
 </body>
