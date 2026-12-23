@@ -492,10 +492,16 @@ form.addEventListener('submit',async event=>{
           throw new Error('Mantieni almeno un amministratore attivo tra i profili visibili.');
       }
       let query;
+	  /* BLOCCO CHE ESEGUE LA SCRITTURA IN profiles */
       if(mode==='edit') {
         query=client.from('profiles').update({...payload,updated_at:new Date().toISOString()}).eq('id',editing.id);
         if(editing.updated_at) query=query.eq('updated_at',editing.updated_at);
       } else query=client.from('profiles').insert({id:data.id,...payload});
+/* verifica utente collegato dalla console inizio */
+const { data: { user }, error } = await client.auth.getUser();
+console.log("Utente collegato:", user?.id);
+console.log("Errore nel recupero utente:", error?.message);
+/* per vrifica utente collegato dalla console fine */
       const {data:stored,error}=await query.select(columns).maybeSingle();
       if(error) throw error;
       if(!stored) throw new Error('Nessun profilo restituito: modifica concorrente o autorizzazioni insufficienti. Aggiorna prima di riprovare.');
