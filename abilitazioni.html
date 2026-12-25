@@ -95,6 +95,8 @@
     .workspace{animation-delay:.1s}
     @keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
+/* fine parte 1 */
+
     /* Pannello diagnostico, attivato dalle preferenze di index.html. */
     .debug-toggle{position:fixed;bottom:16px;right:16px;z-index:90;padding:11px 16px;background:var(--ink);color:white;border:1px solid #8daaa0;border-radius:7px;font-size:12px;box-shadow:0 4px 20px #0002;transition:background .2s,transform .2s}
     .debug-toggle:hover{background:var(--green)}
@@ -112,6 +114,19 @@
     @media(max-width:850px){.workspace{grid-template-columns:240px 1fr}.detail{padding-left:20px}.hero{align-items:start;flex-direction:column}}
     @media(max-width:620px){.header-inner{padding:18px 20px}main{padding:30px 20px}.brand strong{font-size:24px}.workspace{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:20px 0}.people{max-height:240px}.detail{padding:25px 0}.detail-head,.filters{align-items:start;flex-direction:column}.stats{gap:10px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}footer{padding:20px 20px 65px;flex-direction:column}dialog{padding:22px}}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    @media (max-width: 620px) {
+      .toolbar {
+        width: 100%;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -154,7 +169,10 @@
         <h1 id="pageTitle">Le competenze,<br>per ogni persona.</h1>
         <p>Seleziona un utente già configurato e gestisci le sue abilitazioni: assegnazioni, validità, sospensioni e note.</p>
       </div>
-      <button class="btn secondary" id="reload" type="button" disabled>Aggiorna dati</button>
+      <div class="toolbar">
+        <button class="btn secondary" id="openCatalog" type="button" disabled>Catalogo Abilitazioni</button>
+        <button class="btn secondary" id="reload" type="button" disabled>Aggiorna dati</button>
+      </div>
     </section>
 
     <div class="connection" id="connection" role="status" aria-live="polite">
@@ -193,6 +211,10 @@
             </div>
             <button class="btn" id="addQualification" type="button" disabled>+ Assegna abilitazione</button>
           </div>
+
+/* fine parte 2 */
+
+
           <div class="stats">
             <div class="stat"><strong id="activeCount">0</strong><span>Attive · stato registrato</span></div>
             <div class="stat"><strong id="soonCount">0</strong><span>In scadenza · 30 gg</span></div>
@@ -277,6 +299,96 @@
     </form>
   </dialog>
 
+  <dialog id="catalogDialog" aria-labelledby="catalogTitle">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">ARCHIVIO / QUALIFICATIONS</div>
+        <h2 id="catalogTitle">Catalogo Abilitazioni</h2>
+      </div>
+      <button class="close" id="closeCatalog" type="button" aria-label="Chiudi catalogo">×</button>
+    </div>
+
+    <p class="hint" id="catalogAccess"></p>
+    <p class="hint">
+      Le qualifiche disattivate non saranno disponibili per nuove assegnazioni.
+      Le assegnazioni esistenti restano invariate. La cancellazione dal catalogo
+      non è disponibile.
+    </p>
+
+    <div class="filters">
+      <div>
+        <label for="catalogSearch">Cerca nel catalogo</label>
+        <input type="search" id="catalogSearch" placeholder="Nome o codice">
+      </div>
+      <div>
+        <label for="catalogFilter">Disponibilità</label>
+        <select id="catalogFilter">
+          <option value="all">Tutte</option>
+          <option value="active">Attive</option>
+          <option value="inactive">Disattivate</option>
+        </select>
+      </div>
+      <button class="btn" id="newCatalogEntry" type="button" hidden>
+        + Nuova abilitazione
+      </button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Codice</th>
+            <th scope="col">Abilitazione</th>
+            <th scope="col">Disponibilità</th>
+            <th scope="col">Azioni</th>
+          </tr>
+        </thead>
+        <tbody id="catalogRows"></tbody>
+      </table>
+    </div>
+
+    <form id="catalogForm" class="catalog-form" hidden>
+      <h3 id="catalogFormTitle">Nuova abilitazione</h3>
+      <p class="hint" id="protectedHint" hidden>
+        “OPERATORE P.C.” è protetta: non è possibile rinominarla,
+        ricodificarla o disattivarla.
+      </p>
+
+      <div class="form-grid">
+        <div>
+          <label for="catalogCode">Codice *</label>
+          <input id="catalogCode" required>
+        </div>
+        <div>
+          <label for="catalogName">Nome *</label>
+          <input id="catalogName" required>
+        </div>
+        <div class="full">
+          <label for="catalogDescription">Descrizione</label>
+          <textarea id="catalogDescription"></textarea>
+        </div>
+        <div>
+          <label for="catalogActive">Disponibilità *</label>
+          <select id="catalogActive">
+            <option value="true">Attiva</option>
+            <option value="false">Disattivata</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="form-error" id="catalogError" role="alert" hidden></p>
+      <div class="actions">
+        <button class="btn secondary" id="cancelCatalogEdit" type="button">
+          Annulla
+        </button>
+        <button class="btn" type="submit">Salva nel catalogo</button>
+      </div>
+    </form>
+
+    <p class="form-error" id="catalogStatus" role="alert" hidden></p>
+  </dialog>
+
+
   <div class="toast" id="toast" role="status" hidden></div>
 
   <button id="debugToggle" class="debug-toggle" type="button" aria-controls="debugPanel" aria-expanded="false" hidden>Diagnostica</button>
@@ -343,6 +455,9 @@
           : 'Nessun messaggio. Ripeti l’operazione o ricarica per tracciare dall’inizio.';
         output.scrollTop = output.scrollHeight;
       }
+
+/* fine parte 3 */
+
       function sync() {
         const visible = enabled() && preferences.visible === true;
         $('debugToggle').hidden = !visible;
@@ -467,7 +582,11 @@
     let profiles = [], qualifications = [], assignments = [];
     let selectedId = null, editingId = null, dialogProfileId = null;
     let ready = false, busy = false, loading = false;
+    let canManageCatalog = false, catalogEditingId = null;
+
     let requestId = 0, toastTimer;
+
+/* fine parte 4 */
 
     // Solo classificazioni statiche: nessun error.message nei log diagnostici.
     function diagnosticError(error) {
@@ -580,6 +699,8 @@
       $("peopleEmpty").textContent = profiles.length
         ? "Nessun utente corrisponde alla ricerca."
         : "Nessun profilo visibile. Verifica i dati e le autorizzazioni RLS.";
+
+/* fine parte 5 */
 
       visible.forEach(profile => {
         const li = el("li");
@@ -733,6 +854,8 @@
       }
     }
 
+/* fine parte 6 */
+
     async function loadData() {
       if (!db || busy) {
         D.log("AVVISO","caricamento","Caricamento bloccato: client non pronto o operazione in corso");
@@ -767,6 +890,14 @@
         }
         profiles = people;
         qualifications = catalog;
+
+        const ownProfile = profiles.find(p => p.id === auth.session.user.id);
+        const ownRole = String(ownProfile?.role || "").trim().toLowerCase();
+        canManageCatalog =
+          ownProfile?.active !== false &&
+          ["admin", "coordinator"].includes(ownRole);
+
+        $("openCatalog").disabled = false;
         ready = true;
         $("search").disabled = false;
         connection(`Connesso a Supabase · ${profiles.length} utenti visibili · ${qualifications.filter(q => q.active === true).length} qualifiche attive. Le operazioni rispettano le autorizzazioni della sessione.`);
@@ -788,6 +919,10 @@
         qualifications = [];
         assignments = [];
         selectedId = null;
+
+		canManageCatalog = false;
+        $("openCatalog").disabled = true;
+
         renderPeople();
         renderDetail();
         connection(errorText(error), true);
@@ -795,6 +930,94 @@
         $("reload").disabled = false;
       }
     }
+
+    function renderCatalog() {
+      const query = $("catalogSearch").value.trim().toLocaleLowerCase("it");
+      const filter = $("catalogFilter").value;
+
+      $("catalogAccess").textContent = canManageCatalog
+        ? "Accesso: gestione prevista per il tuo ruolo. In questa fase il catalogo è in sola consultazione."
+        : "Accesso in sola consultazione.";
+
+      // Creazione e modifiche saranno aggiunte solo dopo la verifica delle policy RLS.
+      $("newCatalogEntry").hidden = true;
+      $("catalogForm").hidden = true;
+
+      const visible = qualifications
+        .filter(q => {
+          const text = `${q.code || ""} ${q.name || ""} ${q.description || ""}`
+            .toLocaleLowerCase("it");
+          return text.includes(query);
+        })
+        .filter(q => {
+          if (filter === "active") return q.active === true;
+          if (filter === "inactive") return q.active !== true;
+          return true;
+        })
+        .sort((a, b) => (a.name || "").localeCompare(b.name || "", "it"));
+
+      const tbody = $("catalogRows");
+      tbody.replaceChildren();
+
+      if (!visible.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 4;
+        cell.textContent = qualifications.length
+          ? "Nessuna qualifica corrisponde alla ricerca o al filtro."
+          : "Il catalogo non contiene qualifiche visibili.";
+        row.append(cell);
+        tbody.append(row);
+        return;
+      }
+
+      for (const q of visible) {
+        const row = document.createElement("tr");
+        const code = document.createElement("td");
+        const name = document.createElement("td");
+        const status = document.createElement("td");
+        const actions = document.createElement("td");
+
+        code.textContent = q.code || "—";
+
+        const title = document.createElement("strong");
+        title.textContent = q.name || "Senza nome";
+        name.append(title);
+
+        if (q.description) {
+          const description = document.createElement("small");
+          description.textContent = q.description;
+          name.append(description);
+        }
+
+        const badge = document.createElement("span");
+        badge.className = q.active === true ? "badge active" : "badge suspended";
+        badge.textContent = q.active === true ? "Attiva" : "Disattivata";
+        status.append(badge);
+
+        actions.textContent = "Sola consultazione";
+        row.append(code, name, status, actions);
+        tbody.append(row);
+      }
+    }
+
+    $("openCatalog").addEventListener("click", () => {
+      if (!ready || busy) return;
+      renderCatalog();
+      $("catalogDialog").showModal();
+    });
+
+    $("closeCatalog").addEventListener("click", () => {
+      $("catalogDialog").close();
+    });
+
+    $("catalogDialog").addEventListener("cancel", event => {
+      if (busy) event.preventDefault();
+    });
+
+    $("catalogSearch").addEventListener("input", renderCatalog);
+    $("catalogFilter").addEventListener("change", renderCatalog);
+
 
     function openDialog(assignment = null) {
       if (!ready || loading || busy) {
@@ -910,6 +1133,9 @@
         return validationError("Questa qualifica è già associata all’utente. Modifica l’assegnazione esistente.","Assegnazione duplicata rilevata");
       }
 
+/* fine parte 7 */
+
+
       const profileId = dialogProfileId;
       const payload = {
         qualification_id: qualificationId,
@@ -1001,6 +1227,8 @@
         D.log("AVVISO","modulo","Chiusura impedita durante una scrittura");
       }
     });
+
+
     $("qualificationDialog").addEventListener("close", () => {
       D.log("INFO","modulo","Modulo chiuso");
     });
@@ -1071,3 +1299,4 @@
   </script>
 </body>
 </html>
+/* fine parte 8 */
