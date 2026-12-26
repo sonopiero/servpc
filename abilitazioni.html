@@ -1222,5 +1222,77 @@
       }
     }
   </script>
+<!--
+Il comportamento è chiarito: “Modifica” cambia l’assegnazione esistente,
+mentre “Assegna abilitazione” ne crea una nuova. Non occorre intervenire
+sul database.
+
+Per rendere evidente la distinzione, spostiamo il pulsante già esistente
+vicino alla tabella e ai pulsanti “Modifica”, senza duplicarlo.
+
+Inserisci questo blocco DOPO lo script principale, prima di </body>.
+I controlli di autorizzazione già presenti restano invariati.
+-->
+
+<style>
+  .assignment-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+
+  .assignment-toolbar p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    flex: 1 1 260px;
+  }
+
+  .assignment-toolbar .btn {
+    flex-shrink: 0;
+  }
+</style>
+
+<script>
+(() => {
+  const button = document.getElementById("addQualification");
+  const detail = document.getElementById("selectedDetail");
+  const table = detail?.querySelector(".table-wrap");
+
+  if (!button || !table) return;
+
+  const toolbar = document.createElement("div");
+  toolbar.className = "assignment-toolbar";
+  toolbar.setAttribute("role", "group");
+  toolbar.setAttribute("aria-label", "Aggiunta e modifica delle abilitazioni");
+
+  const explanation = document.createElement("p");
+  explanation.id = "assignmentActionHelp";
+  explanation.textContent =
+    "Per aggiungere un’altra abilitazione usa “Aggiungi”. " +
+    "“Modifica” cambia soltanto l’abilitazione della riga selezionata.";
+
+  button.textContent = "+ Aggiungi abilitazione";
+  button.setAttribute("aria-describedby", explanation.id);
+
+  toolbar.append(explanation, button);
+  table.before(toolbar);
+})();
+</script>
+
+<!--
+Il pulsante viene spostato, non copiato: mantiene lo stesso ID,
+gli stessi eventi e le limitazioni per admin, coordinator e volunteer.
+
+Dopo aver salvato, ricarica la pagina:
+- “Aggiungi abilitazione” crea una nuova assegnazione;
+- “Modifica” interviene sull’assegnazione della singola riga.
+-->
+
 </body>
 </html>
