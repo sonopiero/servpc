@@ -18,9 +18,7 @@
     a{color:inherit}
     h1,h2,h3{font-family:"Barlow Condensed",sans-serif;margin:0;font-weight:600}
     h1{font-size:clamp(48px,6vw,76px);line-height:1;letter-spacing:-1px}
-    h2{font-size:30px}
-    h3{font-size:24px}
-    p{line-height:1.75}
+    h2{font-size:30px}h3{font-size:24px}p{line-height:1.75}
     header{border-bottom:1px solid var(--line)}
     .header-inner,main,footer{max-width:1250px;margin:auto}
     .header-inner{padding:22px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px}
@@ -33,6 +31,7 @@
     .eyebrow{font-size:10px;letter-spacing:2px;font-weight:700;color:var(--green);margin-bottom:15px}
     .hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
     .hero p{max-width:680px;font-size:14px;color:var(--muted);margin-bottom:0}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
     .btn{padding:11px 16px;border:1px solid var(--green);border-radius:4px;background:var(--green);color:white;font-size:12px;font-weight:600;transition:transform .2s,background .2s}
     .btn:hover:not(:disabled){background:var(--ink);transform:translateY(-2px)}
     .btn:active:not(:disabled){transform:translateY(0)}
@@ -76,6 +75,7 @@
     .expired{background:#f4dddd;color:#8c2929}
     .suspended{background:#e3e5e3;color:#47524c}
     .edit{background:none;border:0;color:var(--green);text-decoration:underline;font-size:11px;padding:5px}
+    .edit:hover:not(:disabled){color:var(--ink)}
     .hint{font-size:11px;color:var(--muted);line-height:1.8}
     .empty{text-align:center;padding:65px 20px}
     .empty svg{width:70px;height:70px;margin-bottom:16px}
@@ -89,15 +89,11 @@
     .full{grid-column:1/-1}
     .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px;flex-wrap:wrap}
     .form-error{color:var(--red);font-size:12px;line-height:1.7;overflow-wrap:anywhere}
-    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:14px 22px;border-radius:4px;font-size:12px;max-width:90%;z-index:5}
+    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:14px 22px;border-radius:4px;font-size:12px;max-width:90%;z-index:110}
     [hidden]{display:none!important}
     .reveal{animation:reveal .5s both}
     .workspace{animation-delay:.1s}
     @keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-
-/* fine parte 1 */
-
-    /* Pannello diagnostico, attivato dalle preferenze di index.html. */
     .debug-toggle{position:fixed;bottom:16px;right:16px;z-index:90;padding:11px 16px;background:var(--ink);color:white;border:1px solid #8daaa0;border-radius:7px;font-size:12px;box-shadow:0 4px 20px #0002;transition:background .2s,transform .2s}
     .debug-toggle:hover{background:var(--green)}
     .debug-toggle:active{transform:scale(.98)}
@@ -110,44 +106,33 @@
     .debug-tools button:active,.debug-head button:active{transform:scale(.98)}
     .debug-help,.debug-status{margin:0;padding:0 16px 12px;font-size:11px;line-height:1.6;color:var(--muted)}
     .debug-output{margin:0;padding:14px 16px;overflow:auto;border-top:1px solid var(--line);min-height:100px;font-family:"DM Sans",sans-serif;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-
     @media(max-width:850px){.workspace{grid-template-columns:240px 1fr}.detail{padding-left:20px}.hero{align-items:start;flex-direction:column}}
-    @media(max-width:620px){.header-inner{padding:18px 20px}main{padding:30px 20px}.brand strong{font-size:24px}.workspace{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:20px 0}.people{max-height:240px}.detail{padding:25px 0}.detail-head,.filters{align-items:start;flex-direction:column}.stats{gap:10px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}footer{padding:20px 20px 65px;flex-direction:column}dialog{padding:22px}}
+    @media(max-width:620px){.header-inner{padding:18px 20px}main{padding:30px 20px}.brand strong{font-size:24px}.workspace{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:20px 0}.people{max-height:240px}.detail{padding:25px 0}.detail-head,.filters{align-items:start;flex-direction:column}.stats{gap:10px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}footer{padding:20px 20px 65px;flex-direction:column}dialog{padding:22px}.toolbar{width:100%}}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    @media (max-width: 620px) {
-      .toolbar {
-        width: 100%;
-      }
-    }
-
   </style>
 </head>
 <body>
   <!--
-    FILE: abilitazioni.html
-    Utilizza esclusivamente profiles, qualifications, volunteer_qualifications.
-    Non crea profili, non modifica RLS e non salva dati applicativi localmente.
+    FILE COMPLETO: abilitazioni.html
 
-    Diagnostica compatibile con index.html e menu-principale.html:
+    Utilizza profiles, qualifications, volunteer_qualifications.
+    Non crea profili e non modifica le policy RLS.
+
+    admin / coordinator con profilo non disattivato: gestione assegnazioni.
+    volunteer, ruoli sconosciuti e profili disattivati: sola consultazione.
+    Il ruolo viene letto dal profilo autenticato e verificato nuovamente
+    prima di INSERT, UPDATE e DELETE tramite getUser() e profiles.
+
+    I controlli frontend NON sostituiscono le policy RLS di Supabase.
+    Il catalogo resta in sola consultazione per tutti i ruoli.
+
+    Diagnostica:
     localStorage: presenza:diagnostics:v1, proprietà abilitazioni.
     sessionStorage: presenza:diagnostics:logs:v1, massimo 300 messaggi.
-    Attivare in index.html “Registra abilitazioni.html · abilitazioni”.
-    Nessun log viene inviato a un server.
-    La diagnostica non registra nomi, ID personali, recapiti, note,
-    date inserite, termini di ricerca, password, token o oggetti di errore.
-
-    Correzione minima: il simbolo del collegamento al menu è “?”.
-    Collegamenti, tabelle e operazioni applicative sono mantenuti.
-    getSession() verifica la presenza della sessione locale, non sostituisce RLS.
-    La configurazione Auth deve corrispondere a quella di index.html.
+    Nessun log viene inviato a un server. Nessun dato applicativo viene
+    salvato localmente da questo file; Supabase gestisce la sessione Auth.
   -->
+
   <header>
     <div class="header-inner">
       <a class="brand" href="./menu-principale.html" aria-label="Presenza, menu principale">
@@ -167,7 +152,7 @@
       <div>
         <div class="eyebrow">GESTIONE UTENTI / QUALIFICHE</div>
         <h1 id="pageTitle">Le competenze,<br>per ogni persona.</h1>
-        <p>Seleziona un utente già configurato e gestisci le sue abilitazioni: assegnazioni, validità, sospensioni e note.</p>
+        <p>Seleziona un utente già configurato e consulta le sue abilitazioni. Amministratori e coordinatori possono gestire assegnazioni, validità, sospensioni e note.</p>
       </div>
       <div class="toolbar">
         <button class="btn secondary" id="openCatalog" type="button" disabled>Catalogo Abilitazioni</button>
@@ -209,12 +194,9 @@
               <h2 id="personName"></h2>
               <p id="personInfo"></p>
             </div>
-            <button class="btn" id="addQualification" type="button" disabled>+ Assegna abilitazione</button>
+            <button class="btn" id="addQualification" type="button" disabled hidden>+ Assegna abilitazione</button>
           </div>
-
-/* fine parte 2 */
-
-
+          <p class="hint" id="detailAccess"></p>
           <div class="stats">
             <div class="stat"><strong id="activeCount">0</strong><span>Attive · stato registrato</span></div>
             <div class="stat"><strong id="soonCount">0</strong><span>In scadenza · 30 gg</span></div>
@@ -234,14 +216,12 @@
           </div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th scope="col">Abilitazione</th>
-                  <th scope="col">Validità</th>
-                  <th scope="col">Stato</th>
-                  <th scope="col">Azioni</th>
-                </tr>
-              </thead>
+              <thead><tr>
+                <th scope="col">Abilitazione</th>
+                <th scope="col">Validità</th>
+                <th scope="col">Stato</th>
+                <th scope="col">Azioni</th>
+              </tr></thead>
               <tbody id="rows"></tbody>
             </table>
           </div>
@@ -256,7 +236,7 @@
     <span>Profili e qualifiche esistenti · Archivio Supabase</span>
   </footer>
 
-  <dialog id="qualificationDialog" aria-labelledby="dialogTitle">
+  <dialog id="qualificationDialog" aria-labelledby="dialogTitle" aria-describedby="assignmentAccess">
     <form id="qualificationForm">
       <div class="modal-head">
         <h2 id="dialogTitle">Assegna abilitazione</h2>
@@ -290,11 +270,12 @@
           <textarea id="note" maxlength="4000" placeholder="Rinnovi, limitazioni o informazioni utili"></textarea>
         </div>
       </div>
+      <p class="hint" id="assignmentAccess" role="status"></p>
       <p class="form-error" id="formError" role="alert" hidden></p>
       <div class="actions">
-        <button type="button" class="btn danger" id="deleteQualification" hidden>Rimuovi assegnazione</button>
+        <button type="button" class="btn danger" id="deleteQualification" aria-describedby="assignmentAccess" disabled hidden>Rimuovi assegnazione</button>
         <button type="button" class="btn secondary" id="cancelDialog">Annulla</button>
-        <button type="submit" class="btn" id="saveQualification">Salva</button>
+        <button type="submit" class="btn" id="saveQualification" aria-describedby="assignmentAccess" disabled hidden>Salva</button>
       </div>
     </form>
   </dialog>
@@ -307,14 +288,11 @@
       </div>
       <button class="close" id="closeCatalog" type="button" aria-label="Chiudi catalogo">×</button>
     </div>
-
     <p class="hint" id="catalogAccess"></p>
     <p class="hint">
       Le qualifiche disattivate non saranno disponibili per nuove assegnazioni.
-      Le assegnazioni esistenti restano invariate. La cancellazione dal catalogo
-      non è disponibile.
+      Le assegnazioni esistenti restano invariate. La cancellazione dal catalogo non è disponibile.
     </p>
-
     <div class="filters">
       <div>
         <label for="catalogSearch">Cerca nel catalogo</label>
@@ -328,69 +306,47 @@
           <option value="inactive">Disattivate</option>
         </select>
       </div>
-      <button class="btn" id="newCatalogEntry" type="button" hidden>
-        + Nuova abilitazione
-      </button>
+      <button class="btn" id="newCatalogEntry" type="button" hidden>+ Nuova abilitazione</button>
     </div>
-
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th scope="col">Codice</th>
-            <th scope="col">Abilitazione</th>
-            <th scope="col">Disponibilità</th>
-            <th scope="col">Azioni</th>
-          </tr>
-        </thead>
+        <thead><tr>
+          <th scope="col">Codice</th>
+          <th scope="col">Abilitazione</th>
+          <th scope="col">Disponibilità</th>
+          <th scope="col">Azioni</th>
+        </tr></thead>
         <tbody id="catalogRows"></tbody>
       </table>
     </div>
-
     <form id="catalogForm" class="catalog-form" hidden>
       <h3 id="catalogFormTitle">Nuova abilitazione</h3>
-      <p class="hint" id="protectedHint" hidden>
-        “OPERATORE P.C.” è protetta: non è possibile rinominarla,
-        ricodificarla o disattivarla.
-      </p>
-
+      <p class="hint" id="protectedHint" hidden>“OPERATORE P.C.” è protetta: non è possibile rinominarla, ricodificarla o disattivarla.</p>
       <div class="form-grid">
-        <div>
-          <label for="catalogCode">Codice *</label>
-          <input id="catalogCode" required>
-        </div>
-        <div>
-          <label for="catalogName">Nome *</label>
-          <input id="catalogName" required>
-        </div>
-        <div class="full">
-          <label for="catalogDescription">Descrizione</label>
-          <textarea id="catalogDescription"></textarea>
-        </div>
+        <div><label for="catalogCode">Codice *</label><input id="catalogCode" required disabled></div>
+        <div><label for="catalogName">Nome *</label><input id="catalogName" required disabled></div>
+        <div class="full"><label for="catalogDescription">Descrizione</label><textarea id="catalogDescription" disabled></textarea></div>
         <div>
           <label for="catalogActive">Disponibilità *</label>
-          <select id="catalogActive">
+          <select id="catalogActive" disabled>
             <option value="true">Attiva</option>
             <option value="false">Disattivata</option>
           </select>
         </div>
       </div>
-
       <p class="form-error" id="catalogError" role="alert" hidden></p>
       <div class="actions">
-        <button class="btn secondary" id="cancelCatalogEdit" type="button">
-          Annulla
-        </button>
-        <button class="btn" type="submit">Salva nel catalogo</button>
+        <button class="btn secondary" id="cancelCatalogEdit" type="button">Annulla</button>
+        <button class="btn" type="submit" disabled>Salva nel catalogo</button>
       </div>
     </form>
-
     <p class="form-error" id="catalogStatus" role="alert" hidden></p>
+    <form method="dialog" class="actions">
+      <button class="btn secondary" id="closeCatalogBottom" type="submit">Chiudi</button>
+    </form>
   </dialog>
 
-
   <div class="toast" id="toast" role="status" hidden></div>
-
   <button id="debugToggle" class="debug-toggle" type="button" aria-controls="debugPanel" aria-expanded="false" hidden>Diagnostica</button>
   <section id="debugPanel" class="debug-panel" aria-labelledby="debugTitle" hidden>
     <div class="debug-head">
@@ -408,14 +364,12 @@
     <pre id="debugOutput" class="debug-output" tabindex="0" aria-label="Registro diagnostico"></pre>
   </section>
 
-  <!-- Inizializzato prima della libreria Supabase per tracciare anche il caricamento. -->
   <script>
     window.PresenzaDebug = (() => {
-      'use strict';
-      const FILE = 'abilitazioni.html';
-      const FILE_KEY = 'abilitazioni';
-      const SETTINGS = 'presenza:diagnostics:v1';
-      const LOGS = 'presenza:diagnostics:logs:v1';
+      "use strict";
+      const FILE = "abilitazioni.html";
+      const SETTINGS = "presenza:diagnostics:v1";
+      const LOGS = "presenza:diagnostics:logs:v1";
       const defaults = () => ({
         index:false, app:false, menu:false, utenti:false,
         abilitazioni:false, visible:true
@@ -424,171 +378,139 @@
       let preferences = defaults(), records = [], sequence = 0, opened = false;
 
       function readPreferences() {
-        try {
-          preferences = {...defaults(), ...JSON.parse(localStorage.getItem(SETTINGS) || '{}')};
-        } catch {}
+        try { preferences = {...defaults(), ...JSON.parse(localStorage.getItem(SETTINGS) || "{}")}; }
+        catch { preferences = defaults(); }
       }
       function readRecords() {
         try {
-          const stored = JSON.parse(sessionStorage.getItem(LOGS) || '[]');
+          const stored = JSON.parse(sessionStorage.getItem(LOGS) || "[]");
           if (Array.isArray(stored)) {
-            records = stored.filter(r =>
-              r && typeof r.text === 'string' && typeof r.time === 'string'
-            ).slice(-300);
+            records = stored.filter(r => r && typeof r.text === "string" && typeof r.time === "string").slice(-300);
           }
         } catch {}
         sequence = records.reduce((n,r) => Math.max(n,Number(r.number) || 0),0);
       }
       function saveRecords() {
-        try {
-          sessionStorage.setItem(LOGS,JSON.stringify(records));
-        } catch {
-          $('debugStatus').textContent =
-            'Memoria della scheda non disponibile: i nuovi log restano solo in questa pagina.';
-        }
+        try { sessionStorage.setItem(LOGS,JSON.stringify(records)); }
+        catch { $("debugStatus").textContent = "Memoria della scheda non disponibile: i nuovi log restano solo in questa pagina."; }
       }
-      const enabled = () => preferences[FILE_KEY] === true;
+      const enabled = () => preferences.abilitazioni === true;
       function render() {
-        const output = $('debugOutput');
-        output.textContent = records.length
-          ? records.map(r => `${r.number}. ${r.time} [${r.file}] [${r.level}] ${r.text}`).join('\n')
-          : 'Nessun messaggio. Ripeti l’operazione o ricarica per tracciare dall’inizio.';
-        output.scrollTop = output.scrollHeight;
+        $("debugOutput").textContent = records.length
+          ? records.map(r => `${r.number}. ${r.time} [${r.file}] [${r.level}] ${r.text}`).join("\n")
+          : "Nessun messaggio. Ripeti l’operazione o ricarica per tracciare dall’inizio.";
+        $("debugOutput").scrollTop = $("debugOutput").scrollHeight;
       }
-
-/* fine parte 3 */
-
       function sync() {
         const visible = enabled() && preferences.visible === true;
-        $('debugToggle').hidden = !visible;
-        $('debugPanel').hidden = !visible || !opened;
-        $('debugToggle').setAttribute('aria-expanded',String(!$('debugPanel').hidden));
+        $("debugToggle").hidden = !visible;
+        $("debugPanel").hidden = !visible || !opened;
+        $("debugToggle").setAttribute("aria-expanded",String(!$("debugPanel").hidden));
         render();
       }
       function configure(patch) {
         readPreferences();
         preferences = {...preferences,...patch};
-        try {
-          localStorage.setItem(SETTINGS,JSON.stringify(preferences));
-        } catch {
-          $('debugStatus').textContent =
-            'Preferenze valide solo per questa pagina: memoria del browser non disponibile.';
-        }
+        try { localStorage.setItem(SETTINGS,JSON.stringify(preferences)); }
+        catch { $("debugStatus").textContent = "Preferenze valide solo per questa pagina: memoria del browser non disponibile."; }
         sync();
       }
       function log(level,area,text) {
         if (!enabled()) return;
-        const record = {
-          number:++sequence, time:new Date().toISOString(),
-          file:FILE, level, text:`${area} — ${text}`
-        };
+        const record = {number:++sequence,time:new Date().toISOString(),file:FILE,level,text:`${area} — ${text}`};
         records.push(record);
         if (records.length > 300) records.shift();
         saveRecords();
-        const method = level === 'ERRORE' ? 'error' : level === 'AVVISO' ? 'warn' : 'info';
+        const method = level === "ERRORE" ? "error" : level === "AVVISO" ? "warn" : "info";
         console[method](`[Presenza][${FILE}][${level}] ${record.text}`);
         render();
       }
       function start(area,text) {
         const began = performance.now();
         let finished = false;
-        log('INFO',area,text);
-        return (outcome = 'Operazione completata',level = 'INFO') => {
+        log("INFO",area,text);
+        return (outcome = "Operazione completata",level = "INFO") => {
           if (finished) return;
           finished = true;
           log(level,area,`${outcome} · ${Math.round(performance.now()-began)} ms`);
         };
       }
-
-      $('debugToggle').addEventListener('click',() => {
-        opened = true; sync(); $('debugClose').focus();
+      $("debugToggle").addEventListener("click",() => {
+        opened = true; sync(); $("debugClose").focus();
       });
-      function closePanel() {
-        opened = false; sync(); $('debugToggle').focus();
-      }
-      $('debugClose').addEventListener('click',closePanel);
-      $('debugPanel').addEventListener('keydown',event => {
-        if (event.key === 'Escape') closePanel();
+      function closePanel() { opened = false; sync(); $("debugToggle").focus(); }
+      $("debugClose").addEventListener("click",closePanel);
+      $("debugPanel").addEventListener("keydown",event => {
+        if (event.key === "Escape") closePanel();
       });
-      $('debugClear').addEventListener('click',() => {
+      $("debugClear").addEventListener("click",() => {
         records = []; sequence = 0; saveRecords(); render();
-        $('debugStatus').textContent = 'Registro condiviso svuotato.';
+        $("debugStatus").textContent = "Registro condiviso svuotato.";
       });
-      $('debugDisable').addEventListener('click',() => configure({abilitazioni:false}));
-      $('debugReload').addEventListener('click',() => location.reload());
-      $('debugCopy').addEventListener('click',async () => {
+      $("debugDisable").addEventListener("click",() => configure({abilitazioni:false}));
+      $("debugReload").addEventListener("click",() => location.reload());
+      $("debugCopy").addEventListener("click",async () => {
         try {
-          await navigator.clipboard.writeText($('debugOutput').textContent);
-          $('debugStatus').textContent = 'Log copiati. Controllali prima di condividerli.';
+          await navigator.clipboard.writeText($("debugOutput").textContent);
+          $("debugStatus").textContent = "Log copiati. Controllali prima di condividerli.";
         } catch {
-          const selection = window.getSelection();
-          const range = document.createRange();
-          range.selectNodeContents($('debugOutput'));
-          if (selection) {
-            selection.removeAllRanges();
-            selection.addRange(range);
-          }
-          $('debugStatus').textContent =
-            'Copia automatica non disponibile. Seleziona il testo e usa Copia.';
+          const selection = window.getSelection(), range = document.createRange();
+          range.selectNodeContents($("debugOutput"));
+          if (selection) { selection.removeAllRanges(); selection.addRange(range); }
+          $("debugStatus").textContent = "Copia automatica non disponibile. Seleziona il testo e usa Copia.";
         }
       });
-      window.addEventListener('storage',event => {
-        if (event.key === SETTINGS || event.key === null) {
-          readPreferences(); sync();
-        }
+      window.addEventListener("storage",event => {
+        if (event.key === SETTINGS || event.key === null) { readPreferences(); sync(); }
       });
-      window.addEventListener('pageshow',event => {
+      window.addEventListener("pageshow",event => {
         if (event.persisted) {
           readPreferences(); readRecords(); sync();
-          log('INFO','pagina','Pagina ripristinata dalla cache del browser');
+          log("INFO","pagina","Pagina ripristinata dalla cache del browser");
         }
       });
-      window.addEventListener('error',event => {
+      window.addEventListener("error",event => {
         if (event.target instanceof HTMLScriptElement) {
-          log('ERRORE','browser','Caricamento di uno script non riuscito');
+          log("ERRORE","browser","Caricamento di uno script non riuscito");
         } else if (event instanceof ErrorEvent) {
           const line = Number(event.lineno) || 0;
-          log('ERRORE','browser',
-            `Errore JavaScript non gestito${line ? ' alla riga '+line : ''}; controllare la console.`);
+          log("ERRORE","browser",`Errore JavaScript non gestito${line ? " alla riga "+line : ""}; controllare la console.`);
         }
       },true);
-      window.addEventListener('unhandledrejection',() => {
-        log('ERRORE','browser','Operazione asincrona non gestita; controllare la console.');
+      window.addEventListener("unhandledrejection",() => {
+        log("ERRORE","browser","Operazione asincrona non gestita; controllare la console.");
       });
-
       readPreferences(); readRecords(); sync();
-      log('INFO','pagina','Avvio della pagina');
-      log('INFO','supabase','Avvio caricamento libreria');
+      log("INFO","pagina","Avvio della pagina");
+      log("INFO","supabase","Avvio caricamento libreria");
       return {log,start,configure};
     })();
   </script>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    'use strict';
+    "use strict";
 
     const CONFIG = {
       supabaseUrl: "https://eknasouqfxnjrxgukebe.supabase.co",
       supabasePublicKey: "sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q",
       menuPath: "./menu-principale.html",
-      profileActiveColumn: "active",
       pageSize: 500
     };
 
     const $ = id => document.getElementById(id);
     const D = window.PresenzaDebug;
     const stateLabels = {active:"Attiva", suspended:"Sospesa", expired:"Scaduta"};
+    const roleLabels = {admin:"Amministratore", coordinator:"Coordinatore", volunteer:"Volontario"};
+
     let db;
     let profiles = [], qualifications = [], assignments = [];
     let selectedId = null, editingId = null, dialogProfileId = null;
-    let ready = false, busy = false, loading = false;
-    let canManageCatalog = false, catalogEditingId = null;
+    let ready = false, busy = false, loading = false, assignmentsLoaded = false;
+    let canManageCatalog = false, canManageAssignments = false;
+    let authenticatedId = null, authenticatedRole = "";
+    let requestId = 0, authVersion = 0, toastTimer, authReloadTimer;
 
-    let requestId = 0, toastTimer;
-
-/* fine parte 4 */
-
-    // Solo classificazioni statiche: nessun error.message nei log diagnostici.
     function diagnosticError(error) {
       if (error?.status === 429) return "Limite tentativi raggiunto";
       const known = {
@@ -607,7 +529,7 @@
       return known[error?.code] || "Errore del servizio, della sessione o della connessione";
     }
 
-    function el(tag, text, className) {
+    function el(tag,text,className) {
       const node = document.createElement(tag);
       if (text !== undefined) node.textContent = text;
       if (className) node.className = className;
@@ -618,37 +540,34 @@
       $("toast").textContent = message;
       $("toast").hidden = false;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => $("toast").hidden = true, 5000);
+      toastTimer = setTimeout(() => $("toast").hidden = true,5000);
     }
 
-    function connection(message, error = false) {
+    function connection(message,error = false) {
       $("connection").textContent = message;
-      $("connection").classList.toggle("error", error);
+      $("connection").classList.toggle("error",error);
     }
 
-    // Il messaggio applicativo resta nella UI, non viene copiato nel registro.
     function errorText(error) {
-      return error && error.message ? error.message : "Errore imprevisto.";
+      return error?.message || "Errore imprevisto.";
     }
 
     function profileName(profile) {
-      return [profile.first_name, profile.last_name].filter(Boolean).join(" ") || "Utente senza nome";
+      return [profile.first_name,profile.last_name].filter(Boolean).join(" ") || "Utente senza nome";
     }
 
-    function datePart(value) {
-      return value ? String(value).slice(0, 10) : "";
-    }
+    function datePart(value) { return value ? String(value).slice(0,10) : ""; }
 
     function validDate(value) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-      const date = new Date(value + "T00:00:00Z");
+      const date = new Date(value+"T00:00:00Z");
       return !isNaN(date) && date.toISOString().slice(0,10) === value;
     }
 
     function formatDate(value) {
       const date = datePart(value);
       return date && validDate(date)
-        ? new Intl.DateTimeFormat("it-IT").format(new Date(date + "T12:00:00"))
+        ? new Intl.DateTimeFormat("it-IT").format(new Date(date+"T12:00:00"))
         : "Non indicata";
     }
 
@@ -656,24 +575,93 @@
       const date = datePart(assignment.expires_at);
       if (!validDate(date)) return null;
       const now = new Date();
-      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-      return (Date.parse(date + "T00:00:00Z") - today) / 86400000;
+      return (Date.parse(date+"T00:00:00Z") -
+        Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())) / 86400000;
     }
 
-    async function readAll(table, columns, configure = query => query) {
-      const finish = D.start("lettura", `Avvio lettura paginata: ${table}`);
+    function resetPermissions() {
+      authenticatedId = null;
+      authenticatedRole = "";
+      canManageAssignments = false;
+      canManageCatalog = false;
+    }
+
+    function applyPermissions(userId,profile) {
+      authenticatedId = userId;
+      authenticatedRole = String(profile?.role || "").trim().toLowerCase();
+      const allowed = !!profile &&
+        profile.id === userId &&
+        profile.active !== false &&
+        ["admin","coordinator"].includes(authenticatedRole);
+      canManageAssignments = allowed;
+      canManageCatalog = allowed;
+    }
+
+    function accessMessage() {
+      if (!ready) return "Gestione non disponibile: verifica la sessione e aggiorna i dati.";
+      if (canManageAssignments) {
+        return `Accesso ${roleLabels[authenticatedRole].toLowerCase()}: puoi gestire le assegnazioni. Le operazioni restano soggette alle autorizzazioni Supabase RLS.`;
+      }
+      if (authenticatedRole === "volunteer") {
+        return "Accesso volontario: le assegnazioni sono in sola consultazione.";
+      }
+      return "Sola consultazione: il profilo non è autorizzato alla gestione delle assegnazioni.";
+    }
+
+    function syncControls() {
+      const locked = !ready || busy || loading || !assignmentsLoaded;
+      $("reload").disabled = !db || busy;
+      $("search").disabled = !ready || busy;
+      $("openCatalog").disabled = !ready || busy;
+      $("statusFilter").disabled = !ready || busy;
+      $("addQualification").hidden = !canManageAssignments;
+      $("addQualification").disabled = locked || !canManageAssignments ||
+        !selectedId || !qualifications.some(q => q.active === true);
+
+      $("saveQualification").hidden = !canManageAssignments;
+      $("saveQualification").disabled = locked || !canManageAssignments;
+      $("deleteQualification").hidden = !canManageAssignments || !editingId;
+      $("deleteQualification").disabled = locked || !canManageAssignments || !editingId;
+
+      ["qualification","validFrom","expiresAt","qualificationStatus","note"].forEach(id => {
+        $(id).disabled = locked || !canManageAssignments;
+      });
+      $("closeDialog").disabled = busy;
+      $("cancelDialog").disabled = busy;
+      $("qualificationForm").setAttribute("aria-busy",String(busy));
+      $("assignmentAccess").textContent = accessMessage();
+      $("detailAccess").textContent = accessMessage();
+      if ($("qualificationDialog").open) {
+        $("dialogTitle").textContent = !canManageAssignments
+          ? "Consulta abilitazione"
+          : editingId ? "Modifica abilitazione" : "Assegna abilitazione";
+      }
+    }
+
+    async function readAuthenticatedProfile() {
+      const {data:auth,error:authError} = await db.auth.getUser();
+      if (authError) throw authError;
+      if (!auth.user) {
+        throw new Error("Nessuna sessione autenticata. Accedi dalla Gestione Utenti e riapri questa pagina dallo stesso sito e browser.");
+      }
+      const {data:profile,error:profileError} = await db.from("profiles")
+        .select("id,role,active").eq("id",auth.user.id).maybeSingle();
+      if (profileError) throw profileError;
+      return {userId:auth.user.id,profile};
+    }
+
+    async function readAll(table,columns,configure = query => query) {
+      const finish = D.start("lettura",`Avvio lettura paginata: ${table}`);
       const result = [];
-      let page = 0;
       try {
-        for (let start = 0; ; start += CONFIG.pageSize) {
-          page++;
+        for (let start = 0,page = 1; ; start += CONFIG.pageSize,page++) {
           D.log("INFO","lettura",`${table}: richiesta pagina ${page}`);
-          const {data, error} = await configure(db.from(table).select(columns))
-            .order("id").range(start, start + CONFIG.pageSize - 1);
+          const {data,error} = await configure(db.from(table).select(columns))
+            .order("id").range(start,start+CONFIG.pageSize-1);
           if (error) throw error;
-          result.push(...data);
-          D.log("INFO","lettura",`${table}: pagina ${page} ricevuta, ${data.length} righe`);
-          if (data.length < CONFIG.pageSize) break;
+          result.push(...(data || []));
+          D.log("INFO","lettura",`${table}: pagina ${page} ricevuta, ${(data || []).length} righe`);
+          if (!data || data.length < CONFIG.pageSize) break;
         }
         finish(`${table}: lettura completata, ${result.length} righe`);
         return result;
@@ -687,11 +675,8 @@
       const query = $("search").value.trim().toLocaleLowerCase("it");
       const visible = profiles.filter(p =>
         `${profileName(p)} ${p.id}`.toLocaleLowerCase("it").includes(query)
-      ).sort((a,b) =>
-        `${a.last_name || ""} ${a.first_name || ""}`.localeCompare(
-          `${b.last_name || ""} ${b.first_name || ""}`, "it"
-        )
-      );
+      ).sort((a,b) => `${a.last_name || ""} ${a.first_name || ""}`
+        .localeCompare(`${b.last_name || ""} ${b.first_name || ""}`,"it"));
 
       $("peopleCount").textContent = `${profiles.length} utenti`;
       $("people").replaceChildren();
@@ -700,360 +685,257 @@
         ? "Nessun utente corrisponde alla ricerca."
         : "Nessun profilo visibile. Verifica i dati e le autorizzazioni RLS.";
 
-/* fine parte 5 */
-
       visible.forEach(profile => {
-        const li = el("li");
-        const button = el("button", undefined, "person");
+        const li = el("li"), button = el("button",undefined,"person");
         button.type = "button";
-        button.disabled = busy;
-        button.setAttribute("aria-pressed", String(profile.id === selectedId));
-        const initials = (
-          (profile.first_name || "?")[0] + ((profile.last_name || "")[0] || "")
-        ).toUpperCase();
-        button.append(el("span", initials, "initials"));
+        button.disabled = busy || !ready;
+        button.setAttribute("aria-pressed",String(profile.id === selectedId));
+        const initials = ((profile.first_name || "?")[0]+((profile.last_name || "")[0] || "")).toUpperCase();
+        button.append(el("span",initials,"initials"));
         const info = el("span");
         info.append(
-          el("strong", profileName(profile)),
-          el("small", profile.active === false ? "Profilo disattivato" : profile.active === true ? "Profilo attivo" : "Stato profilo non indicato")
+          el("strong",profileName(profile)),
+          el("small",profile.active === false ? "Profilo disattivato" :
+            profile.active === true ? "Profilo attivo" : "Stato profilo non indicato")
         );
         button.append(info);
-        button.addEventListener("click", () => selectProfile(profile.id));
+        button.addEventListener("click",() => selectProfile(profile.id));
         li.append(button);
         $("people").append(li);
       });
       D.log("INFO","rendering",`Elenco utenti aggiornato: ${visible.length} visibili su ${profiles.length}`);
     }
 
+    function tableMessage(text) {
+      const row = el("tr"), cell = el("td",text);
+      cell.colSpan = 4;
+      row.append(cell);
+      $("rows").append(row);
+    }
+
     function renderDetail() {
       const profile = profiles.find(p => p.id === selectedId);
       $("noSelection").hidden = !!profile;
       $("selectedDetail").hidden = !profile;
-      if (!profile) {
-        D.log("INFO","rendering","Vista senza profilo selezionato");
-        return;
-      }
+      syncControls();
+      if (!profile) return;
 
       $("personName").textContent = profileName(profile);
-      $("personInfo").textContent = `ID: ${profile.id}${profile.phone ? " · " + profile.phone : ""}${profile.active === false ? " · Profilo disattivato" : ""}`;
-      $("addQualification").disabled = !ready || loading || busy || !qualifications.some(q => q.active === true);
+      $("personInfo").textContent = `ID: ${profile.id}${profile.phone ? " · "+profile.phone : ""}${profile.active === false ? " · Profilo disattivato" : ""}`;
       $("activeCount").textContent = assignments.filter(a => a.status === "active").length;
       $("soonCount").textContent = assignments.filter(a => {
         const days = daysToExpiry(a);
         return a.status === "active" && days !== null && days >= 0 && days <= 30;
       }).length;
       $("otherCount").textContent = assignments.filter(a => ["suspended","expired"].includes(a.status)).length;
-
       $("rows").replaceChildren();
-      if (loading) {
-        tableMessage("Caricamento delle abilitazioni…");
-        D.log("INFO","rendering","Dettaglio in attesa delle assegnazioni");
+
+      if (loading) { tableMessage("Caricamento delle abilitazioni…"); return; }
+      if (!assignmentsLoaded) {
+        tableMessage("Impossibile caricare le assegnazioni. Premi Aggiorna dati per riprovare.");
         return;
       }
+
       const visible = assignments.filter(a =>
         $("statusFilter").value === "all" || a.status === $("statusFilter").value
       ).sort((a,b) => {
         const qa = qualifications.find(q => q.id === a.qualification_id);
         const qb = qualifications.find(q => q.id === b.qualification_id);
-        return (qa?.name || "").localeCompare(qb?.name || "", "it");
+        return (qa?.name || "").localeCompare(qb?.name || "","it");
       });
-
       if (!visible.length) {
-        tableMessage(assignments.length ? "Nessuna assegnazione corrisponde al filtro." : "Nessuna abilitazione assegnata a questo utente.");
+        tableMessage(assignments.length
+          ? "Nessuna assegnazione corrisponde al filtro."
+          : "Nessuna abilitazione assegnata a questo utente.");
       }
 
       visible.forEach(assignment => {
         const qualification = qualifications.find(q => q.id === assignment.qualification_id);
-        const row = el("tr");
-        const title = el("td");
+        const row = el("tr"), title = el("td"), dates = el("td"), status = el("td"), actions = el("td");
         title.append(
-          el("strong", qualification?.name || "Qualifica non visibile"),
-          el("small", qualification?.code || assignment.qualification_id)
+          el("strong",qualification?.name || "Qualifica non visibile"),
+          el("small",qualification?.code || assignment.qualification_id)
         );
-        if (qualification?.active === false) title.append(el("small", "Qualifica disattivata nel catalogo"));
-        if (assignment.note) title.append(el("small", assignment.note));
-
-        const dates = el("td");
+        if (qualification?.active === false) title.append(el("small","Qualifica disattivata nel catalogo"));
+        if (assignment.note) title.append(el("small",assignment.note));
         dates.append(
-          el("span", "Dal: " + formatDate(assignment.valid_from)),
-          el("small", assignment.expires_at ? "Scade: " + formatDate(assignment.expires_at) : "Nessuna scadenza indicata")
+          el("span","Dal: "+formatDate(assignment.valid_from)),
+          el("small",assignment.expires_at ? "Scade: "+formatDate(assignment.expires_at) : "Nessuna scadenza indicata")
         );
-
-        const status = el("td");
-        status.append(el("span", stateLabels[assignment.status] || assignment.status, "badge " + assignment.status));
+        const badgeClass = Object.hasOwn(stateLabels,assignment.status) ? assignment.status : "suspended";
+        status.append(el("span",stateLabels[assignment.status] || assignment.status,"badge "+badgeClass));
         const days = daysToExpiry(assignment);
         if (assignment.status === "active" && days !== null) {
-          if (days < 0) status.append(el("small", "Data di scadenza superata"));
-          else if (days <= 30) status.append(el("span", "Scadenza entro 30 gg", "badge soon"));
+          if (days < 0) status.append(el("small","Data di scadenza superata"));
+          else if (days <= 30) status.append(el("span","Scadenza entro 30 gg","badge soon"));
         }
         if (assignment.status === "active" && datePart(assignment.valid_from)) {
           const now = new Date();
           const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
-          if (datePart(assignment.valid_from) > today) status.append(el("small", "Validità non ancora iniziata"));
+          if (datePart(assignment.valid_from) > today) status.append(el("small","Validità non ancora iniziata"));
         }
-
-        const actions = el("td");
-        const edit = el("button", "Modifica", "edit");
+        const edit = el("button",canManageAssignments ? "Modifica" : "Visualizza","edit");
         edit.type = "button";
         edit.disabled = busy || !ready;
-        edit.setAttribute("aria-label", `Modifica ${qualification?.name || "assegnazione"}`);
-        edit.addEventListener("click", () => openDialog(assignment));
+        edit.setAttribute("aria-label",`${canManageAssignments ? "Modifica" : "Visualizza"} ${qualification?.name || "assegnazione"}`);
+        edit.addEventListener("click",() => openDialog(assignment));
         actions.append(edit);
-        row.append(title, dates, status, actions);
+        row.append(title,dates,status,actions);
         $("rows").append(row);
       });
       D.log("INFO","rendering",`Tabella aggiornata: ${visible.length} assegnazioni visibili su ${assignments.length}`);
     }
 
-    function tableMessage(text) {
-      const row = el("tr"), cell = el("td", text);
-      cell.colSpan = 4;
-      row.append(cell);
-      $("rows").append(row);
-    }
-
     async function selectProfile(id) {
-      if (!ready || busy) {
-        D.log("AVVISO","selezione","Selezione bloccata: dati non pronti o operazione in corso");
-        return;
-      }
+      if (!ready || busy || !profiles.some(p => p.id === id)) return;
       const finish = D.start("assegnazioni","Selezione profilo e caricamento assegnazioni");
       selectedId = id;
       assignments = [];
+      assignmentsLoaded = false;
       loading = true;
       const token = ++requestId;
-      renderPeople();
-      renderDetail();
+      renderPeople(); renderDetail();
 
       try {
         const records = await readAll(
           "volunteer_qualifications",
           "id,volunteer_id,qualification_id,status,valid_from,expires_at,note,created_at,updated_at",
-          query => query.eq("volunteer_id", id)
+          query => query.eq("volunteer_id",id)
         );
-        if (token !== requestId) {
+        if (token !== requestId || !ready) {
           finish("Risposta superata da una richiesta successiva","AVVISO");
           return;
         }
         assignments = records;
+        assignmentsLoaded = true;
         loading = false;
         renderDetail();
         finish(`Assegnazioni caricate: ${records.length}`);
       } catch (error) {
         if (token !== requestId) {
-          finish("Errore di una richiesta superata; vista non modificata","AVVISO");
-          return;
+          finish("Errore di una richiesta superata","AVVISO"); return;
         }
         finish(diagnosticError(error),"ERRORE");
         loading = false;
+        assignmentsLoaded = false;
         renderDetail();
-        $("addQualification").disabled = true;
-        $("rows").replaceChildren();
-        tableMessage("Impossibile caricare le assegnazioni. Premi Aggiorna dati per riprovare.");
-        connection("Errore lettura abilitazioni: " + errorText(error), true);
+        connection("Errore lettura abilitazioni: "+errorText(error),true);
       }
     }
 
-/* fine parte 6 */
-
     async function loadData() {
-      if (!db || busy) {
-        D.log("AVVISO","caricamento","Caricamento bloccato: client non pronto o operazione in corso");
-        return;
-      }
-      const finish = D.start("caricamento","Verifica sessione e aggiornamento dati");
+      if (!db || busy) return;
+      const finish = D.start("caricamento","Verifica utente, ruolo e aggiornamento dati");
       const token = ++requestId;
-      ready = false;
-      $("reload").disabled = true;
-      $("search").disabled = true;
-      $("addQualification").disabled = true;
-      connection("Verifica della sessione e caricamento dati…");
+      ready = false; loading = true; assignmentsLoaded = false;
+      resetPermissions();
+      if ($("qualificationDialog").open) $("qualificationDialog").close();
+      if ($("catalogDialog").open) $("catalogDialog").close();
+      syncControls(); renderPeople(); renderDetail();
+      connection("Verifica della sessione, del ruolo e caricamento dati…");
 
       try {
-        D.log("INFO","sessione","Lettura della sessione locale per caricare i dati");
-        const {data: auth, error: authError} = await db.auth.getSession();
-        if (authError) throw authError;
-        if (!auth.session) {
-          D.log("AVVISO","sessione","Nessuna sessione autenticata presente");
-          throw new Error("Nessuna sessione autenticata. Accedi dalla Gestione Utenti, poi apri questa pagina dallo stesso sito e browser.");
-        }
-        D.log("INFO","sessione","Sessione locale presente");
-        D.log("INFO","caricamento","Avvio letture parallele di profiles e qualifications");
-
-        const [people, catalog] = await Promise.all([
-          readAll("profiles", "id,first_name,last_name,phone,role,active,created_at"),
-          readAll("qualifications", "id,code,name,description,active,created_at")
+        const {userId,profile} = await readAuthenticatedProfile();
+        const [people,catalog] = await Promise.all([
+          readAll("profiles","id,first_name,last_name,phone,role,active,created_at"),
+          readAll("qualifications","id,code,name,description,active,created_at")
         ]);
         if (token !== requestId) {
-          finish("Risposta superata da una richiesta successiva","AVVISO");
-          return;
+          finish("Risposta superata da una richiesta successiva","AVVISO"); return;
         }
+
         profiles = people;
         qualifications = catalog;
-
-        const ownProfile = profiles.find(p => p.id === auth.session.user.id);
-        const ownRole = String(ownProfile?.role || "").trim().toLowerCase();
-        canManageCatalog =
-          ownProfile?.active !== false &&
-          ["admin", "coordinator"].includes(ownRole);
-
-        $("openCatalog").disabled = false;
-        ready = true;
-        $("search").disabled = false;
-        connection(`Connesso a Supabase · ${profiles.length} utenti visibili · ${qualifications.filter(q => q.active === true).length} qualifiche attive. Le operazioni rispettano le autorizzazioni della sessione.`);
+        applyPermissions(userId,profile);
+        ready = true; loading = false;
+        connection(`Connesso a Supabase · ${profiles.length} utenti visibili · ${qualifications.filter(q => q.active === true).length} qualifiche attive · ${roleLabels[authenticatedRole] || "Ruolo non riconosciuto"} · ${canManageAssignments ? "Gestione assegnazioni" : "Sola consultazione"}.`);
         renderPeople();
+
         if (profiles.some(p => p.id === selectedId)) await selectProfile(selectedId);
         else {
-          selectedId = null;
-          assignments = [];
+          selectedId = null; assignments = [];
           renderDetail();
         }
-        finish(`Dati di base caricati: ${profiles.length} profili, ${qualifications.length} qualifiche`);
+        finish(`Dati caricati: ${profiles.length} profili, ${qualifications.length} qualifiche`);
       } catch (error) {
         if (token !== requestId) {
-          finish("Errore di una richiesta superata; vista non modificata","AVVISO");
-          return;
+          finish("Errore di una richiesta superata","AVVISO"); return;
         }
         finish(diagnosticError(error),"ERRORE");
-        profiles = [];
-        qualifications = [];
-        assignments = [];
-        selectedId = null;
-
-		canManageCatalog = false;
-        $("openCatalog").disabled = true;
-
-        renderPeople();
-        renderDetail();
-        connection(errorText(error), true);
+        ready = false; loading = false; assignmentsLoaded = false;
+        resetPermissions();
+        profiles = []; qualifications = []; assignments = []; selectedId = null;
+        renderPeople(); renderDetail();
+        connection(errorText(error),true);
       } finally {
-        $("reload").disabled = false;
+        syncControls();
       }
     }
 
     function renderCatalog() {
       const query = $("catalogSearch").value.trim().toLocaleLowerCase("it");
       const filter = $("catalogFilter").value;
-
       $("catalogAccess").textContent = canManageCatalog
         ? "Accesso: gestione prevista per il tuo ruolo. In questa fase il catalogo è in sola consultazione."
         : "Accesso in sola consultazione.";
-
-      // Creazione e modifiche saranno aggiunte solo dopo la verifica delle policy RLS.
       $("newCatalogEntry").hidden = true;
       $("catalogForm").hidden = true;
 
-      const visible = qualifications
-        .filter(q => {
-          const text = `${q.code || ""} ${q.name || ""} ${q.description || ""}`
-            .toLocaleLowerCase("it");
-          return text.includes(query);
-        })
-        .filter(q => {
-          if (filter === "active") return q.active === true;
-          if (filter === "inactive") return q.active !== true;
-          return true;
-        })
-        .sort((a, b) => (a.name || "").localeCompare(b.name || "", "it"));
+      const visible = qualifications.filter(q =>
+        `${q.code || ""} ${q.name || ""} ${q.description || ""}`.toLocaleLowerCase("it").includes(query)
+      ).filter(q => filter === "active" ? q.active === true :
+        filter === "inactive" ? q.active !== true : true)
+        .sort((a,b) => (a.name || "").localeCompare(b.name || "","it"));
 
-      const tbody = $("catalogRows");
-      tbody.replaceChildren();
-
+      $("catalogRows").replaceChildren();
       if (!visible.length) {
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
-        cell.colSpan = 4;
-        cell.textContent = qualifications.length
+        const row = el("tr"), cell = el("td",qualifications.length
           ? "Nessuna qualifica corrisponde alla ricerca o al filtro."
-          : "Il catalogo non contiene qualifiche visibili.";
-        row.append(cell);
-        tbody.append(row);
+          : "Il catalogo non contiene qualifiche visibili.");
+        cell.colSpan = 4; row.append(cell); $("catalogRows").append(row);
         return;
       }
-
-      for (const q of visible) {
-        const row = document.createElement("tr");
-        const code = document.createElement("td");
-        const name = document.createElement("td");
-        const status = document.createElement("td");
-        const actions = document.createElement("td");
-
-        code.textContent = q.code || "—";
-
-        const title = document.createElement("strong");
-        title.textContent = q.name || "Senza nome";
-        name.append(title);
-
-        if (q.description) {
-          const description = document.createElement("small");
-          description.textContent = q.description;
-          name.append(description);
-        }
-
-        const badge = document.createElement("span");
-        badge.className = q.active === true ? "badge active" : "badge suspended";
-        badge.textContent = q.active === true ? "Attiva" : "Disattivata";
-        status.append(badge);
-
-        actions.textContent = "Sola consultazione";
-        row.append(code, name, status, actions);
-        tbody.append(row);
-      }
+      visible.forEach(q => {
+        const row = el("tr"), name = el("td"), status = el("td");
+        name.append(el("strong",q.name || "Senza nome"));
+        if (q.description) name.append(el("small",q.description));
+        status.append(el("span",q.active === true ? "Attiva" : "Disattivata",
+          q.active === true ? "badge active" : "badge suspended"));
+        row.append(el("td",q.code || "—"),name,status,el("td","Sola consultazione"));
+        $("catalogRows").append(row);
+      });
     }
 
-    $("openCatalog").addEventListener("click", () => {
-      if (!ready || busy) return;
-      renderCatalog();
-      $("catalogDialog").showModal();
-    });
-
-    $("closeCatalog").addEventListener("click", () => {
-      $("catalogDialog").close();
-    });
-
-    $("catalogDialog").addEventListener("cancel", event => {
-      if (busy) event.preventDefault();
-    });
-
-    $("catalogSearch").addEventListener("input", renderCatalog);
-    $("catalogFilter").addEventListener("change", renderCatalog);
-
-
     function openDialog(assignment = null) {
-      if (!ready || loading || busy) {
-        D.log("AVVISO","modulo","Apertura bloccata: dati non pronti o operazione in corso");
-        return;
-      }
+      if (!ready || loading || busy || !assignmentsLoaded) return;
       const profile = profiles.find(p => p.id === selectedId);
-      if (!profile) {
-        D.log("AVVISO","modulo","Apertura bloccata: nessun profilo selezionato");
-        return;
+      if (!profile) return;
+      if (!assignment && !canManageAssignments) {
+        notify("Il tuo ruolo consente soltanto la consultazione."); return;
       }
+      if (assignment && !assignments.some(a => a.id === assignment.id)) return;
+
       editingId = assignment?.id || null;
       dialogProfileId = profile.id;
       $("qualificationForm").reset();
       $("formError").hidden = true;
-      $("dialogTitle").textContent = assignment ? "Modifica abilitazione" : "Assegna abilitazione";
-      $("dialogPerson").textContent = "Utente: " + profileName(profile);
-      $("deleteQualification").hidden = !assignment;
-      $("qualification").replaceChildren(el("option", "Seleziona una qualifica…"));
-      $("qualification").firstChild.value = "";
+      $("dialogPerson").textContent = "Utente: "+profileName(profile);
+      const placeholder = el("option","Seleziona una qualifica…");
+      placeholder.value = "";
+      $("qualification").replaceChildren(placeholder);
 
-      const available = qualifications.filter(q => q.active === true || q.id === assignment?.qualification_id)
-        .sort((a,b) => (a.name || "").localeCompare(b.name || "", "it"));
+      const available = qualifications.filter(q =>
+        q.active === true || q.id === assignment?.qualification_id
+      ).sort((a,b) => (a.name || "").localeCompare(b.name || "","it"));
 
       available.forEach(q => {
-        const option = el("option", `${q.code ? q.code + " · " : ""}${q.name}${q.active === false ? " (disattivata)" : ""}`);
-        option.value = q.id;
-        $("qualification").append(option);
+        const option = el("option",`${q.code ? q.code+" · " : ""}${q.name}${q.active === false ? " (disattivata)" : ""}`);
+        option.value = q.id; $("qualification").append(option);
       });
-
       if (assignment && !available.some(q => q.id === assignment.qualification_id)) {
-        const option = el("option", "Qualifica assegnata non visibile");
-        option.value = assignment.qualification_id;
-        $("qualification").append(option);
+        const option = el("option","Qualifica assegnata non visibile");
+        option.value = assignment.qualification_id; $("qualification").append(option);
       }
-
       if (assignment) {
         $("qualification").value = assignment.qualification_id;
         $("validFrom").value = datePart(assignment.valid_from);
@@ -1062,17 +944,16 @@
         $("note").value = assignment.note || "";
       }
       $("qualificationDialog").showModal();
-      D.log("INFO","modulo",assignment ? "Modulo modifica aperto" : "Modulo nuova assegnazione aperto");
+      syncControls();
+      D.log("INFO","modulo",assignment ? "Modulo assegnazione aperto" : "Modulo nuova assegnazione aperto");
     }
 
     function setBusy(value) {
       busy = value;
-      $("qualificationForm").setAttribute("aria-busy",String(value));
-      $("qualificationForm").querySelectorAll("button,input,select,textarea").forEach(node => node.disabled = value);
-      $("reload").disabled = value;
-      renderPeople();
-      renderDetail();
-      D.log("INFO","interfaccia",value ? "Operazione in corso: controlli bloccati" : "Operazione conclusa: controlli ripristinati");
+      renderPeople(); renderDetail(); syncControls();
+      D.log("INFO","interfaccia",value
+        ? "Operazione in corso: controlli bloccati"
+        : "Operazione conclusa: controlli ripristinati");
     }
 
     function formError(message) {
@@ -1085,36 +966,54 @@
       formError(message);
     }
 
-    async function requireSession() {
-      const finish = D.start("sessione","Controllo sessione prima della scrittura");
+    /*
+     * Verifica server dell'utente e rilettura del ruolo.
+     * RLS resta l'autorità effettiva sulle operazioni del database.
+     */
+    async function requireSession(expectedUserId,expectedVersion) {
+      const finish = D.start("sessione","Verifica utente e ruolo prima della scrittura");
       try {
-        const {data, error} = await db.auth.getSession();
-        if (error) throw error;
-        if (!data.session) {
-          finish("Sessione assente","AVVISO");
-          throw new Error("Sessione scaduta: accedi nuovamente dalla Gestione Utenti.");
+        const {userId,profile} = await readAuthenticatedProfile();
+        if (authVersion !== expectedVersion || userId !== expectedUserId || !ready) {
+          throw new Error("La sessione è cambiata. Aggiorna i dati prima di riprovare.");
         }
-        finish("Sessione locale presente");
+        applyPermissions(userId,profile);
+        syncControls();
+        if (!canManageAssignments) {
+          throw new Error("Operazione non autorizzata: serve un profilo non disattivato con ruolo admin o coordinator.");
+        }
+        finish("Utente e ruolo verificati");
       } catch (error) {
+        resetPermissions();
+        syncControls();
         finish(diagnosticError(error),"ERRORE");
         throw error;
       }
     }
 
-    $("qualificationForm").addEventListener("submit", async event => {
+    function validWriteContext() {
+      return ready && !loading && assignmentsLoaded &&
+        canManageAssignments && !!authenticatedId &&
+        !!dialogProfileId && dialogProfileId === selectedId &&
+        profiles.some(p => p.id === dialogProfileId);
+    }
+
+    $("qualificationForm").addEventListener("submit",async event => {
       event.preventDefault();
-      if (busy || !ready) {
-        D.log("AVVISO","salvataggio","Invio bloccato: dati non pronti o operazione in corso");
+      if (busy) return;
+      $("formError").hidden = true;
+      if (!validWriteContext()) {
+        formError("Salvataggio non disponibile. Verifica il ruolo, aggiorna i dati e riapri la finestra.");
         return;
       }
-      D.log("INFO","validazione","Controllo del modulo di assegnazione");
-      $("formError").hidden = true;
 
       const qualificationId = $("qualification").value;
       const validFrom = $("validFrom").value;
       const expiresAt = $("expiresAt").value;
       const status = $("qualificationStatus").value;
-      if (!qualificationId || !Object.hasOwn(stateLabels, status)) {
+      const note = $("note").value.trim();
+
+      if (!qualificationId || !Object.hasOwn(stateLabels,status)) {
         return validationError("Seleziona una qualifica e uno stato valido.","Qualifica mancante o stato non valido");
       }
       if ((validFrom && !validDate(validFrom)) || (expiresAt && !validDate(expiresAt))) {
@@ -1123,8 +1022,14 @@
       if (validFrom && expiresAt && expiresAt < validFrom) {
         return validationError("La scadenza non può precedere l’inizio della validità.","Ordine delle date non valido");
       }
+      if (note.length > 4000) {
+        return validationError("Le note non possono superare 4000 caratteri.","Note oltre il limite");
+      }
 
       const original = assignments.find(a => a.id === editingId);
+      if (editingId && !original) {
+        formError("Assegnazione non disponibile. Aggiorna i dati."); return;
+      }
       const catalogEntry = qualifications.find(q => q.id === qualificationId);
       if (qualificationId !== original?.qualification_id && catalogEntry?.active !== true) {
         return validationError("Per una nuova assegnazione scegli una qualifica attiva.","Qualifica non attiva per la nuova assegnazione");
@@ -1133,161 +1038,181 @@
         return validationError("Questa qualifica è già associata all’utente. Modifica l’assegnazione esistente.","Assegnazione duplicata rilevata");
       }
 
-/* fine parte 7 */
-
-
       const profileId = dialogProfileId;
+      const assignmentId = editingId;
+      const expectedUserId = authenticatedId;
+      const expectedVersion = authVersion;
       const payload = {
-        qualification_id: qualificationId,
-        status,
-        valid_from: validFrom || null,
-        expires_at: expiresAt || null,
-        note: $("note").value.trim() || null
+        qualification_id:qualificationId,status,
+        valid_from:validFrom || null,
+        expires_at:expiresAt || null,
+        note:note || null
       };
-      const finish = D.start("salvataggio",editingId ? "Avvio modifica assegnazione" : "Avvio nuova assegnazione");
+      const finish = D.start("salvataggio",assignmentId ? "Avvio modifica assegnazione" : "Avvio nuova assegnazione");
+      let success = false;
       setBusy(true);
+
       try {
-        await requireSession();
+        await requireSession(expectedUserId,expectedVersion);
         let query;
-        if (editingId) {
+        if (assignmentId) {
           D.log("INFO","scrittura","UPDATE su volunteer_qualifications");
           query = db.from("volunteer_qualifications")
-            .update({...payload, updated_at: new Date().toISOString()})
-            .eq("id", editingId).eq("volunteer_id", profileId);
+            .update({...payload,updated_at:new Date().toISOString()})
+            .eq("id",assignmentId).eq("volunteer_id",profileId);
         } else {
           D.log("INFO","scrittura","INSERT su volunteer_qualifications");
-          query = db.from("volunteer_qualifications").insert({...payload, volunteer_id: profileId});
+          query = db.from("volunteer_qualifications").insert({...payload,volunteer_id:profileId});
         }
-        const {data, error} = await query.select("id").single();
+        const {data,error} = await query.select("id").single();
         if (error) throw error;
-        if (!data) {
-          D.log("AVVISO","scrittura","Nessuna riga restituita dopo il salvataggio");
-          throw new Error("Nessuna assegnazione salvata. Verifica le autorizzazioni.");
-        }
+        if (!data) throw new Error("Nessuna assegnazione salvata. Verifica le autorizzazioni.");
+        success = true;
         finish("Salvataggio confermato da Supabase");
         $("qualificationDialog").close();
         notify("Abilitazione salvata su Supabase.");
       } catch (error) {
         finish(diagnosticError(error),"ERRORE");
-        formError("Salvataggio non riuscito: " + errorText(error));
-        return;
+        formError("Salvataggio non riuscito: "+errorText(error));
       } finally {
         setBusy(false);
+        if (!ready && $("qualificationDialog").open) $("qualificationDialog").close();
       }
-      D.log("INFO","salvataggio","Rilettura assegnazioni dopo il salvataggio");
-      await selectProfile(profileId);
+
+      if (success && ready && authVersion === expectedVersion && selectedId === profileId) {
+        await selectProfile(profileId);
+      }
     });
 
-    $("deleteQualification").addEventListener("click", async () => {
-      if (!editingId || busy) {
-        D.log("AVVISO","rimozione","Rimozione bloccata: assegnazione non selezionata o operazione in corso");
+    $("deleteQualification").addEventListener("click",async () => {
+      if (busy) return;
+      $("formError").hidden = true;
+      if (!validWriteContext() || !editingId ||
+          !assignments.some(a => a.id === editingId)) {
+        formError("Rimozione non disponibile. Verifica il ruolo e riapri l’assegnazione.");
         return;
       }
-      D.log("INFO","rimozione","Richiesta conferma rimozione");
       if (!confirm("Rimuovere questa assegnazione dall’utente? Il profilo e la qualifica del catalogo non saranno eliminati.")) {
         D.log("INFO","rimozione","Rimozione annullata dall’utente");
         return;
       }
+
       const profileId = dialogProfileId;
+      const assignmentId = editingId;
+      const expectedUserId = authenticatedId;
+      const expectedVersion = authVersion;
       const finish = D.start("rimozione","Avvio rimozione assegnazione");
+      let success = false;
       setBusy(true);
       try {
-        await requireSession();
+        await requireSession(expectedUserId,expectedVersion);
         D.log("INFO","scrittura","DELETE su volunteer_qualifications");
-        const {data, error} = await db.from("volunteer_qualifications")
-          .delete().eq("id", editingId).eq("volunteer_id", profileId).select("id").single();
+        const {data,error} = await db.from("volunteer_qualifications")
+          .delete().eq("id",assignmentId).eq("volunteer_id",profileId)
+          .select("id").single();
         if (error) throw error;
-        if (!data) {
-          D.log("AVVISO","scrittura","Nessuna riga restituita dopo la rimozione");
-          throw new Error("Nessuna riga rimossa. Verifica le autorizzazioni.");
-        }
+        if (!data) throw new Error("Nessuna riga rimossa. Verifica le autorizzazioni.");
+        success = true;
         finish("Rimozione confermata da Supabase");
         $("qualificationDialog").close();
         notify("Assegnazione rimossa.");
       } catch (error) {
         finish(diagnosticError(error),"ERRORE");
-        formError("Rimozione non riuscita: " + errorText(error));
-        return;
+        formError("Rimozione non riuscita: "+errorText(error));
       } finally {
         setBusy(false);
+        if (!ready && $("qualificationDialog").open) $("qualificationDialog").close();
       }
-      D.log("INFO","rimozione","Rilettura assegnazioni dopo la rimozione");
-      await selectProfile(profileId);
+      if (success && ready && authVersion === expectedVersion && selectedId === profileId) {
+        await selectProfile(profileId);
+      }
     });
 
-    $("closeDialog").addEventListener("click", () => {
+    function closeQualificationDialog() {
       if (!busy) $("qualificationDialog").close();
-    });
-    $("cancelDialog").addEventListener("click", () => {
-      if (!busy) $("qualificationDialog").close();
-    });
-    $("qualificationDialog").addEventListener("cancel", event => {
+    }
+    $("closeDialog").addEventListener("click",closeQualificationDialog);
+    $("cancelDialog").addEventListener("click",closeQualificationDialog);
+    $("qualificationDialog").addEventListener("cancel",event => {
       if (busy) {
         event.preventDefault();
         D.log("AVVISO","modulo","Chiusura impedita durante una scrittura");
       }
     });
-
-
-    $("qualificationDialog").addEventListener("close", () => {
+    $("qualificationDialog").addEventListener("close",() => {
+      editingId = null; dialogProfileId = null;
+      syncControls();
       D.log("INFO","modulo","Modulo chiuso");
     });
-    $("qualificationForm").addEventListener("invalid", () => {
+    $("qualificationForm").addEventListener("invalid",() => {
       D.log("AVVISO","validazione","Validazione HTML: campo obbligatorio o valore non valido");
     },true);
-    $("addQualification").addEventListener("click", () => openDialog());
-    $("search").addEventListener("input", () => {
-      // Il termine di ricerca non viene registrato.
-      renderPeople();
+
+    $("openCatalog").addEventListener("click",() => {
+      if (!ready || busy) return;
+      renderCatalog(); $("catalogDialog").showModal();
     });
-    $("statusFilter").addEventListener("change", () => {
-      D.log("INFO","filtri","Filtro delle assegnazioni modificato");
-      renderDetail();
+    $("closeCatalog").addEventListener("click",() => $("catalogDialog").close());
+    $("catalogSearch").addEventListener("input",renderCatalog);
+    $("catalogFilter").addEventListener("change",renderCatalog);
+    $("catalogForm").addEventListener("submit",event => {
+      event.preventDefault();
+      $("catalogStatus").textContent = "Il catalogo è in sola consultazione.";
+      $("catalogStatus").hidden = false;
     });
-    $("reload").addEventListener("click", () => {
-      D.log("INFO","interfaccia","Richiesto aggiornamento dati");
-      loadData();
-    });
+    $("cancelCatalogEdit").addEventListener("click",() => $("catalogForm").hidden = true);
+
+    $("addQualification").addEventListener("click",() => openDialog());
+    $("search").addEventListener("input",renderPeople);
+    $("statusFilter").addEventListener("change",renderDetail);
+    $("reload").addEventListener("click",() => loadData());
     document.querySelectorAll("header a").forEach(link => {
-      link.addEventListener("click", () => {
-        D.log("INFO","navigazione","Richiesta apertura di menu-principale.html");
-      });
+      link.addEventListener("click",() => D.log("INFO","navigazione","Richiesta apertura di menu-principale.html"));
     });
+
+    function clearSessionView() {
+      ++authVersion; ++requestId;
+      ready = false; loading = false; assignmentsLoaded = false;
+      resetPermissions();
+      profiles = []; qualifications = []; assignments = []; selectedId = null;
+      $("search").value = "";
+      if (!busy && $("qualificationDialog").open) $("qualificationDialog").close();
+      if ($("catalogDialog").open) $("catalogDialog").close();
+      renderPeople(); renderDetail(); syncControls();
+    }
+
+    function scheduleAuthReload() {
+      clearTimeout(authReloadTimer);
+      authReloadTimer = setTimeout(() => {
+        if (busy) { scheduleAuthReload(); return; }
+        loadData();
+      },150);
+    }
 
     const finishInitialization = D.start("inizializzazione","Preparazione del servizio di autenticazione");
     if (!window.supabase) {
       finishInitialization("Libreria Supabase non disponibile","ERRORE");
-      connection("Impossibile caricare la libreria Supabase. Verifica la connessione Internet e ricarica la pagina.", true);
+      connection("Impossibile caricare la libreria Supabase. Verifica la connessione Internet e ricarica la pagina.",true);
       $("peopleEmpty").textContent = "Connessione non disponibile.";
     } else {
       try {
-        D.log("INFO","supabase","Libreria disponibile; creazione client con configurazione Auth predefinita");
-        db = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabasePublicKey);
-        D.log("INFO","supabase","Client creato");
-        db.auth.onAuthStateChange(event => {
-          const knownEvents = [
-            "INITIAL_SESSION","SIGNED_IN","SIGNED_OUT",
-            "PASSWORD_RECOVERY","TOKEN_REFRESHED","USER_UPDATED"
-          ];
-          if (knownEvents.includes(event)) {
-            D.log("INFO","autenticazione",event);
-          }
+        db = window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabasePublicKey);
+        db.auth.onAuthStateChange((event,session) => {
+          const knownEvents = ["INITIAL_SESSION","SIGNED_IN","SIGNED_OUT","PASSWORD_RECOVERY","TOKEN_REFRESHED","USER_UPDATED"];
+          if (knownEvents.includes(event)) D.log("INFO","autenticazione",event);
+
           if (event === "SIGNED_OUT") {
-            ++requestId;
-            ready = false;
-            profiles = [];
-            qualifications = [];
-            assignments = [];
-            selectedId = null;
-            $("search").disabled = true;
-            if (!busy) $("qualificationDialog").close();
-            renderPeople();
-            renderDetail();
-            connection("Sessione terminata. Accedi nuovamente dalla Gestione Utenti e aggiorna questa pagina.", true);
-            D.log("AVVISO","sessione","Sessione terminata: dati visualizzati rimossi");
+            clearTimeout(authReloadTimer);
+            clearSessionView();
+            connection("Sessione terminata. Accedi nuovamente dalla Gestione Utenti e aggiorna questa pagina.",true);
+          } else if (event === "USER_UPDATED" ||
+              (event === "SIGNED_IN" && session?.user.id !== authenticatedId)) {
+            clearSessionView();
+            connection("Sessione aggiornata. Verifica del ruolo e ricaricamento dati…");
+            // Nessuna richiesta Auth direttamente dentro il callback.
+            scheduleAuthReload();
           }
         });
-        D.log("INFO","autenticazione","Ascolto degli eventi attivato");
         finishInitialization("Inizializzazione completata");
         loadData();
       } catch (error) {
@@ -1299,4 +1224,3 @@
   </script>
 </body>
 </html>
-/* fine parte 8 */
