@@ -93,7 +93,6 @@
     .menu li:nth-child(3) { animation-delay: .14s; }
     .menu li:nth-child(4) { animation-delay: .21s; }
     .menu li:nth-child(5) { animation-delay: .28s; }
-    .menu li:nth-child(6) { animation-delay: .35s; }
     @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
     /* Diagnostica: visibile solo se abilitata dalle preferenze di index.html. */
@@ -169,27 +168,31 @@
   <!--
     FILE: menu-principale.html
 
-    Diagnostica integrata con la versione aggiornata di index.html.
-    Attivazione da index.html:
-    “Registra menu-principale.html · menu principale”.
+    Modifica del menu:
+    1. Gestione servizi (app.html)
+    2. Gestione utenti
+    3. Abilitazioni
+    4. Documenti
+    5. Mezzi e attrezzature
 
+    Rimossa esclusivamente la scheda Anagrafica volontari.
+    L'ordine è definito nell'HTML e vale anche su telefono e per la
+    navigazione da tastiera. Collegamenti e autenticazione invariati.
+
+    Diagnostica integrata con index.html.
     Preferenze: presenza:diagnostics:v1, proprietà menu.
     Registro condiviso: presenza:diagnostics:logs:v1.
-    Il registro resta nella scheda del browser e contiene massimo 300 messaggi.
-    Nessun log viene inviato a un server.
+    Massimo 300 messaggi nella scheda del browser; nessun invio al server.
     Non vengono registrati email, password, token o oggetti Supabase.
 
-    Layout, collegamenti e comportamento di autenticazione mantenuti.
-    La lettura getSession() controlla la presenza locale della sessione:
+    getSession() controlla la presenza locale della sessione:
     non sostituisce la verifica server dell'utente o le autorizzazioni RLS.
-
     URL, chiave pubblica e auth.storageKey devono corrispondere a index.html.
     Non inserire mai service_role o altre chiavi segrete nel browser.
 
     Il logoff usa scope: "local": termina la sessione corrente, non tutte
-    le sessioni dell'utente su altri dispositivi. I token di accesso già
-    emessi restano validi fino alla loro scadenza.
-    Le autorizzazioni delle sezioni devono essere applicate lato server.
+    le sessioni su altri dispositivi. I token di accesso già emessi restano
+    validi fino alla scadenza. Ogni sezione deve applicare i permessi server.
   -->
   <header>
     <div class="header-inner">
@@ -247,9 +250,20 @@
     <nav aria-labelledby="sections-title">
       <div class="section-head">
         <h2 id="sections-title">Le sezioni del progetto</h2>
-        <span>03 collegate · 03 da sviluppare</span>
+        <span>03 collegate · 02 da sviluppare</span>
       </div>
       <ul class="menu">
+        <li class="reveal">
+          <a class="module" href="app.html">
+            <div class="module-top">
+              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="22" rx="2"/><path d="M10 3v8M22 3v8M4 15h24m-18 6h4m4 0h4"/></svg>
+              <span class="status">DISPONIBILE</span>
+            </div>
+            <h3>Gestione servizi</h3>
+            <p>Calendario delle attività e organizzazione dei turni e delle presenze.</p>
+            <div class="module-bottom"><span>Apri la sezione</span><span class="arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+        </li>
         <li class="reveal">
           <a class="module" href="gestione-utenti.html">
             <div class="module-top">
@@ -260,18 +274,6 @@
             <p>Creazione e manutenzione dei profili, ruoli e stato degli utenti.</p>
             <div class="module-bottom"><span>Apri la sezione</span><span class="arrow" aria-hidden="true">&rarr;</span></div>
           </a>
-        </li>
-        <li class="reveal">
-          <article class="module">
-            <div class="module-top">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="5"/><path d="M6 28v-3a10 10 0 0 1 20 0v3M12 22h8"/></svg>
-              <span class="status">DA SVILUPPARE</span>
-            </div>
-            <h3 id="volontari-title">Anagrafica volontari</h3>
-            <p>Dati personali, recapiti e informazioni dei volontari.</p>
-            <div class="module-bottom"><span>Sezione non ancora disponibile</span></div>
-            <button class="unavailable-trigger" type="button" data-section="Anagrafica volontari" aria-labelledby="volontari-title" aria-describedby="unavailable-description"></button>
-          </article>
         </li>
         <li class="reveal">
           <a class="module" href="abilitazioni.html">
@@ -285,15 +287,16 @@
           </a>
         </li>
         <li class="reveal">
-          <a class="module" href="app.html">
+          <article class="module">
             <div class="module-top">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="22" rx="2"/><path d="M10 3v8M22 3v8M4 15h24m-18 6h4m4 0h4"/></svg>
-              <span class="status">DISPONIBILE</span>
+              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l6 6v20H8ZM19 3v7h6M12 16h9M12 21h9M12 26h5"/></svg>
+              <span class="status">DA SVILUPPARE</span>
             </div>
-            <h3>Servizi e turni</h3>
-            <p>Calendario delle attività e organizzazione delle presenze.</p>
-            <div class="module-bottom"><span>Apri la sezione</span><span class="arrow" aria-hidden="true">&rarr;</span></div>
-          </a>
+            <h3 id="documenti-title">Documenti</h3>
+            <p>Procedure, modulistica e documentazione condivisa.</p>
+            <div class="module-bottom"><span>Sezione non ancora disponibile</span></div>
+            <button class="unavailable-trigger" type="button" data-section="Documenti" aria-labelledby="documenti-title" aria-describedby="unavailable-description"></button>
+          </article>
         </li>
         <li class="reveal">
           <article class="module">
@@ -305,18 +308,6 @@
             <p>Inventario delle risorse e monitoraggio delle disponibilità.</p>
             <div class="module-bottom"><span>Sezione non ancora disponibile</span></div>
             <button class="unavailable-trigger" type="button" data-section="Mezzi e attrezzature" aria-labelledby="mezzi-title" aria-describedby="unavailable-description"></button>
-          </article>
-        </li>
-        <li class="reveal">
-          <article class="module">
-            <div class="module-top">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l6 6v20H8ZM19 3v7h6M12 16h9M12 21h9M12 26h5"/></svg>
-              <span class="status">DA SVILUPPARE</span>
-            </div>
-            <h3 id="documenti-title">Documenti</h3>
-            <p>Procedure, modulistica e documentazione condivisa.</p>
-            <div class="module-bottom"><span>Sezione non ancora disponibile</span></div>
-            <button class="unavailable-trigger" type="button" data-section="Documenti" aria-labelledby="documenti-title" aria-describedby="unavailable-description"></button>
           </article>
         </li>
       </ul>
@@ -338,9 +329,10 @@
         <div id="details" hidden>
           <p><strong>Collegamenti e accesso</strong></p>
           <ul>
+            <li>Gestione servizi apre <code>app.html</code>.</li>
             <li>Gestione utenti apre <code>gestione-utenti.html</code>.</li>
             <li>Abilitazioni apre <code>abilitazioni.html</code>.</li>
-            <li>Servizi e turni apre <code>app.html</code>.</li>
+            <li>Documenti e Mezzi e attrezzature non sono ancora collegati a un file.</li>
             <li>I file devono trovarsi nella stessa cartella di questo menu.</li>
             <li>Il pulsante Esci termina la sessione corrente con Supabase Auth e apre <code>index.html</code>. Non richiede la Edge Function di creazione utenti.</li>
             <li>La creazione di nuovi utenti richiede invece la funzione backend configurata per Gestione utenti.</li>
@@ -379,12 +371,7 @@
     <pre id="debugOutput" class="debug-output" tabindex="0" aria-label="Registro diagnostico"></pre>
   </section>
 
-  <!--
-    Il diagnostico viene inizializzato PRIMA del caricamento di Supabase,
-    per registrare anche l'avvio e un eventuale errore della libreria.
-    Un oggetto window non passa da una pagina all'altra: qui viene definita
-    la stessa API di index.html, usando le medesime preferenze e il registro.
-  -->
+  <!-- Diagnostica inizializzata prima del caricamento di Supabase. -->
   <script>
     window.PresenzaDebug = (() => {
       'use strict';
@@ -565,7 +552,6 @@
         }
       });
 
-      // Recupera registro e preferenze anche dopo un ripristino dalla cache.
       window.addEventListener('pageshow', event => {
         if (event.persisted) {
           readPreferences();
@@ -729,7 +715,6 @@
           'Non considerare terminata la sessione finché l’uscita non riesce.',
           true
         );
-        // Messaggio generico anche in Console, senza esporre l'oggetto di errore.
         console.error('Logoff Supabase non riuscito. Verifica la connessione e riprova.');
       } finally {
         if (!redirecting) {
