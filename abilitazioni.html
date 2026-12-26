@@ -1294,5 +1294,400 @@ Dopo aver salvato, ricarica la pagina:
 - “Modifica” interviene sull’assegnazione della singola riga.
 -->
 
+<!--
+MANUTENZIONE DEL CATALOGO ABILITAZIONI
+
+Inserisci questo blocco dopo gli script già presenti, prima di </body>.
+Mantieni anche la modifica che sposta “Aggiungi abilitazione”.
+
+Funzioni introdotte:
+• admin e coordinator: creazione, modifica e attivazione/disattivazione;
+• volunteer e altri ruoli: sola consultazione;
+• “OPERATORE P.C.”: descrizione modificabile, ma nome, codice e
+  disponibilità protetti nell’interfaccia;
+• nessuna cancellazione fisica: le assegnazioni esistenti restano intatte.
+
+IMPORTANTE
+Questi controlli non sostituiscono le policy RLS.
+Le policy di qualifications devono consentire INSERT e UPDATE soltanto
+ad admin/coordinator autorizzati. Non disattivare RLS.
+La protezione di “OPERATORE P.C.” deve essere applicata anche sul database
+se deve valere per tutti i client.
+
+Questo blocco non modifica le assegnazioni dei volontari.
+-->
+
+<style>
+  #catalogDialog {
+    width: min(920px, calc(100% - 28px));
+  }
+
+  #catalogDialog .filters > div {
+    flex: 1 1 190px;
+  }
+
+  #catalogDialog .catalog-form {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 2px solid var(--green);
+  }
+
+  #catalogFormTitle {
+    margin-bottom: 14px;
+  }
+
+  #catalogRows .catalog-edit {
+    white-space: nowrap;
+  }
+
+  #catalogDialog[aria-busy="true"] {
+    cursor: progress;
+  }
+</style>
+
+<script>
+(() => {
+  "use strict";
+
+  let catalogEditingId = null;
+  let catalogSaving = false;
+
+  const originalRenderCatalog = renderCatalog;
+  const originalSyncControls = syncControls;
+
+  function isProtectedQualification(entry) {
+    return String(entry?.name || "")
+      .trim()
+      .toLocaleUpperCase("it")
+      .replace(/\s+/g, " ") === "OPERATORE P.C.";
+  }
+
+  function catalogCanWrite() {
+    return ready && canManageCatalog && canManageAssignments &&
+      !!authenticatedId && !busy && !catalogSaving;
+  }
+
+  function catalogMessage(message, error = false) {
+    const node = $("catalogStatus");
+    node.textContent = message;
+    node.hidden = !message;
+    node.setAttribute("role", error ? "alert" : "status");
+    node.classList.toggle("form-error", error);
+    node.classList.toggle("hint", !error);
+  }
+
+  function closeCatalogEditor() {
+    catalogEditingId = null;
+    $("catalogForm").reset();
+    $("catalogForm").hidden = true;
+    $("catalogError").hidden = true;
+  }
+
+  function syncCatalogControls() {
+    const allowed = ready && canManageCatalog;
+    const locked = !allowed || busy || catalogSaving;
+    const entry = qualifications.find(q => q.id === catalogEditingId);
+    const protectedEntry = isProtectedQualification(entry);
+
+    $("newCatalogEntry").hidden = !allowed;
+    $("newCatalogEntry").disabled = locked;
+
+    $("catalogAccess").textContent = allowed
+      ? "Accesso amministratore/coordinatore: puoi creare, modificare e disattivare le abilitazioni. Le autorizzazioni sono verificate anche prima del salvataggio."
+      : "Accesso in sola consultazione.";
+
+    $("catalogForm").querySelectorAll("input, textarea, select, button")
+      .forEach(node => { node.disabled = locked; });
+
+    $("catalogCode").disabled = locked || protectedEntry;
+    $("catalogName").disabled = locked || protectedEntry;
+    $("catalogActive").disabled = locked || protectedEntry;
+    $("protectedHint").hidden = !protectedEntry;
+
+    $("catalogRows").querySelectorAll(".catalog-edit")
+      .forEach(button => {
+        button.hidden = !allowed;
+        button.disabled = locked;
+      });
+
+    $("closeCatalog").disabled = catalogSaving;
+    $("closeCatalogBottom").disabled = catalogSaving;
+    $("catalogSearch").disabled = catalogSaving;
+    $("catalogFilter").disabled = catalogSaving;
+    $("catalogDialog").setAttribute("aria-busy", String(catalogSaving));
+
+    if (!allowed && !catalogSaving) closeCatalogEditor();
+  }
+
+  syncControls = function () {
+    originalSyncControls();
+    syncCatalogControls();
+  };
+
+  renderCatalog = function () {
+    // La funzione originale nasconde il modulo: preserviamo lo stato.
+    const editorWasOpen = !$("catalogForm").hidden;
+    originalRenderCatalog();
+
+    if (editorWasOpen && ready && canManageCatalog) {
+      $("catalogForm").hidden = false;
+    }
+
+    const query = $("catalogSearch").value.trim().toLocaleLowerCase("it");
+    const filter = $("catalogFilter").value;
+
+    const visible = qualifications
+      .filter(q =>
+        `${q.code || ""} ${q.name || ""} ${q.description || ""}`
+          .toLocaleLowerCase("it").includes(query)
+      )
+      .filter(q =>
+        filter === "active" ? q.active === true :
+        filter === "inactive" ? q.active !== true : true
+      )
+      .sort((a, b) => (a.name || "").localeCompare(b.name || "", "it"));
+
+    if (ready && canManageCatalog) {
+      const rows = $("catalogRows").querySelectorAll("tr");
+
+      visible.forEach((entry, index) => {
+        const cell = rows[index]?.lastElementChild;
+        if (!cell) return;
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "edit catalog-edit";
+        button.textContent = "Modifica";
+        button.setAttribute(
+          "aria-label",
+          `Modifica abilitazione ${entry.name || entry.code || ""}`
+        );
+        button.addEventListener("click", () => openCatalogEditor(entry.id));
+
+        cell.replaceChildren(button);
+      });
+    }
+
+    syncCatalogControls();
+  };
+
+  function openCatalogEditor(id = null) {
+    if (!catalogCanWrite()) return;
+
+    const entry = id ? qualifications.find(q => q.id === id) : null;
+    if (id && !entry) {
+      catalogMessage("Abilitazione non disponibile. Aggiorna i dati.", true);
+      return;
+    }
+
+    catalogEditingId = entry?.id || null;
+    $("catalogForm").reset();
+    $("catalogError").hidden = true;
+    catalogMessage("");
+
+    $("catalogFormTitle").textContent = entry
+      ? "Modifica abilitazione"
+      : "Nuova abilitazione";
+
+    $("catalogCode").value = entry?.code || "";
+    $("catalogName").value = entry?.name || "";
+    $("catalogDescription").value = entry?.description || "";
+    $("catalogActive").value = entry
+      ? String(entry.active === true)
+      : "true";
+
+    $("catalogForm").hidden = false;
+    syncCatalogControls();
+
+    const focusTarget = isProtectedQualification(entry)
+      ? $("catalogDescription")
+      : $("catalogCode");
+
+    focusTarget.focus();
+  }
+
+  $("newCatalogEntry").addEventListener("click", () => openCatalogEditor());
+
+  $("cancelCatalogEdit").addEventListener("click", () => {
+    if (!catalogSaving) closeCatalogEditor();
+  });
+
+  $("catalogDialog").addEventListener("close", () => {
+    closeCatalogEditor();
+    catalogMessage("");
+  });
+
+  $("catalogDialog").addEventListener("cancel", event => {
+    if (catalogSaving) event.preventDefault();
+  });
+
+  /*
+   * Capture impedisce al precedente gestore di sola consultazione
+   * di eseguire il proprio messaggio al submit.
+   */
+  $("catalogForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    if (!catalogCanWrite()) {
+      catalogMessage("Salvataggio non disponibile per questa sessione.", true);
+      return;
+    }
+
+    $("catalogError").hidden = true;
+    catalogMessage("");
+
+    const id = catalogEditingId;
+    const original = id ? qualifications.find(q => q.id === id) : null;
+
+    if (id && !original) {
+      catalogMessage("Abilitazione non disponibile. Aggiorna i dati.", true);
+      return;
+    }
+
+    const protectedEntry = isProtectedQualification(original);
+    const code = protectedEntry ? original.code : $("catalogCode").value.trim();
+    const name = protectedEntry ? original.name : $("catalogName").value.trim();
+    const description = $("catalogDescription").value.trim() || null;
+    const active = protectedEntry
+      ? original.active
+      : $("catalogActive").value === "true";
+
+    if (!code || !name) {
+      $("catalogError").textContent = "Inserisci codice e nome.";
+      $("catalogError").hidden = false;
+      return;
+    }
+
+    const normalize = value => String(value || "").trim().toLocaleLowerCase("it");
+    if (qualifications.some(q => q.id !== id && normalize(q.code) === normalize(code))) {
+      $("catalogError").textContent =
+        "Questo codice è già presente nel catalogo. Scegli un codice diverso.";
+      $("catalogError").hidden = false;
+      return;
+    }
+
+    if (original?.active === true && active === false &&
+        !confirm(
+          "Disattivare questa abilitazione? Non sarà disponibile per nuove assegnazioni. Le assegnazioni esistenti resteranno invariate."
+        )) return;
+
+    const expectedUserId = authenticatedId;
+    const expectedVersion = authVersion;
+    const finish = D.start("catalogo", id ? "Avvio modifica qualifica" : "Avvio creazione qualifica");
+    let saved = false;
+
+    catalogSaving = true;
+    setBusy(true);
+    syncCatalogControls();
+
+    try {
+      await requireSession(expectedUserId, expectedVersion);
+
+      if (!canManageCatalog) {
+        throw new Error("Il tuo ruolo non autorizza la manutenzione del catalogo.");
+      }
+
+      let payload = {code, name, description, active};
+
+      if (id) {
+        // Rilettura della qualifica per verificare anche la protezione corrente.
+        const {data: current, error: readError} = await db
+          .from("qualifications")
+          .select("id,code,name,description,active")
+          .eq("id", id)
+          .single();
+
+        if (readError) throw readError;
+
+        if (isProtectedQualification(current)) {
+          payload = {description};
+        }
+      }
+
+      if (authVersion !== expectedVersion || !ready ||
+          authenticatedId !== expectedUserId || !canManageCatalog) {
+        throw new Error("La sessione è cambiata. Aggiorna i dati e riprova.");
+      }
+
+      const query = id
+        ? db.from("qualifications").update(payload).eq("id", id)
+        : db.from("qualifications").insert(payload);
+
+      const {data, error} = await query
+        .select("id,code,name,description,active,created_at")
+        .single();
+
+      if (error) throw error;
+      if (!data) throw new Error("Nessuna qualifica salvata.");
+
+      saved = true;
+      finish("Salvataggio del catalogo confermato da Supabase");
+
+      if (authVersion === expectedVersion && ready) {
+        const index = qualifications.findIndex(q => q.id === data.id);
+        if (index >= 0) qualifications[index] = data;
+        else qualifications.push(data);
+        closeCatalogEditor();
+      }
+    } catch (error) {
+      finish(diagnosticError(error), "ERRORE");
+      catalogMessage(
+        "Salvataggio non riuscito: " + errorText(error) +
+        " Se Supabase segnala permessi insufficienti, verificare le policy RLS senza disattivarle.",
+        true
+      );
+    } finally {
+      catalogSaving = false;
+      setBusy(false);
+      renderCatalog();
+      syncCatalogControls();
+    }
+
+    if (saved) {
+      notify("Catalogo aggiornato su Supabase.");
+
+      if (authVersion === expectedVersion && ready) {
+        catalogMessage("Abilitazione salvata. Le assegnazioni esistenti non sono state modificate.");
+
+        try {
+          const catalog = await readAll(
+            "qualifications",
+            "id,code,name,description,active,created_at"
+          );
+
+          if (authVersion === expectedVersion && ready) {
+            qualifications = catalog;
+            renderCatalog();
+            renderDetail();
+          }
+        } catch (error) {
+          catalogMessage(
+            "Salvataggio riuscito, ma rilettura del catalogo non riuscita. Premi Aggiorna dati.",
+            true
+          );
+        }
+      }
+    }
+  }, true);
+
+  syncCatalogControls();
+})();
+</script>
+
+<!--
+COLLAUDO
+1. Admin: apri Catalogo Abilitazioni e crea una qualifica di prova.
+2. Modificala e disattivala: non deve comparire nelle nuove assegnazioni.
+3. Riattivala: deve tornare disponibile.
+4. Coordinator: verifica le stesse operazioni.
+5. Volunteer: deve vedere soltanto il catalogo, senza Nuova o Modifica.
+6. Verifica sul database che le policy impediscano scritture ai volunteer:
+   nascondere i pulsanti non costituisce una protezione di sicurezza.
+-->
+
+
+
+
 </body>
 </html>
