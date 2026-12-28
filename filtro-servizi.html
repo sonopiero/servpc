@@ -1,26 +1,30 @@
 <!DOCTYPE html>
 <!--
 FILE: filtro-servizi.html
-Sostituisce la versione precedente.
 
-Usa la stessa configurazione Supabase di app.html e la sessione autenticata
-presente sullo stesso dominio. I filtri vengono eseguiti direttamente
-su Supabase; nessun dato dimostrativo viene generato.
+Modulo in sola lettura con pulsante INDIETRO sempre visibile,
+anche quando viene aperto con ?embedded=1.
 
-Mostra e filtra tutte le colonne di services tranne id.
-id viene recuperato solo come identificativo tecnico e per ordinamento stabile.
+Se incorporato in app.html, comunica al genitore la richiesta di ritorno.
+Se il genitore non gestisce il messaggio, torna a app.html.
+Se aperto autonomamente da app.html, utilizza la cronologia del browser.
 
-ATTENZIONE: internal_note e gli altri campi interni vengono richiesti
-esplicitamente, come richiesto. Verificare che gli utenti autorizzati
-possano effettivamente leggerli secondo le regole della propria organizzazione.
-Le policy RLS rimangono attive.
+Per integrarlo nel genitore:
+window.addEventListener("message", event => {
+  if(event.origin !== location.origin) return;
+  const frame = document.querySelector('iframe');
+  if(!frame || event.source !== frame.contentWindow) return;
+  if(event.data?.type === "presenza:interrogazione:indietro") {
+    event.source.postMessage(
+      {type:"presenza:interrogazione:indietro:ack"},
+      location.origin
+    );
+    goBack();
+  }
+});
 
-Richiamo da app.html:
-<iframe src="./filtro-servizi.html?embedded=1"
-        title="Filtro completo servizi"
-        style="width:100%;height:950px;border:0"></iframe>
-
-È possibile anche aprire questo file direttamente, dopo l'accesso.
+I campi interni vengono richiesti esplicitamente.
+Verificare autorizzazioni SELECT, RLS e permessi sulle colonne.
 -->
 <html lang="it">
 <head>
@@ -38,7 +42,7 @@ Richiamo da app.html:
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
 main{max-width:1400px;margin:auto;padding:clamp(18px,4vw,48px);animation:enter .4s both}
 h1,h2{font-family:"Manrope",sans-serif}
-h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.7px;margin:12px 0}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.7px;margin:12px 0;line-height:1.15}
 h2{font-size:20px;letter-spacing:-.6px;margin:0}
 .eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
 header p,.help{color:var(--muted);font-size:13px;line-height:1.8}
@@ -52,6 +56,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .primary{background:var(--ink);color:white;border-color:var(--ink)}
 .primary:hover{background:#315755}
+.navigation{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.back-button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:15px 23px;font-size:14px;letter-spacing:.5px;border:2px solid var(--ink);box-shadow:0 4px 0 #183a3b14}
+.back-button:hover{transform:translateY(-2px)}
+.back-button span{font-size:22px;line-height:1}
+.navigation-label{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
 label{display:block;font-size:11px;font-weight:700;margin-bottom:8px}
 input,select{width:100%;padding:11px;border:1px solid #cbd5c8;border-radius:5px;background:white;color:var(--ink);font-size:13px}
 fieldset{border:0;margin:0;padding:0}
@@ -62,7 +71,7 @@ fieldset{border:0;margin:0;padding:0}
 .condition .remove{align-self:end;color:var(--accent)}
 .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0}
 .help{margin:8px 0}
-.message{padding:16px 18px;margin:18px 0;background:#e8eee3;border-left:3px solid #779378;font-size:13px;line-height:1.7}
+.message{padding:16px 18px;margin:18px 0;background:#e8eee3;border-left:3px solid #779378;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
 .message[data-state="error"]{background:#fff0e9;border-color:var(--accent);color:#873919}
 .results-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 16px}
 .count{font-size:12px;color:var(--muted)}
@@ -74,7 +83,7 @@ th,td{padding:15px;border-bottom:1px solid var(--line);vertical-align:top;min-wi
 td{max-width:340px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.65}
 tbody tr:hover{background:#f7f9f4}
 td.empty-value{color:#8c968b}
-.pagination{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin:18px 0}
+.pagination{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;margin:18px 0}
 .pagination span{font-size:12px;color:var(--muted)}
 .empty{padding:28px 0;color:var(--muted);font-size:14px;line-height:1.7}
 footer{border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-size:11px;line-height:1.8;color:var(--muted)}
@@ -86,10 +95,18 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-si
 </head>
 <body>
 <main>
+<!-- Fuori dal fieldset: INDIETRO rimane utilizzabile durante il caricamento. -->
+<nav class="navigation" aria-label="Ritorno alla schermata precedente">
+<button id="backButton" class="primary back-button" type="button">
+<span aria-hidden="true">?</span> INDIETRO
+</button>
+<div class="navigation-label">Gestione servizi / Interrogazione</div>
+</nav>
+
 <header id="header">
 <div class="eyebrow">Presenza · Consultazione operativa</div>
 <h1>Tutti i campi. Una ricerca.</h1>
-<p>Filtra i servizi direttamente su Supabase. I risultati mostrano tutti i campi, escluso l’identificativo tecnico del servizio.</p>
+<p>Filtra i servizi direttamente su Supabase. I risultati mostrano tutti i campi richiesti, escluso l’identificativo tecnico del servizio.</p>
 </header>
 
 <form id="form">
@@ -128,32 +145,22 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-si
 <button id="addCondition" type="button">+ Aggiungi condizione</button>
 </div>
 <p class="help">Scegli campo, operatore e valore. Tutte le condizioni sono combinate con AND: devono essere soddisfatte insieme. Per un intervallo, aggiungi due condizioni sullo stesso campo.</p>
-<p class="help">Lo stato deve corrispondere al valore effettivo dell’enumerazione nel database. Gli identificativi richiedono un UUID completo.</p>
+<p class="help">Lo stato deve corrispondere al valore effettivo dell’enumerazione nel database. Gli identificativi richiedono un UUID completo. Una condizione senza valore viene ignorata.</p>
 <ul id="conditions" class="conditions"></ul>
 
 <div class="quick">
-<div>
-<label for="sortField">Ordina per</label>
-<select id="sortField"></select>
-</div>
+<div><label for="sortField">Ordina per</label><select id="sortField"></select></div>
 <div>
 <label for="sortDirection">Direzione</label>
-<select id="sortDirection">
-<option value="asc">Crescente</option>
-<option value="desc">Decrescente</option>
-</select>
+<select id="sortDirection"><option value="asc">Crescente</option><option value="desc">Decrescente</option></select>
 </div>
 <div>
 <label for="pageSize">Risultati per pagina</label>
-<select id="pageSize">
-<option value="25">25</option>
-<option value="50" selected>50</option>
-<option value="100">100</option>
-</select>
+<select id="pageSize"><option value="25">25</option><option value="50" selected>50</option><option value="100">100</option></select>
 </div>
 </div>
 <div class="actions">
-<button class="primary" type="submit">Cerca su Supabase ?</button>
+<button class="primary" type="submit">Cerca su Supabase <span aria-hidden="true">?</span></button>
 <button id="reset" type="button">Reimposta</button>
 <span class="help">Le modifiche vengono applicate premendo Cerca.</span>
 </div>
@@ -165,10 +172,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-si
 <button id="retry" type="button" hidden>Riprova accesso</button>
 
 <section id="results" aria-label="Risultati della ricerca" aria-busy="false">
-<div class="results-bar">
-<h2>Dati estratti da Supabase</h2>
-<span id="count" class="count" role="status" aria-live="polite">Nessuna ricerca completata.</span>
-</div>
+<div class="results-bar"><h2>Dati estratti da Supabase</h2><span id="count" class="count" role="status" aria-live="polite">Nessuna ricerca completata.</span></div>
 <div id="tableWrap" class="table-wrap" role="region" aria-label="Tabella servizi, scorrimento orizzontale" tabindex="0" hidden>
 <table>
 <caption>Tutti i campi del servizio · scorri orizzontalmente per visualizzarli</caption>
@@ -193,12 +197,12 @@ I campi testuali e gli UUID vengono mostrati come registrati nel database.
 </main>
 
 <script type="module">
-const CONFIG = {
-  supabaseUrl: "https://eknasouqfxnjrxgukebe.supabase.co",
-  supabasePublicKey: "sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q"
+const CONFIG={
+  supabaseUrl:"https://eknasouqfxnjrxgukebe.supabase.co",
+  supabasePublicKey:"sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q",
+  appPath:"./app.html"
 };
-
-const FIELDS = [
+const FIELDS=[
   {key:"title",label:"Titolo",type:"text"},
   {key:"description",label:"Descrizione",type:"text"},
   {key:"service_date",label:"Data del servizio",type:"date"},
@@ -215,375 +219,321 @@ const FIELDS = [
   {key:"authorized_by",label:"Autorizzato da · UUID",type:"uuid"},
   {key:"equipment",label:"Attrezzatura",type:"text"}
 ];
-const FIELD_MAP = new Map(FIELDS.map(field => [field.key,field]));
-const OP_LABELS = {
+const FIELD_MAP=new Map(FIELDS.map(field=>[field.key,field]));
+const OP_LABELS={
   contains:"Contiene",eq:"Uguale a",neq:"Diverso da",
   gt:"Maggiore di",gte:"Maggiore o uguale",
   lt:"Minore di",lte:"Minore o uguale",
   isnull:"Non compilato (NULL)",notnull:"Compilato (non NULL)"
 };
-const $ = id => document.getElementById(id);
-let client, subscription, userId, generation = 0, conditionSequence = 0;
-let activeQuery = null, page = 0, total = 0, busy = false, hasNext = false;
+const $=id=>document.getElementById(id);
+let client,subscription,userId,generation=0,conditionSequence=0;
+let activeQuery=null,page=0,total=0,busy=false,hasNext=false;
+let backPending=false,backTimer;
 
-function create(tag,className="",text) {
-  const element = document.createElement(tag);
-  element.className = className;
-  if(text !== undefined) element.textContent = text;
-  return element;
+/* Il pulsante non effettua logout e non rimanda al menu principale. */
+function fallbackBack(){
+  const destination=new URL(CONFIG.appPath,location.href);
+  if(window.parent!==window){
+    try{
+      const parentDocument=window.parent.document;
+      const parentBack=parentDocument.getElementById("backButton");
+      if(parentBack&&typeof parentBack.click==="function"){
+        parentBack.click();
+        backPending=false;
+        return;
+      }
+    }catch{}
+    try{window.top.location.assign(destination.href);}
+    catch{location.assign(destination.href);}
+    return;
+  }
+  let referrer=null;
+  try{referrer=new URL(document.referrer);}catch{}
+  if(referrer&&referrer.origin===location.origin&&
+     referrer.pathname===destination.pathname&&history.length>1){
+    history.back();
+  }else{
+    location.assign(destination.href);
+  }
 }
-function message(text,state="ready") {
-  $("message").textContent = text;
-  $("message").dataset.state = state;
-  $("message").hidden = !text;
+$("backButton").addEventListener("click",()=>{
+  if(backPending)return;
+  backPending=true;
+  if(window.parent!==window){
+    window.parent.postMessage(
+      {type:"presenza:interrogazione:indietro"},
+      location.origin
+    );
+    backTimer=setTimeout(fallbackBack,350);
+  }else{
+    fallbackBack();
+  }
+});
+window.addEventListener("message",event=>{
+  if(event.origin!==location.origin||event.source!==window.parent)return;
+  if(event.data?.type==="presenza:interrogazione:indietro:ack"){
+    clearTimeout(backTimer);backPending=false;
+  }
+});
+
+function create(tag,className="",text){
+  const element=document.createElement(tag);element.className=className;
+  if(text!==undefined)element.textContent=text;return element;
 }
-function todayKey() {
-  const date = new Date();
+function message(text,state="ready"){
+  $("message").textContent=text;$("message").dataset.state=state;$("message").hidden=!text;
+}
+function todayKey(){
+  const date=new Date();
   return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
 }
-function updatePagination() {
-  $("previous").disabled = busy || !activeQuery || page === 0;
-  $("next").disabled = busy || !hasNext;
+function updatePagination(){
+  $("previous").disabled=busy||!activeQuery||page===0;
+  $("next").disabled=busy||!hasNext;
 }
-function setBusy(value) {
-  busy = value;
-  $("controls").disabled = value || !userId;
-  $("results").setAttribute("aria-busy",String(value));
-  updatePagination();
+function setBusy(value){
+  busy=value;$("controls").disabled=value||!userId;
+  $("results").setAttribute("aria-busy",String(value));updatePagination();
 }
-function clearResults() {
-  $("tableBody").replaceChildren();
-  $("tableWrap").hidden = true;
-  $("empty").hidden = true;
-  $("count").textContent = "Nessuna ricerca completata.";
-  $("pageLabel").textContent = "Pagina —";
-  activeQuery = null;
-  hasNext = false;
-  updatePagination();
+function clearResults(){
+  $("tableBody").replaceChildren();$("tableWrap").hidden=true;$("empty").hidden=true;
+  $("count").textContent="Nessuna ricerca completata.";$("pageLabel").textContent="Pagina —";
+  activeQuery=null;hasNext=false;page=0;total=0;updatePagination();
 }
-function loseSession(text) {
-  generation++;
-  userId = null;
-  clearResults();
-  setBusy(false);
-  message(text,"error");
-  $("access").hidden = false;
-  $("retry").hidden = false;
+function loseSession(text){
+  generation++;userId=null;clearResults();setBusy(false);
+  message(text,"error");$("access").hidden=false;$("retry").hidden=false;
 }
-function fillFields(select) {
-  FIELDS.forEach(field => select.add(new Option(field.label,field.key)));
+function fillFields(select){
+  FIELDS.forEach(field=>select.add(new Option(field.label,field.key)));
 }
-fillFields($("sortField"));
-$("sortField").value = "service_date";
-FIELDS.forEach(field => {
-  const th = create("th","",field.label);
-  th.scope = "col";
-  th.title = field.key;
-  $("tableHead").append(th);
+fillFields($("sortField"));$("sortField").value="service_date";
+FIELDS.forEach(field=>{
+  const th=create("th","",field.label);th.scope="col";th.title=field.key;$("tableHead").append(th);
 });
-$("header").hidden = new URLSearchParams(location.search).get("embedded") === "1";
+$("header").hidden=new URLSearchParams(location.search).get("embedded")==="1";
 
-function addCondition(initialField="title") {
-  const id = ++conditionSequence;
-  const row = create("li","condition");
-  const fieldGroup = create("div");
-  const fieldLabel = create("label","","Campo");
-  const field = create("select");
-  field.id = `field-${id}`;
-  fieldLabel.htmlFor = field.id;
-  field.className = "field";
-  fillFields(field);
-  field.value = FIELD_MAP.has(initialField) ? initialField : "title";
-  fieldGroup.append(fieldLabel,field);
+function addCondition(initialField="title"){
+  const id=++conditionSequence,row=create("li","condition");
+  const fieldGroup=create("div"),fieldLabel=create("label","","Campo"),field=create("select","field");
+  field.id=`field-${id}`;fieldLabel.htmlFor=field.id;fillFields(field);
+  field.value=FIELD_MAP.has(initialField)?initialField:"title";fieldGroup.append(fieldLabel,field);
 
-  const operatorGroup = create("div");
-  const operatorLabel = create("label","","Operatore");
-  const operator = create("select","operator");
-  operator.id = `operator-${id}`;
-  operatorLabel.htmlFor = operator.id;
-  operatorGroup.append(operatorLabel,operator);
+  const operatorGroup=create("div"),operatorLabel=create("label","","Operatore"),operator=create("select","operator");
+  operator.id=`operator-${id}`;operatorLabel.htmlFor=operator.id;operatorGroup.append(operatorLabel,operator);
 
-  const valueGroup = create("div");
-  const valueLabel = create("label","","Valore");
-  const input = create("input","value");
-  input.id = `value-${id}`;
-  valueLabel.htmlFor = input.id;
-  valueGroup.append(valueLabel,input);
+  const valueGroup=create("div"),valueLabel=create("label","","Valore"),input=create("input","value");
+  input.id=`value-${id}`;valueLabel.htmlFor=input.id;valueGroup.append(valueLabel,input);
 
-  const remove = create("button","remove","Rimuovi");
-  remove.type = "button";
+  const remove=create("button","remove","Rimuovi");remove.type="button";
   remove.setAttribute("aria-label",`Rimuovi condizione ${id}`);
-  remove.addEventListener("click",() => {
-    row.remove();
-    $("addCondition").focus();
-  });
-  function updateValue() {
-    const type = FIELD_MAP.get(field.value).type;
-    const nullOperator = ["isnull","notnull"].includes(operator.value);
-    input.hidden = nullOperator;
-    valueLabel.hidden = nullOperator;
-    input.required = !nullOperator;
-    input.type = type === "date" ? "date" : type === "time" ? "time"
-      : type === "datetime" ? "datetime-local" : "text";
-    input.step = type === "time" || type === "datetime" ? "1" : "any";
-    input.placeholder = type === "uuid" ? "UUID completo"
-      : type === "enum" ? "Valore dello stato nel database" : "Inserisci un valore";
-    if(type === "enum") input.setAttribute("list","statuses");
+  remove.addEventListener("click",()=>{row.remove();$("addCondition").focus();});
+  function updateValue(){
+    const type=FIELD_MAP.get(field.value).type,nullOperator=["isnull","notnull"].includes(operator.value);
+    input.hidden=nullOperator;input.disabled=nullOperator;valueLabel.hidden=nullOperator;
+    input.required=false;
+    input.type=type==="date"?"date":type==="time"?"time":type==="datetime"?"datetime-local":"text";
+    input.step=type==="time"||type==="datetime"?"1":"any";
+    input.placeholder=type==="uuid"?"UUID completo":type==="enum"?"Valore dello stato nel database":"Inserisci un valore";
+    if(type==="enum")input.setAttribute("list","statuses");
     else input.removeAttribute("list");
   }
-  function updateField() {
-    const type = FIELD_MAP.get(field.value).type;
-    const operators = type === "text"
-      ? ["contains","eq","neq","isnull","notnull"]
-      : ["uuid","enum"].includes(type)
-        ? ["eq","neq","isnull","notnull"]
-        : ["eq","neq","gt","gte","lt","lte","isnull","notnull"];
-    operator.replaceChildren();
-    operators.forEach(key => operator.add(new Option(OP_LABELS[key],key)));
-    input.value = "";
-    updateValue();
+  function updateField(){
+    const type=FIELD_MAP.get(field.value).type;
+    const operators=type==="text"?["contains","eq","neq","isnull","notnull"]:
+      ["uuid","enum"].includes(type)?["eq","neq","isnull","notnull"]:
+      ["eq","neq","gt","gte","lt","lte","isnull","notnull"];
+    operator.replaceChildren();operators.forEach(key=>operator.add(new Option(OP_LABELS[key],key)));
+    input.value="";updateValue();
   }
-  field.addEventListener("change",updateField);
-  operator.addEventListener("change",updateValue);
-  row.append(fieldGroup,operatorGroup,valueGroup,remove);
-  $("conditions").append(row);
-  updateField();
-  return row;
+  field.addEventListener("change",updateField);operator.addEventListener("change",updateValue);
+  row.append(fieldGroup,operatorGroup,valueGroup,remove);$("conditions").append(row);updateField();return row;
 }
-
-function collectQuery() {
-  const conditions = [...$("conditions").children].map(row => {
-    const key = row.querySelector(".field").value;
-    const operator = row.querySelector(".operator").value;
-    let value = row.querySelector(".value").value.trim();
-    const field = FIELD_MAP.get(key);
-    if(!["isnull","notnull"].includes(operator)) {
-      if(!value) throw new Error(`Inserisci il valore per “${field.label}”.`);
-      if(field.type === "uuid" &&
-        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)) {
+function collectQuery(){
+  const conditions=[];
+  for(const row of $("conditions").children){
+    const key=row.querySelector(".field").value,operator=row.querySelector(".operator").value;
+    let value=row.querySelector(".value").value.trim();
+    const field=FIELD_MAP.get(key);
+    if(!field)throw new Error("Campo di ricerca non valido.");
+    if(!["isnull","notnull"].includes(operator)){
+      if(!value)continue;
+      if(field.type==="uuid"&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)){
         throw new Error(`“${field.label}” richiede un UUID completo valido.`);
       }
-      if(field.type === "datetime") {
-        const parsed = new Date(value);
-        if(Number.isNaN(parsed.getTime())) throw new Error(`Data non valida: ${field.label}.`);
-        value = parsed.toISOString();
+      if(field.type==="datetime"){
+        const parsed=new Date(value);
+        if(Number.isNaN(parsed.getTime()))throw new Error(`Data non valida: ${field.label}.`);
+        value=parsed.toISOString();
       }
     }
-    return {key,operator,value};
-  });
-  const quickTitle = $("quickSearch").value.trim();
-  if(quickTitle) conditions.push({key:"title",operator:"contains",value:quickTitle});
-  const period = $("quickPeriod").value;
-  if(period !== "all") conditions.push({
-    key:"service_date",operator:period === "upcoming" ? "gte" : "lt",value:todayKey()
-  });
-  const status = $("quickStatus").value.trim();
-  if(status) conditions.push({key:"status",operator:"eq",value:status});
-  return {
-    conditions,
-    sort:$("sortField").value,
-    ascending:$("sortDirection").value === "asc",
-    pageSize:Number($("pageSize").value)
+    conditions.push({key,operator,value});
+  }
+  const quickTitle=$("quickSearch").value.trim();
+  if(quickTitle)conditions.push({key:"title",operator:"contains",value:quickTitle});
+  const period=$("quickPeriod").value;
+  if(period!=="all")conditions.push({key:"service_date",operator:period==="upcoming"?"gte":"lt",value:todayKey()});
+  const status=$("quickStatus").value.trim();
+  if(status)conditions.push({key:"status",operator:"eq",value:status});
+  return{
+    conditions,sort:$("sortField").value,
+    ascending:$("sortDirection").value==="asc",pageSize:Number($("pageSize").value)
   };
 }
-function applyCondition(query,condition) {
-  const {key,operator,value} = condition;
-  if(operator === "isnull") return query.is(key,null);
-  if(operator === "notnull") return query.not(key,"is",null);
-  if(operator === "contains") {
-    // Cerca testo letterale, senza usare % e _ come wildcard dell'utente.
-    const escaped = value.replace(/\\/g,"\\\\").replace(/%/g,"\\%").replace(/_/g,"\\_");
+function applyCondition(query,condition){
+  const {key,operator,value}=condition;
+  if(operator==="isnull")return query.is(key,null);
+  if(operator==="notnull")return query.not(key,"is",null);
+  if(operator==="contains"){
+    const escaped=value.replace(/\\/g,"\\\\").replace(/%/g,"\\%").replace(/_/g,"\\_");
     return query.ilike(key,`%${escaped}%`);
   }
   return query[operator](key,value);
 }
-function formatValue(value,field) {
-  if(value === null || value === undefined) return "—";
-  if(field.type === "datetime") {
-    const date = new Date(value);
-    if(!Number.isNaN(date.getTime())) return new Intl.DateTimeFormat("it-IT",{
-      dateStyle:"short",timeStyle:"medium"
-    }).format(date);
+function formatValue(value,field){
+  if(value===null||value===undefined)return "—";
+  if(field.type==="datetime"){
+    const date=new Date(value);
+    if(!Number.isNaN(date.getTime()))return new Intl.DateTimeFormat("it-IT",{dateStyle:"short",timeStyle:"medium"}).format(date);
   }
-  if(field.type === "date") {
-    const date = new Date(`${value}T00:00:00`);
-    if(!Number.isNaN(date.getTime())) return new Intl.DateTimeFormat("it-IT",{
-      dateStyle:"short"
-    }).format(date);
+  if(field.type==="date"){
+    const date=new Date(`${value}T00:00:00`);
+    if(!Number.isNaN(date.getTime()))return new Intl.DateTimeFormat("it-IT",{dateStyle:"short"}).format(date);
   }
+  if(typeof value==="object")return JSON.stringify(value,null,2);
   return String(value);
 }
-function displayRows(rows) {
-  const fragment = document.createDocumentFragment();
-  rows.forEach(record => {
-    const tr = create("tr");
-    FIELDS.forEach(field => {
-      const value = record[field.key];
-      const td = create("td",value == null ? "empty-value" : "",formatValue(value,field));
-      if(field.type === "datetime" && value) td.title = String(value);
-      tr.append(td);
+function displayRows(rows){
+  const fragment=document.createDocumentFragment();
+  rows.forEach(record=>{
+    const tr=create("tr");
+    FIELDS.forEach(field=>{
+      const value=record[field.key],td=create("td",value==null?"empty-value":"",formatValue(value,field));
+      if(field.type==="datetime"&&value)td.title=String(value);tr.append(td);
     });
     fragment.append(tr);
   });
-  $("tableBody").replaceChildren(fragment);
-  $("tableWrap").hidden = rows.length === 0;
-  $("empty").hidden = rows.length > 0;
-  $("empty").textContent = "Nessun servizio corrisponde alla ricerca tra le righe autorizzate per il tuo account. Non vengono mostrati dati dimostrativi.";
-  const first = rows.length ? page * activeQuery.pageSize + 1 : 0;
-  const last = rows.length ? page * activeQuery.pageSize + rows.length : 0;
-  $("count").textContent = `${total} risultati · visualizzati ${first}–${last}`;
-  $("pageLabel").textContent = `Pagina ${page+1} di ${Math.max(1,Math.ceil(total/activeQuery.pageSize))}`;
+  $("tableBody").replaceChildren(fragment);$("tableWrap").hidden=rows.length===0;$("empty").hidden=rows.length>0;
+  $("empty").textContent="Nessun servizio corrisponde alla ricerca tra le righe autorizzate per il tuo account. Non vengono mostrati dati dimostrativi.";
+  const first=rows.length?page*activeQuery.pageSize+1:0,last=rows.length?page*activeQuery.pageSize+rows.length:0;
+  $("count").textContent=`${total} risultati · visualizzati ${first}–${last}`;
+  $("pageLabel").textContent=`Pagina ${page+1} di ${Math.max(1,Math.ceil(total/activeQuery.pageSize))}`;
 }
-function databaseMessage(error) {
-  const known = {
+function databaseMessage(error){
+  const known={
     "42501":"Permessi insufficienti. Verifica SELECT, RLS e i permessi sulle funzioni utilizzate dalle policy.",
     "42703":"Una colonna richiesta non esiste nella tabella services.",
     "42P01":"La tabella services non è disponibile.",
     "22P02":"Valore non valido: controlla lo stato del servizio e gli UUID.",
     "22007":"Formato di data o ora non valido."
   };
-  return `${known[error?.code] || "Lettura Supabase non riuscita. Verifica rete e autorizzazioni."}${error?.code ? ` Codice: ${error.code}.` : ""}`;
+  return `${known[error?.code]||"Lettura Supabase non riuscita. Verifica rete e autorizzazioni."}${error?.code?` Codice: ${error.code}.`:""}`;
 }
-
-async function fetchPage(targetPage) {
-  if(busy || !userId || !activeQuery) return;
-  const request = ++generation;
-  const expectedUser = userId;
-  const snapshot = activeQuery;
-  setBusy(true);
-  message("Query in esecuzione su Supabase…");
-  // Non mantenere risultati di una ricerca precedente durante una nuova query.
-  $("tableBody").replaceChildren();
-  $("tableWrap").hidden = true;
-  $("empty").hidden = true;
-  $("count").textContent = "Caricamento…";
-  try {
-    const {data:auth,error:authError} = await client.auth.getUser();
-    if(request !== generation) return;
-    if(authError || auth.user?.id !== expectedUser) {
-      loseSession("La sessione non è più valida oppure l’account è cambiato. Accedi nuovamente.");
-      return;
+async function fetchPage(targetPage){
+  if(busy||!userId||!activeQuery||targetPage<0)return;
+  const request=++generation,expectedUser=userId,snapshot=activeQuery;
+  setBusy(true);message("Query in esecuzione su Supabase…");
+  $("tableBody").replaceChildren();$("tableWrap").hidden=true;$("empty").hidden=true;
+  $("count").textContent="Caricamento…";$("pageLabel").textContent="Pagina —";
+  try{
+    const{data:auth,error:authError}=await client.auth.getUser();
+    if(request!==generation)return;
+    if(authError||auth.user?.id!==expectedUser){
+      loseSession("La sessione non è più valida oppure l’account è cambiato. Accedi nuovamente.");return;
     }
-    let query = client.from("services")
-      .select(["id",...FIELDS.map(field => field.key)].join(","),{count:"exact"});
-    snapshot.conditions.forEach(condition => { query = applyCondition(query,condition); });
-    query = query.order(snapshot.sort,{ascending:snapshot.ascending,nullsFirst:false})
+    let query=client.from("services").select(["id",...FIELDS.map(field=>field.key)].join(","),{count:"exact"});
+    snapshot.conditions.forEach(condition=>{query=applyCondition(query,condition);});
+    query=query.order(snapshot.sort,{ascending:snapshot.ascending,nullsFirst:false})
       .order("id",{ascending:true})
       .range(targetPage*snapshot.pageSize,(targetPage+1)*snapshot.pageSize-1);
-    const {data,error,count} = await query;
-    if(request !== generation) return;
-    if(error) throw error;
-
-    const {data:verified,error:verifyError} = await client.auth.getUser();
-    if(request !== generation) return;
-    if(verifyError || verified.user?.id !== expectedUser) {
-      loseSession("La sessione è cambiata durante la ricerca. Accedi nuovamente.");
-      return;
+    const{data,error,count}=await query;
+    if(request!==generation)return;if(error)throw error;
+    const{data:verified,error:verifyError}=await client.auth.getUser();
+    if(request!==generation)return;
+    if(verifyError||verified.user?.id!==expectedUser){
+      loseSession("La sessione è cambiata durante la ricerca. Accedi nuovamente.");return;
     }
-    page = targetPage;
-    total = count ?? 0;
-    hasNext = (page+1)*snapshot.pageSize < total;
-    displayRows(data || []);
-    message(`Dati estratti da Supabase alle ${new Intl.DateTimeFormat("it-IT",{
-      hour:"2-digit",minute:"2-digit",second:"2-digit"
-    }).format(new Date())}. ${snapshot.conditions.length} condizioni applicate.`);
-  } catch(error) {
-    if(request !== generation) return;
-    hasNext = false;
-    $("count").textContent = "Ricerca non completata.";
-    $("pageLabel").textContent = "Pagina —";
+    page=targetPage;total=count??0;hasNext=(page+1)*snapshot.pageSize<total;
+    displayRows(data||[]);
+    message(`Dati estratti da Supabase alle ${new Intl.DateTimeFormat("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date())}. ${snapshot.conditions.length} condizioni applicate.`);
+  }catch(error){
+    if(request!==generation)return;
+    hasNext=false;$("count").textContent="Ricerca non completata.";$("pageLabel").textContent="Pagina —";
     message(databaseMessage(error),"error");
-  } finally {
-    if(request === generation) setBusy(false);
-  }
+  }finally{if(request===generation)setBusy(false);}
 }
-async function initialize() {
-  if(busy) return;
-  const request = ++generation;
-  setBusy(true);
-  message("Verifica della sessione autenticata…");
-  $("access").hidden = true;
-  $("retry").hidden = true;
-  try {
-    if(!["http:","https:"].includes(location.protocol)) {
+function subscribeAuth(){
+  if(subscription)return;
+  const{data}=client.auth.onAuthStateChange((event,session)=>{
+    if(event==="SIGNED_OUT")loseSession("Sessione terminata. Torna al menu principale per accedere.");
+    if(event==="SIGNED_IN"&&userId&&session?.user?.id!==userId){
+      loseSession("L’account è cambiato. Verifica nuovamente l’accesso.");
+    }
+  });
+  subscription=data.subscription;
+}
+async function initialize(){
+  if(busy)return;
+  const request=++generation;
+  setBusy(true);message("Verifica della sessione autenticata…");
+  $("access").hidden=true;$("retry").hidden=true;
+  try{
+    if(!["http:","https:"].includes(location.protocol)){
       throw new Error("Apri il modulo tramite HTTP o HTTPS, non tramite file://.");
     }
-    if(!client) {
-      const {createClient} = await import("https://esm.sh/@supabase/supabase-js@2");
-      if(request !== generation) return;
-      client = createClient(CONFIG.supabaseUrl,CONFIG.supabasePublicKey,{
+    if(!client){
+      const{createClient}=await import("https://esm.sh/@supabase/supabase-js@2");
+      if(request!==generation)return;
+      client=createClient(CONFIG.supabaseUrl,CONFIG.supabasePublicKey,{
         auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}
       });
-      const {data} = client.auth.onAuthStateChange(event => {
-        if(event === "SIGNED_OUT") loseSession("Sessione terminata. Torna al menu principale per accedere.");
-      });
-      subscription = data.subscription;
     }
-    const {data,error} = await client.auth.getUser();
-    if(request !== generation) return;
-    if(error || !data.user) {
-      loseSession("Nessuna sessione verificata. Accedi sullo stesso sito usato da app.html e riapri il modulo.");
-      return;
+    subscribeAuth();
+    const{data,error}=await client.auth.getUser();
+    if(request!==generation)return;
+    if(error||!data.user){
+      loseSession("Nessuna sessione verificata. Accedi sullo stesso sito usato da app.html e riapri il modulo.");return;
     }
-    userId = data.user.id;
-    setBusy(false);
-    activeQuery = collectQuery();
-    await fetchPage(0);
-  } catch(error) {
-    if(request !== generation) return;
-    userId = null;
-    setBusy(false);
-    message(error.message || "Impossibile verificare l’accesso.","error");
-    $("retry").hidden = false;
+    userId=data.user.id;setBusy(false);
+    activeQuery=collectQuery();await fetchPage(0);
+  }catch(error){
+    if(request!==generation)return;
+    userId=null;clearResults();setBusy(false);
+    message(error.message||"Impossibile verificare l’accesso.","error");
+    $("retry").hidden=false;$("access").hidden=false;
   }
 }
-$("addCondition").addEventListener("click",() => {
-  const row = addCondition();
-  row.querySelector("select").focus();
+$("addCondition").addEventListener("click",()=>{
+  const row=addCondition();row.querySelector("select").focus();
 });
-$("form").addEventListener("submit",async event => {
-  event.preventDefault();
-  if(busy) return;
-  try {
-    activeQuery = collectQuery();
-    await fetchPage(0);
-  } catch(error) {
-    message(error.message,"error");
-  }
+$("form").addEventListener("submit",async event=>{
+  event.preventDefault();if(busy||!userId)return;
+  try{activeQuery=collectQuery();await fetchPage(0);}
+  catch(error){message(error.message,"error");}
 });
-$("reset").addEventListener("click",async () => {
-  $("conditions").replaceChildren();
-  $("quickSearch").value = "";
-  $("quickPeriod").value = "all";
-  $("quickStatus").value = "";
-  $("sortField").value = "service_date";
-  $("sortDirection").value = "asc";
-  $("pageSize").value = "50";
+$("reset").addEventListener("click",async()=>{
+  if(busy||!userId)return;
+  $("conditions").replaceChildren();$("quickSearch").value="";
+  $("quickPeriod").value="all";$("quickStatus").value="";
+  $("sortField").value="service_date";$("sortDirection").value="asc";$("pageSize").value="50";
   addCondition("title");
-  // Nessuna condizione vuota nella query di ripristino.
-  activeQuery = {conditions:[],sort:"service_date",ascending:true,pageSize:50};
+  activeQuery={conditions:[],sort:"service_date",ascending:true,pageSize:50};
   await fetchPage(0);
 });
-$("previous").addEventListener("click",() => fetchPage(page-1));
-$("next").addEventListener("click",() => fetchPage(page+1));
+$("previous").addEventListener("click",()=>fetchPage(page-1));
+$("next").addEventListener("click",()=>fetchPage(page+1));
 $("retry").addEventListener("click",initialize);
-window.addEventListener("pagehide",() => {
-  generation++;
-  subscription?.unsubscribe();
-  clearResults();
+window.addEventListener("pagehide",()=>{
+  generation++;clearTimeout(backTimer);subscription?.unsubscribe();subscription=null;
+  userId=null;clearResults();setBusy(false);
 });
-window.addEventListener("pageshow",event => {
-  if(event.persisted) location.reload();
+window.addEventListener("pageshow",event=>{
+  backPending=false;
+  if(event.persisted)initialize();
 });
-
-// Un campo avanzato è subito visibile; la prima query non applica filtri.
 addCondition("title");
-// initialize usa collectQuery: lascia vuota la lista per la prima lettura,
-// poi ripristina il selettore avanzato senza cambiare la query eseguita.
-$("conditions").replaceChildren();
-initialize().finally(() => {
-  if(!$("conditions").children.length) addCondition("title");
-});
+initialize();
 </script>
 </body>
 </html>

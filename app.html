@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FILE: app.html — salva accanto a menu-principale.html e filtro-servizi.html -->
+<!-- FILE: app.html — versione aggiornata con navigazione INDIETRO interna -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -15,23 +15,17 @@
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
 h1,h2,h3,.brand{font-family:"Manrope",sans-serif}
 button,input,select{font:inherit}
-button{cursor:pointer;transition:background .2s,transform .2s}
-button:active{transform:scale(.98)}
+button,a{transition:background .2s,color .2s,transform .2s}
+button{cursor:pointer}button:active,a.primary:active{transform:scale(.98)}
 button:disabled{opacity:.55;cursor:wait}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
-.brand{display:flex;align-items:center;gap:9px;font-size:27px;font-weight:800;letter-spacing:-1px}
-.brand b{color:var(--peach)}
+a{color:inherit}:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.brand{display:flex;align-items:center;gap:9px;font-size:27px;font-weight:800;letter-spacing:-1px}.brand b{color:var(--peach)}
 .shield{display:grid;place-items:center;width:32px;height:36px;background:var(--peach);color:var(--ink);clip-path:polygon(50% 0,100% 20%,90% 74%,50% 100%,10% 74%,0 20%)}
-.gate{min-height:100svh;display:grid;place-items:center;padding:28px}
-.gate>div{max-width:540px}
-.gate h1{font-size:38px}
-p{line-height:1.8}
-.notice,.gate p{font-size:13px;color:var(--muted)}
+.gate{min-height:100svh;display:grid;place-items:center;padding:28px}.gate>div{max-width:540px}.gate h1{font-size:38px}
+p{line-height:1.8}.notice,.gate p{font-size:13px;color:var(--muted)}
 .primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:white;border:0;border-radius:7px;padding:12px 18px;min-height:44px;font-size:12px;font-weight:700;text-decoration:none}
 .primary:hover{background:#2c5553;transform:translateY(-2px)}
-.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.secondary:hover{background:#e4eae1}
+.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}.secondary:hover{background:#e4eae1}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 .sidebar{background:var(--ink);color:white;padding:25px 24px}
 .brand-sub{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#bbd0c7;margin:12px 0 26px}
@@ -41,8 +35,7 @@ p{line-height:1.8}
 .sidebar-session-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .sidebar-session-actions .primary{color:white;border-color:#ffffff55;white-space:nowrap;padding:11px 13px}
 .sidebar-session-actions .primary:hover{background:#ffffff18}
-.sidebar-bottom{display:none}
-.workspace{min-width:0;padding:0 24px}
+.sidebar-bottom{display:none}.workspace{min-width:0;padding:0 24px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid var(--line)}
 .breadcrumb{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 .content{max-width:1180px;margin:auto}
@@ -52,24 +45,30 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.15;letter-spacing:-1.7px;margin:
 .heading p{font-size:14px;color:var(--muted);margin:0}
 .today{display:none;max-width:170px;text-align:right;font-size:12px;color:var(--muted)}
 .section-title,.service-header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
-.section-title{margin-bottom:20px}
-.section-title h2{font-size:20px;letter-spacing:-.5px;margin:0}
+.section-title{margin-bottom:20px}.section-title h2{font-size:20px;letter-spacing:-.5px;margin:0}
 .link{border:0;padding:0;background:transparent;color:var(--orange);font-size:12px;font-weight:700}
 .link:hover{text-decoration:underline;text-underline-offset:4px}
 .message{padding:15px 18px;background:#eaf0e6;border:1px solid var(--line);border-radius:7px;font-size:13px;line-height:1.8;margin:18px 0;overflow-wrap:anywhere}
 .message[data-state=error],.message[data-state=warning]{background:#fff0e7;border-color:#edcfba;color:#85431f}
-dl{margin:0}
-.data div{padding:18px 0;border-bottom:1px solid var(--line)}
+dl{margin:0}.data div{padding:18px 0;border-bottom:1px solid var(--line)}
 dt{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:7px}
 dd{font-size:13px;line-height:1.8;margin:0;overflow-wrap:anywhere}
 .badge{display:inline-flex;border-radius:30px;padding:4px 10px;background:#e3ecdf;color:#28573e;font-size:11px;font-weight:700}
 .badge.cancelled,.badge.expired{background:#f5e2df;color:#913d35}
 .badge.ongoing,.badge.suspended{background:#f8e7d9;color:#85431f}
 .badge.completed,.badge.neutral{background:#e7eae5;color:#53635c}
-.service-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;border-bottom:1px solid var(--line);padding-bottom:14px}
-.service-nav button,.service-nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 15px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--muted);font-size:13px;font-weight:700;text-decoration:none}
-.service-nav button:hover,.service-nav a:hover{background:#e4eae1;color:var(--ink)}
-.service-nav button[aria-current=page]{background:var(--ink);color:white}
+
+/* Comandi di gestione servizi: grandi, contrastati e immediatamente visibili. */
+.service-nav{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 30px;border-bottom:1px solid var(--line);padding-bottom:24px}
+.service-nav button{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:60px;min-width:210px;padding:17px 22px;border:2px solid var(--ink);border-radius:7px;background:var(--ink);color:white;font-size:15px;font-weight:700;text-align:left;box-shadow:0 4px 0 #183a3b14}
+.service-nav button:hover{background:#2c5553;border-color:#2c5553;transform:translateY(-2px)}
+.service-nav button:active{transform:translateY(1px)}
+.service-nav #maintenanceMenuButton{background:#f3dfd2;border-color:var(--orange);color:#85431f}
+.service-nav #maintenanceMenuButton:hover{background:#ebcbb7}
+.service-nav button[aria-current=page]{outline:3px solid var(--sage);outline-offset:3px}
+.service-nav .nav-symbol{font-size:21px}
+.panel-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.panel-back{background:var(--ink);color:white;border:2px solid var(--ink);padding:13px 20px;min-height:48px;font-size:13px}
 .filters{display:grid;gap:16px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 label{display:block;font-size:11px;font-weight:700;margin-bottom:8px}
 input,select{width:100%;border:1px solid #cbd6cb;border-radius:6px;background:white;color:var(--ink);padding:11px 12px;min-height:44px}
@@ -88,24 +87,21 @@ summary{font-size:12px;font-weight:700;color:var(--orange);cursor:pointer}
 .avatar{width:66px;height:66px;border-radius:50%;background:#e4ecdf;display:grid;place-items:center;font:800 23px "Manrope",sans-serif;flex-shrink:0}
 .profile-head h2{margin:0;font-size:23px;overflow-wrap:anywhere}
 .profile-head p{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-.profile-data{display:grid}
-.profile-section{margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}
-.qualification{padding:24px 0;border-top:1px solid var(--line)}
-.qualification h3{font-size:18px;margin:0}
+.profile-data{display:grid}.profile-section{margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}
+.qualification{padding:24px 0;border-top:1px solid var(--line)}.qualification h3{font-size:18px;margin:0}
 .qualification-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
 .empty{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.8}
 footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0;margin-top:40px;font-size:10px;color:var(--muted)}
-.reveal{animation:reveal .6s both}
-@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.reveal{animation:reveal .6s both}@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .debug-toggle{position:fixed;bottom:16px;right:16px;z-index:90;background:var(--ink);color:white;border:1px solid #8daaa0;border-radius:7px;padding:11px 16px;font-size:12px;box-shadow:0 4px 20px #0002}
 .debug-panel{position:fixed;z-index:100;bottom:16px;right:16px;width:min(650px,calc(100vw - 32px));max-height:75svh;display:flex;flex-direction:column;background:#fff;color:var(--ink);border:1px solid #bacac0;border-radius:10px;box-shadow:0 15px 60px #0003}
-.debug-head{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
-.debug-head h2{margin:0;font-size:16px}
+.debug-head{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.debug-head h2{margin:0;font-size:16px}
 .debug-tools{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap}
 .debug-tools button,.debug-head button{padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:5px;font-size:12px}
 .debug-tools button:hover{background:#e3ecdf}
 .debug-help,.debug-status{margin:0;padding:0 16px 12px;font-size:11px;line-height:1.6;color:var(--muted)}
 .debug-output{margin:0;padding:14px 16px;overflow:auto;border-top:1px solid var(--line);font-family:"DM Sans",sans-serif;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;min-height:100px}
+@media(max-width:480px){.service-nav button{width:100%;min-width:0}}
 @media(min-width:650px){.workspace{padding:0 36px}.today{display:block}.filters{grid-template-columns:2fr 1fr 1fr}.service{grid-template-columns:90px 1fr;gap:24px}.profile-data{grid-template-columns:1fr 1fr;column-gap:35px}}
 @media(min-width:1000px){.shell{display:grid;grid-template-columns:240px 1fr}.sidebar{position:sticky;top:0;height:100svh;padding:38px 25px;display:flex;flex-direction:column}.main-nav{flex-direction:column;overflow:visible;align-items:stretch}.brand-sub{margin-bottom:48px}.sidebar-session-actions{margin:12px 0 4px}.sidebar-bottom{display:block;margin-top:auto;border-top:1px solid #ffffff20;padding-top:22px;font-size:11px;line-height:1.8;color:#bbd0c7}.sidebar-bottom strong{display:block;color:white}.workspace{padding:0 clamp(30px,4vw,65px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -113,10 +109,12 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 </head>
 <body>
 <!--
-Calendario e disponibilità: messaggi di funzionalità ancora da realizzare.
-Interrogazione: collegamento al file filtro-servizi.html.
-Manutenzione: visibile solo per admin/coordinator; nessuna operazione di scrittura.
-Il controllo del ruolo nell'interfaccia non sostituisce RLS/backend.
+INDIETRO ripristina la schermata interna precedente.
+Dal Calendario iniziale torna al menu principale.
+Interrogazione apre il form già presente in app.html: non è necessario
+modificare filtro-servizi.html per avere il pulsante INDIETRO nel form.
+Calendario, disponibilità e manutenzione rimangono funzioni da realizzare.
+Il controllo del ruolo nell’interfaccia non sostituisce RLS/backend.
 -->
 <section class="gate" id="authGate" aria-labelledby="gateTitle">
 <div>
@@ -140,7 +138,7 @@ Il controllo del ruolo nell'interfaccia non sostituisce RLS/backend.
 <button type="button" data-view="services">Gestione servizi</button>
 <button type="button" data-view="availability">Disponibilità</button>
 <div class="sidebar-session-actions" role="group" aria-label="Navigazione e sessione">
-<a class="primary secondary" href="./menu-principale.html">INDIETRO</a>
+<button class="primary secondary" id="backButton" type="button">INDIETRO</button>
 <button class="primary secondary" id="logoutButton" type="button">ESCI</button>
 </div>
 <button type="button" data-view="profile">Il mio profilo</button>
@@ -152,7 +150,6 @@ Il controllo del ruolo nell'interfaccia non sostituisce RLS/backend.
 <header class="topbar">
 <div class="breadcrumb">Spazio operativo / <span id="breadcrumb">Calendario</span></div>
 </header>
-
 <main class="content">
 <div id="sessionMessage" class="message" data-state="error" role="status" aria-live="polite" hidden></div>
 
@@ -161,27 +158,33 @@ Il controllo del ruolo nell'interfaccia non sostituisce RLS/backend.
 <div><div class="eyebrow">Organizzazione della squadra</div><h1 id="calendarTitle" tabindex="-1">Calendario.</h1><p>Gli impegni della squadra, mese per mese e settimana per settimana.</p></div>
 <time class="today" id="today"></time>
 </div>
-<div class="message reveal" role="status">
-Il file per la visualizzazione del calendario mensile e settimanale deve ancora essere realizzato. In questa versione il calendario non è disponibile.
-</div>
+<div class="message reveal" role="status">Il file per la visualizzazione del calendario mensile e settimanale deve ancora essere realizzato. In questa versione il calendario non è disponibile.</div>
 </section>
 
 <section id="view-services" aria-labelledby="servicesTitle" hidden>
 <div class="heading">
-<div><div class="eyebrow">Organizzazione della squadra</div><h1 id="servicesTitle" tabindex="-1">Gestione servizi.</h1><p>Interrogazione dei servizi e strumenti di coordinamento.</p></div>
+<div><div class="eyebrow">Organizzazione della squadra</div><h1 id="servicesTitle" tabindex="-1">Gestione servizi.</h1><p>Scegli l’operazione da eseguire.</p></div>
 </div>
-
 <nav class="service-nav" aria-label="Sottomenu gestione servizi">
-<a href="./filtro-servizi.html">Interrogazione <span aria-hidden="true">?</span></a>
-<button type="button" id="maintenanceMenuButton" data-service-view="maintenance" aria-controls="serviceMaintenancePanel" hidden>Manutenzione</button>
+<button type="button" id="interrogationMenuButton" aria-controls="serviceInterrogationPanel">
+Interrogazione <span class="nav-symbol" aria-hidden="true">?</span>
+</button>
+<button type="button" id="maintenanceMenuButton" aria-controls="serviceMaintenancePanel" hidden>
+Manutenzione <span class="nav-symbol" aria-hidden="true">?</span>
+</button>
 </nav>
 
-<div id="serviceListPanel">
-<div class="section-title">
-<h2>Servizi disponibili</h2>
+<div id="serviceHomePanel">
+<p class="notice">Seleziona “Interrogazione” per cercare e consultare i servizi visibili al tuo account. La manutenzione è riservata ai ruoli autorizzati.</p>
+</div>
+
+<section id="serviceInterrogationPanel" aria-labelledby="interrogationTitle" hidden>
+<div class="panel-toolbar">
+<button class="primary panel-back" type="button" data-back><span aria-hidden="true">?</span> INDIETRO</button>
 <button class="primary secondary" id="reloadServicesButton" type="button">Aggiorna servizi</button>
 </div>
-<p class="notice">Consulta i servizi visibili al tuo account. Per l’interrogazione dedicata usa la voce “Interrogazione”.</p>
+<div class="section-title"><h2 id="interrogationTitle" tabindex="-1">Interrogazione servizi</h2></div>
+<p class="notice">Cerca e consulta i servizi visibili al tuo account.</p>
 <form class="filters" id="serviceFilters" role="search" aria-label="Filtra servizi">
 <div><label for="serviceSearch">Cerca titolo, luogo o descrizione</label><input id="serviceSearch" type="search" placeholder="Es. presidio, formazione…" autocomplete="off"></div>
 <div><label for="servicePeriod">Periodo</label><select id="servicePeriod"><option value="upcoming">Da oggi</option><option value="past">Passati</option><option value="all">Tutti</option></select></div>
@@ -194,20 +197,21 @@ Il file per la visualizzazione del calendario mensile e settimanale deve ancora 
 <div id="servicesEmpty" class="empty" hidden></div>
 </div>
 <p class="notice">Questo elenco non è un calendario mensile o settimanale. Nessuna disponibilità viene salvata da questa schermata.</p>
-</div>
+</section>
 
 <section id="serviceMaintenancePanel" aria-labelledby="maintenanceTitle" hidden>
+<div class="panel-toolbar"><button class="primary panel-back" type="button" data-back><span aria-hidden="true">?</span> INDIETRO</button></div>
 <div class="section-title"><h2 id="maintenanceTitle" tabindex="-1">Manutenzione servizi</h2><span class="badge neutral">Area riservata</span></div>
 <div class="message" role="status">Il file per la manutenzione dei servizi deve ancora essere realizzato e collegato al backend. In questa versione non è possibile creare, modificare o eliminare servizi.</div>
 <p class="notice">Il controllo del ruolo nell’interfaccia non sostituisce la sicurezza del database. Le future operazioni dovranno essere autorizzate tramite policy RLS o backend.</p>
-<button class="primary secondary" type="button" id="backToServicesButton">Torna all’elenco servizi</button>
 </section>
 </section>
 
 <section id="view-availability" aria-labelledby="availabilityTitle" hidden>
 <div class="heading"><div><div class="eyebrow">Il valore del tuo tempo</div><h1 id="availabilityTitle" tabindex="-1">Disponibilità.</h1><p>La tua partecipazione ai servizi della squadra.</p></div></div>
+<div class="panel-toolbar"><button class="primary panel-back" type="button" data-back><span aria-hidden="true">?</span> INDIETRO</button></div>
 <div class="message" role="status">Il file per inserire o revocare la disponibilità a fronte della lista dei servizi deve ancora essere realizzato e collegato al backend. In questa versione nessuna disponibilità viene raccolta o salvata.</div>
-<button class="primary" type="button" data-open="services">Consulta i servizi</button>
+<button class="primary" type="button" id="consultServicesButton">Consulta i servizi</button>
 </section>
 
 <section id="view-profile" aria-labelledby="profileTitle" hidden>
@@ -227,14 +231,12 @@ Il file per la visualizzazione del calendario mensile e settimanale deve ancora 
 </dl>
 <p class="notice">Dati in sola lettura. Per correggerli, contatta il coordinatore.</p>
 </div>
-
 <section class="profile-section" id="qualificationsPanel" aria-labelledby="qualificationsTitle" aria-busy="false">
 <div class="section-title"><h2 id="qualificationsTitle">Le mie abilitazioni</h2><button class="link" id="reloadQualificationsButton" type="button">Aggiorna elenco</button></div>
 <p class="notice">Stato e scadenza sono gestiti manualmente dal back-office. Nessuna validità viene calcolata automaticamente.</p>
 <div id="qualificationsMessage" class="message" role="status" aria-live="polite" hidden></div>
 <ul id="qualificationsList" class="qualification-list" aria-label="Abilitazioni personali"></ul>
 </section>
-
 <section class="profile-section" aria-labelledby="accessTitle">
 <h2 id="accessTitle">Dati dell’accesso</h2>
 <dl class="data">
@@ -247,7 +249,6 @@ Il file per la visualizzazione del calendario mensile e settimanale deve ancora 
 </div>
 </section>
 </main>
-
 <footer><span>Presenza · Coordinamento volontari</span><span>Una squadra. Un obiettivo.</span></footer>
 </div>
 </div>
@@ -282,8 +283,7 @@ window.PresenzaDebug=(()=>{
   function sync(){
     $("debugToggle").hidden=!enabled()||preferences.visible!==true;
     $("debugPanel").hidden=!enabled()||preferences.visible!==true||!opened;
-    $("debugToggle").setAttribute("aria-expanded",String(!$("debugPanel").hidden));
-    render();
+    $("debugToggle").setAttribute("aria-expanded",String(!$("debugPanel").hidden));render();
   }
   function configure(patch){
     preferences={...preferences,...patch};
@@ -295,14 +295,13 @@ window.PresenzaDebug=(()=>{
     if(!enabled())return;
     const record={number:++sequence,time:new Date().toISOString(),file:FILE,level,text:`${area} — ${text}`};
     records.push(record);if(records.length>300)records.shift();save();
-    console[level==="ERRORE"?"error":level==="AVVISO"?"warn":"info"](`[Presenza][${FILE}][${level}] ${record.text}`);
-    render();
+    console[level==="ERRORE"?"error":level==="AVVISO"?"warn":"info"](`[Presenza][${FILE}][${level}] ${record.text}`);render();
   }
   function start(area,text){
     const began=performance.now();let finished=false;log("INFO",area,text);
     return(outcome="Operazione completata",level="INFO")=>{
-      if(finished)return;
-      finished=true;log(level,area,`${outcome} · ${Math.round(performance.now()-began)} ms`);
+      if(finished)return;finished=true;
+      log(level,area,`${outcome} · ${Math.round(performance.now()-began)} ms`);
     };
   }
   $("debugToggle").addEventListener("click",()=>{opened=true;sync();$("debugClose").focus();});
@@ -313,16 +312,14 @@ window.PresenzaDebug=(()=>{
   $("debugCopy").addEventListener("click",async()=>{
     try{await navigator.clipboard.writeText($("debugOutput").textContent);$("debugStatus").textContent="Log copiati.";}
     catch{
-      const selection=window.getSelection(),range=document.createRange();
-      range.selectNodeContents($("debugOutput"));
+      const selection=window.getSelection(),range=document.createRange();range.selectNodeContents($("debugOutput"));
       if(selection){selection.removeAllRanges();selection.addRange(range);}
       $("debugStatus").textContent="Copia automatica non disponibile. Testo selezionato: usa Copia.";
     }
   });
   window.addEventListener("storage",e=>{
     if(e.key===SETTINGS||e.key===null){
-      try{preferences={...defaults(),...JSON.parse(localStorage.getItem(SETTINGS)||"{}")};}catch{}
-      sync();
+      try{preferences={...defaults(),...JSON.parse(localStorage.getItem(SETTINGS)||"{}")};}catch{}sync();
     }
   });
   window.addEventListener("error",e=>log("ERRORE","browser",`Errore JavaScript non gestito${e.lineno?" alla riga "+e.lineno:""}; controllare la console.`));
@@ -341,19 +338,21 @@ const CONFIG={
   profileActiveColumn:"active", // Cambia in "attivo" se necessario.
   pageSize:500
 };
-
 const $=selector=>document.querySelector(selector),D=window.PresenzaDebug;
 const views={calendar:"Calendario",services:"Gestione servizi",availability:"Disponibilità",profile:"Il mio profilo"};
 let client=null,user=null,subscription=null;
 let initializing=false,signingOut=false,generation=0,suspended=false,redirecting=false;
 let services=[],servicesLoaded=false,searchTimer;
-let profileRole=null,serviceView="list",activeView="calendar";
+let profileRole=null;
+
+/* Cronologia delle schermate, indipendente dalla cronologia del browser. */
+let screen={view:"calendar",panel:"home"};
+const navigationStack=[];
 const requests={profile:0,qualifications:0,services:0};
 
 function el(tag,className="",text){
   const node=document.createElement(tag);node.className=className;
-  if(text!==undefined)node.textContent=text;
-  return node;
+  if(text!==undefined)node.textContent=text;return node;
 }
 function setAll(selector,text){document.querySelectorAll(selector).forEach(n=>n.textContent=text);}
 function value(text,fallback="Non disponibile"){return typeof text==="string"&&text.trim()?text.trim():fallback;}
@@ -363,12 +362,10 @@ function dateObject(text){
   return Number.isNaN(date.getTime())?null:date;
 }
 function formatDate(text,fallback="Non registrata"){
-  const date=dateObject(text);
-  return date?new Intl.DateTimeFormat("it-IT",{dateStyle:"long"}).format(date):fallback;
+  const date=dateObject(text);return date?new Intl.DateTimeFormat("it-IT",{dateStyle:"long"}).format(date):fallback;
 }
 function todayKey(){
-  const now=new Date();
-  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+  const now=new Date();return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 }
 function updateToday(){
   $("#today").dateTime=todayKey();
@@ -397,75 +394,93 @@ function databaseError(area,error){
   D.log("ERRORE",area,descriptions[error?.code]||"Lettura non riuscita: verificare rete, schema e policy SELECT/RLS");
 }
 function canMaintain(){return !!user&&["admin","coordinator"].includes(profileRole);}
-function updateNavigationLabel(){
-  const label=activeView==="services"&&serviceView==="maintenance"?"Gestione servizi / Manutenzione":views[activeView];
-  $("#breadcrumb").textContent=label;
-  document.title=label+" — Presenza";
-}
-function showServiceView(view,focus=true){
-  if(view==="maintenance"&&!canMaintain()){
-    D.log("AVVISO","menu servizi","Accesso alla manutenzione non autorizzato");
-    view="list";
-  }
-  if(!["list","maintenance"].includes(view))return;
-  serviceView=view;
-  $("#serviceListPanel").hidden=view!=="list";
-  $("#serviceMaintenancePanel").hidden=view!=="maintenance";
-  const button=$("#maintenanceMenuButton");
-  if(view==="maintenance")button.setAttribute("aria-current","page");
-  else button.removeAttribute("aria-current");
-  updateNavigationLabel();
-  if(focus)(view==="maintenance"?$("#maintenanceTitle"):$("#servicesTitle")).focus({preventScroll:true});
-}
-function syncMaintenanceMenu(){
-  const allowed=canMaintain();
-  $("#maintenanceMenuButton").hidden=!allowed;
-  if(!allowed&&serviceView==="maintenance")showServiceView("list",false);
-}
-function showView(view,focus=true){
-  if(!Object.hasOwn(views,view))return;
-  activeView=view;
-  Object.keys(views).forEach(key=>{$("#view-"+key).hidden=key!==view;});
+
+function renderScreen(focus=true){
+  if(screen.view==="services"&&screen.panel==="maintenance"&&!canMaintain())screen.panel="home";
+  Object.keys(views).forEach(view=>{$("#view-"+view).hidden=view!==screen.view;});
   document.querySelectorAll("[data-view]").forEach(button=>{
-    if(button.dataset.view===view)button.setAttribute("aria-current","page");
+    if(button.dataset.view===screen.view)button.setAttribute("aria-current","page");
     else button.removeAttribute("aria-current");
   });
-  if(view==="services"){
-    syncMaintenanceMenu();
-    showServiceView(serviceView,false);
-  }
-  updateNavigationLabel();
-  if(focus)$("#view-"+view+" h1").focus({preventScroll:true});
-  D.log("INFO","navigazione",`Vista ${view}`);
-}
-document.querySelectorAll("[data-view],[data-open]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    if(button.dataset.open==="services")serviceView="list";
-    showView(button.dataset.view||button.dataset.open);
+  $("#serviceHomePanel").hidden=screen.panel!=="home";
+  $("#serviceInterrogationPanel").hidden=screen.panel!=="interrogation";
+  $("#serviceMaintenancePanel").hidden=screen.panel!=="maintenance";
+  $("#maintenanceMenuButton").hidden=!canMaintain();
+  [["interrogationMenuButton","interrogation"],["maintenanceMenuButton","maintenance"]].forEach(([id,panel])=>{
+    if(screen.view==="services"&&screen.panel===panel)$("#"+id).setAttribute("aria-current","page");
+    else $("#"+id).removeAttribute("aria-current");
   });
+  const suffix=screen.view==="services"&&screen.panel!=="home"
+    ?" / "+(screen.panel==="interrogation"?"Interrogazione":"Manutenzione"):"";
+  const label=views[screen.view]+suffix;
+  $("#breadcrumb").textContent=label;document.title=label+" — Presenza";
+  $("#backButton").title=navigationStack.length
+    ?"Torna alla schermata precedente"
+    :screen.view==="calendar"?"Torna al menu principale":"Torna al Calendario";
+  if(focus){
+    const target=screen.view==="services"&&screen.panel!=="home"
+      ?$("#"+(screen.panel==="interrogation"?"interrogationTitle":"maintenanceTitle"))
+      :$("#view-"+screen.view+" h1");
+    target.focus({preventScroll:true});
+  }
+}
+function navigate(view,panel="home",record=true){
+  if(!Object.hasOwn(views,view))return;
+  if(view!=="services")panel="home";
+  if(!["home","interrogation","maintenance"].includes(panel))return;
+  if(panel==="maintenance"&&!canMaintain()){
+    D.log("AVVISO","navigazione","Accesso alla manutenzione non autorizzato");return;
+  }
+  if(screen.view===view&&screen.panel===panel)return;
+  if(record)navigationStack.push({...screen});
+  screen={view,panel};renderScreen();
+  D.log("INFO","navigazione",`Vista ${view}; pannello ${panel}`);
+}
+function goBack(){
+  if(signingOut||redirecting)return;
+  let previous=navigationStack.pop();
+  while(previous?.panel==="maintenance"&&!canMaintain())previous=navigationStack.pop();
+  if(previous){
+    screen=previous;renderScreen();return;
+  }
+  if(screen.view==="services"&&screen.panel!=="home"){
+    screen={view:"services",panel:"home"};renderScreen();return;
+  }
+  if(screen.view!=="calendar"){
+    screen={view:"calendar",panel:"home"};renderScreen();return;
+  }
+  /* INDIETRO non chiude la sessione: soltanto ESCI esegue signOut. */
+  location.assign(new URL(CONFIG.menuPath,location.href).href);
+}
+function syncMaintenanceMenu(){
+  $("#maintenanceMenuButton").hidden=!canMaintain();
+  if(!canMaintain()&&screen.panel==="maintenance"){
+    screen={view:"services",panel:"home"};renderScreen(false);
+  }
+}
+document.querySelectorAll("[data-view]").forEach(button=>{
+  button.addEventListener("click",()=>navigate(button.dataset.view));
 });
-$("#maintenanceMenuButton").addEventListener("click",()=>showServiceView("maintenance"));
-$("#backToServicesButton").addEventListener("click",()=>showServiceView("list"));
+$("#backButton").addEventListener("click",goBack);
+document.querySelectorAll("[data-back]").forEach(button=>button.addEventListener("click",goBack));
+$("#interrogationMenuButton").addEventListener("click",()=>navigate("services","interrogation"));
+$("#maintenanceMenuButton").addEventListener("click",()=>navigate("services","maintenance"));
+$("#consultServicesButton").addEventListener("click",()=>navigate("services","interrogation"));
 
 function gate(title,text){
   $("#app").hidden=true;$("#authGate").hidden=false;
   $("#gateTitle").textContent=title;$("#gateMessage").textContent=text;$("#gateActions").hidden=false;
 }
 function clearPersonalData(){
-  clearTimeout(searchTimer);
-  profileRole=null;serviceView="list";
-  syncMaintenanceMenu();showServiceView("list",false);
-  setAll("[data-user-email]","—");
-  setAll("[data-profile-name]","Profilo personale");
-  setAll("[data-profile-role]","Non assegnato");
-  setAll("[data-profile-active]","Non disponibile");
+  clearTimeout(searchTimer);profileRole=null;
+  navigationStack.length=0;screen={view:"calendar",panel:"home"};renderScreen(false);
+  setAll("[data-user-email]","—");setAll("[data-profile-name]","Profilo personale");
+  setAll("[data-profile-role]","Non assegnato");setAll("[data-profile-active]","Non disponibile");
   ["profileNome","profileCognome","profileTelefono","profileCreatedAt","userId","createdAt"].forEach(id=>$("#"+id).textContent="—");
   $("#profileInitials").textContent="—";
   ["qualificationsList","servicesList"].forEach(id=>$("#"+id).replaceChildren());
   ["sessionMessage","profileMessage","qualificationsMessage","servicesMessage"].forEach(id=>message(id,""));
-  $("#servicesCount").textContent="";
-  $("#servicesEmpty").hidden=true;
-  services=[];servicesLoaded=false;
+  $("#servicesCount").textContent="";$("#servicesEmpty").hidden=true;services=[];servicesLoaded=false;
 }
 function redirectToMenu(reason="Ritorno al menu principale"){
   if(redirecting)return;
@@ -476,22 +491,16 @@ function redirectToMenu(reason="Ritorno al menu principale"){
   }
   redirecting=true;user=null;generation++;clearPersonalData();
   $("#app").hidden=true;$("#authGate").hidden=false;$("#gateActions").hidden=false;
-  $("#gateTitle").textContent="Ritorno al menu.";
-  $("#gateMessage").textContent="Stiamo tornando al menu principale.";
-  D.log("INFO","redirect",reason);
-  location.replace(target.href);
+  $("#gateTitle").textContent="Ritorno al menu.";$("#gateMessage").textContent="Stiamo tornando al menu principale.";
+  D.log("INFO","redirect",reason);location.replace(target.href);
 }
 
 async function loadProfile(){
   if(!user||signingOut||redirecting||suspended)return;
   const current=ticket("profile"),finish=D.start("profilo","Avvio caricamento");
-  profileRole=null;syncMaintenanceMenu();
-  $("#reloadProfileButton").disabled=true;
-  $("#profilePanel").setAttribute("aria-busy","true");
+  $("#reloadProfileButton").disabled=true;$("#profilePanel").setAttribute("aria-busy","true");
   message("profileMessage","Caricamento del profilo…","loading");
-  setAll("[data-profile-name]","Non disponibile");
-  setAll("[data-profile-role]","Non assegnato");
-  setAll("[data-profile-active]","Non disponibile");
+  setAll("[data-profile-name]","Non disponibile");setAll("[data-profile-role]","Non assegnato");setAll("[data-profile-active]","Non disponibile");
   ["profileNome","profileCognome","profileTelefono","profileCreatedAt"].forEach(id=>$("#"+id).textContent="Non disponibile");
   $("#profileInitials").textContent="—";
   try{
@@ -501,18 +510,16 @@ async function loadProfile(){
     if(!current()){finish("Risposta obsoleta ignorata","AVVISO");return;}
     if(error)throw error;
     if(!data){
+      profileRole=null;syncMaintenanceMenu();
       message("profileMessage","Profilo assente o non visibile. Contatta il coordinatore.","warning");
       finish("Nessun profilo visibile","AVVISO");return;
     }
-    profileRole=typeof data.role==="string"?data.role:null;
-    syncMaintenanceMenu();
+    profileRole=typeof data.role==="string"?data.role:null;syncMaintenanceMenu();
     const nome=value(data.first_name,""),cognome=value(data.last_name,"");
     setAll("[data-profile-name]",[nome,cognome].filter(Boolean).join(" ")||"Nome non inserito");
     setAll("[data-profile-role]",value(data.role,"Non assegnato"));
-    $("#profileNome").textContent=nome||"Non inserito";
-    $("#profileCognome").textContent=cognome||"Non inserito";
-    $("#profileTelefono").textContent=value(data.phone,"Non inserito");
-    $("#profileCreatedAt").textContent=formatDate(data.created_at);
+    $("#profileNome").textContent=nome||"Non inserito";$("#profileCognome").textContent=cognome||"Non inserito";
+    $("#profileTelefono").textContent=value(data.phone,"Non inserito");$("#profileCreatedAt").textContent=formatDate(data.created_at);
     $("#profileInitials").textContent=[nome,cognome].filter(Boolean).map(s=>Array.from(s)[0]).join("").toUpperCase()||"—";
     document.querySelectorAll("[data-profile-active]").forEach(node=>node.replaceChildren(
       typeof data.active==="boolean"?badge(data.active?"Attivo":"Non attivo",data.active?"":"suspended"):document.createTextNode("Non specificato")
@@ -522,31 +529,24 @@ async function loadProfile(){
   }catch(error){
     finish("Caricamento non riuscito","ERRORE");
     if(current()){
-      profileRole=null;syncMaintenanceMenu();
-      databaseError("profilo",error);
+      profileRole=null;syncMaintenanceMenu();databaseError("profilo",error);
       message("profileMessage","Lettura non riuscita. Verificare campi e permessi SELECT/RLS.","error");
     }
   }finally{
-    if(current()){
-      $("#reloadProfileButton").disabled=false;
-      $("#profilePanel").setAttribute("aria-busy","false");
-    }
+    if(current()){$("#reloadProfileButton").disabled=false;$("#profilePanel").setAttribute("aria-busy","false");}
   }
 }
 function qualificationOf(record){return Array.isArray(record.qualification)?record.qualification[0]:record.qualification;}
 async function loadQualifications(){
   if(!user||signingOut||redirecting||suspended)return;
   const current=ticket("qualifications"),finish=D.start("abilitazioni","Avvio caricamento");
-  $("#reloadQualificationsButton").disabled=true;
-  $("#qualificationsPanel").setAttribute("aria-busy","true");
-  $("#qualificationsList").replaceChildren();
-  message("qualificationsMessage","Caricamento delle abilitazioni…","loading");
+  $("#reloadQualificationsButton").disabled=true;$("#qualificationsPanel").setAttribute("aria-busy","true");
+  $("#qualificationsList").replaceChildren();message("qualificationsMessage","Caricamento delle abilitazioni…","loading");
   try{
     const{data,error}=await client.from("volunteer_qualifications")
       .select("id,valid_from,expires_at,status,note,qualification:qualifications(id,code,name,description,active)")
       .eq("volunteer_id",user.id);
-    if(!current()){finish("Risposta obsoleta ignorata","AVVISO");return;}
-    if(error)throw error;
+    if(!current()){finish("Risposta obsoleta ignorata","AVVISO");return;}if(error)throw error;
     const records=data||[],fragment=document.createDocumentFragment();
     const statuses={valid:["Valida",""],expired:["Scaduta","expired"],suspended:["Sospesa","suspended"],pending:["In verifica","neutral"],revoked:["Revocata","suspended"]};
     let unavailable=0;
@@ -557,24 +557,16 @@ async function loadQualifications(){
       const key=value(record.status,"").toLowerCase();
       badges.append(badge(...(statuses[key]||[value(record.status,"Stato non riconosciuto"),"neutral"])));
       if(qualification?.active===false)badges.append(document.createTextNode(" "),badge("Catalogo non attivo","neutral"));
-      head.append(el("h3","",value(qualification?.name,"Dettaglio abilitazione non disponibile")),badges);
-      article.append(head);
+      head.append(el("h3","",value(qualification?.name,"Dettaglio abilitazione non disponibile")),badges);article.append(head);
       if(qualification?.code)article.append(el("p","notice",`Codice: ${qualification.code}`));
       if(qualification?.description)article.append(el("p","description",qualification.description));
       const details=el("dl","qualification-meta");
-      meta(details,"Validità dal",formatDate(record.valid_from));
-      meta(details,"Scadenza",formatDate(record.expires_at));
-      article.append(details);
+      meta(details,"Validità dal",formatDate(record.valid_from));meta(details,"Scadenza",formatDate(record.expires_at));article.append(details);
       if(record.note)article.append(el("p","description","Note: "+record.note));
       item.append(article);fragment.append(item);
     });
     $("#qualificationsList").append(fragment);
-    message("qualificationsMessage",
-      !records.length?"Non risultano abilitazioni visibili. Verifica associazioni e permessi con il coordinatore.":
-      unavailable?"Alcuni dettagli del catalogo non sono visibili.":
-      `${records.length} ${records.length===1?"abilitazione caricata":"abilitazioni caricate"}. Gli stati sono quelli registrati manualmente.`,
-      unavailable?"warning":"ready"
-    );
+    message("qualificationsMessage",!records.length?"Non risultano abilitazioni visibili. Verifica associazioni e permessi con il coordinatore.":unavailable?"Alcuni dettagli del catalogo non sono visibili.":`${records.length} ${records.length===1?"abilitazione caricata":"abilitazioni caricate"}. Gli stati sono quelli registrati manualmente.`,unavailable?"warning":"ready");
     finish(`${records.length} record caricati`);
     if(unavailable)D.log("AVVISO","abilitazioni",`${unavailable} relazioni di catalogo non visibili`);
   }catch(error){
@@ -584,10 +576,7 @@ async function loadQualifications(){
       message("qualificationsMessage","Impossibile leggere le abilitazioni. Verifica la relazione tra qualification_id e qualifications.id e i permessi SELECT/RLS.","error");
     }
   }finally{
-    if(current()){
-      $("#reloadQualificationsButton").disabled=false;
-      $("#qualificationsPanel").setAttribute("aria-busy","false");
-    }
+    if(current()){$("#reloadQualificationsButton").disabled=false;$("#qualificationsPanel").setAttribute("aria-busy","false");}
   }
 }
 
@@ -595,43 +584,29 @@ const statusAliases={programmato:"planned",planned:"planned",in_corso:"ongoing",
 const statusLabels={planned:["Programmato",""],ongoing:["In corso","ongoing"],completed:["Completato","completed"],cancelled:["Annullato","cancelled"]};
 function statusKey(status){const key=value(status,"").toLowerCase();return statusAliases[key]||key;}
 function serviceSort(a,b){
-  return value(a.service_date,"9999").localeCompare(value(b.service_date,"9999"))||
-    value(a.start_time,"99").localeCompare(value(b.start_time,"99"))||
-    String(a.id??"").localeCompare(String(b.id??""));
+  return value(a.service_date,"9999").localeCompare(value(b.service_date,"9999"))||value(a.start_time,"99").localeCompare(value(b.start_time,"99"))||String(a.id??"").localeCompare(String(b.id??""));
 }
 function renderService(record){
   const item=el("li","service"),date=dateObject(record.service_date),dateBlock=el("div","service-date");
   if(date)dateBlock.append(el("strong","",String(date.getDate()).padStart(2,"0")),document.createTextNode(new Intl.DateTimeFormat("it-IT",{month:"short",year:"numeric"}).format(date)));
   else dateBlock.textContent="Data non disponibile";
   const article=el("article"),header=el("div","service-header");
-  header.append(el("h3","",value(record.title,"Servizio senza titolo")),badge(...(statusLabels[statusKey(record.status)]||[value(record.status,"Non specificato"),"neutral"])));
-  article.append(header);
-  const info=el("div","service-meta");
-  const start=record.start_time?String(record.start_time).slice(0,5):"",end=record.end_time?String(record.end_time).slice(0,5):"";
-  info.append(
-    el("span","",start&&end?`${start} – ${end}`:start?`Dalle ${start}`:end?`Fino alle ${end}`:"Orario non indicato"),
-    el("span","",value(record.location,"Luogo non indicato"))
-  );
-  article.append(info);
-  const details=el("details");
-  details.append(el("summary","","Informazioni operative"),el("p","description",value(record.description,"Nessuna descrizione registrata.")));
-  const audit=el("dl","qualification-meta");
-  meta(audit,"Creato il",formatDate(record.created_at));
-  meta(audit,"Ultimo aggiornamento",formatDate(record.updated_at));
-  details.append(audit);article.append(details);
-  item.dataset.id=String(record.id);item.append(dateBlock,article);return item;
+  header.append(el("h3","",value(record.title,"Servizio senza titolo")),badge(...(statusLabels[statusKey(record.status)]||[value(record.status,"Non specificato"),"neutral"])));article.append(header);
+  const info=el("div","service-meta"),start=record.start_time?String(record.start_time).slice(0,5):"",end=record.end_time?String(record.end_time).slice(0,5):"";
+  info.append(el("span","",start&&end?`${start} – ${end}`:start?`Dalle ${start}`:end?`Fino alle ${end}`:"Orario non indicato"),el("span","",value(record.location,"Luogo non indicato")));article.append(info);
+  const details=el("details");details.append(el("summary","","Informazioni operative"),el("p","description",value(record.description,"Nessuna descrizione registrata.")));
+  const audit=el("dl","qualification-meta");meta(audit,"Creato il",formatDate(record.created_at));meta(audit,"Ultimo aggiornamento",formatDate(record.updated_at));
+  details.append(audit);article.append(details);item.dataset.id=String(record.id);item.append(dateBlock,article);return item;
 }
 function populateStatuses(){
-  const select=$("#serviceStatus"),selected=select.value;
-  select.replaceChildren(new Option("Tutti gli stati","all"));
+  const select=$("#serviceStatus"),selected=select.value;select.replaceChildren(new Option("Tutti gli stati","all"));
   const keys=[...new Set(services.map(s=>statusKey(s.status)).filter(Boolean))];
   keys.sort((a,b)=>a.localeCompare(b,"it")).forEach(key=>select.add(new Option(statusLabels[key]?.[0]||key,key)));
   select.value=keys.includes(selected)?selected:"all";
 }
 function renderServices(){
   if(!servicesLoaded)return;
-  const search=$("#serviceSearch").value.trim().toLocaleLowerCase("it");
-  const period=$("#servicePeriod").value,status=$("#serviceStatus").value,today=todayKey();
+  const search=$("#serviceSearch").value.trim().toLocaleLowerCase("it"),period=$("#servicePeriod").value,status=$("#serviceStatus").value,today=todayKey();
   const filtered=services.filter(record=>{
     const date=record.service_date;
     if(period==="upcoming"&&(!date||date<today))return false;
@@ -639,9 +614,7 @@ function renderServices(){
     if(status!=="all"&&statusKey(record.status)!==status)return false;
     return !search||[record.title,record.location,record.description].some(t=>value(t,"").toLocaleLowerCase("it").includes(search));
   }).sort((a,b)=>period==="past"?-serviceSort(a,b):serviceSort(a,b));
-  const fragment=document.createDocumentFragment();
-  filtered.forEach(r=>fragment.append(renderService(r)));
-  $("#servicesList").replaceChildren(fragment);
+  const fragment=document.createDocumentFragment();filtered.forEach(r=>fragment.append(renderService(r)));$("#servicesList").replaceChildren(fragment);
   $("#servicesCount").textContent=`${filtered.length} servizi visibili su ${services.length} caricati`;
   $("#servicesEmpty").hidden=filtered.length>0;
   $("#servicesEmpty").textContent=services.length?"Nessun servizio corrisponde ai filtri.":"Nessun servizio visibile. L’elenco vuoto può dipendere dalle autorizzazioni.";
@@ -650,33 +623,21 @@ function renderServices(){
 async function loadServices(){
   if(!user||signingOut||redirecting||suspended)return;
   const current=ticket("services"),finish=D.start("servizi","Avvio caricamento elenco");
-  services=[];servicesLoaded=false;
-  $("#reloadServicesButton").disabled=true;
-  $("#servicesPanel").setAttribute("aria-busy","true");
-  $("#servicesList").replaceChildren();
-  $("#servicesEmpty").hidden=true;$("#servicesCount").textContent="";
+  services=[];servicesLoaded=false;$("#reloadServicesButton").disabled=true;$("#servicesPanel").setAttribute("aria-busy","true");
+  $("#servicesList").replaceChildren();$("#servicesEmpty").hidden=true;$("#servicesCount").textContent="";
   message("servicesMessage","Caricamento dei servizi…","loading");
   try{
     if(!["title","name"].includes(CONFIG.servicesTitleColumn)||!Number.isInteger(CONFIG.pageSize)||CONFIG.pageSize<1)throw new Error();
-    const title=CONFIG.servicesTitleColumn==="name"?"title:name":"title",all=[];
-    let offset=0,pageNumber=0;
+    const title=CONFIG.servicesTitleColumn==="name"?"title:name":"title",all=[];let offset=0,pageNumber=0;
     while(true){
       D.log("INFO","servizi",`Richiesta pagina ${++pageNumber}`);
-      const{data,error}=await client.from("services")
-        .select(`id,${title},description,service_date,start_time,end_time,location,status,created_by,created_at,updated_at`)
-        .order("service_date",{ascending:true,nullsFirst:false})
-        .order("start_time",{ascending:true,nullsFirst:false})
-        .order("id",{ascending:true})
-        .range(offset,offset+CONFIG.pageSize-1);
-      if(!current()){finish("Risposta obsoleta ignorata","AVVISO");return;}
-      if(error)throw error;
-      const page=data||[];
-      D.log("INFO","servizi",`Pagina ricevuta: ${page.length} record`);
-      if(!page.length)break;
-      all.push(...page);offset+=page.length;
+      const{data,error}=await client.from("services").select(`id,${title},description,service_date,start_time,end_time,location,status,created_by,created_at,updated_at`)
+        .order("service_date",{ascending:true,nullsFirst:false}).order("start_time",{ascending:true,nullsFirst:false}).order("id",{ascending:true}).range(offset,offset+CONFIG.pageSize-1);
+      if(!current()){finish("Risposta obsoleta ignorata","AVVISO");return;}if(error)throw error;
+      const page=data||[];D.log("INFO","servizi",`Pagina ricevuta: ${page.length} record`);
+      if(!page.length)break;all.push(...page);offset+=page.length;
     }
-    services=all;servicesLoaded=true;
-    populateStatuses();renderServices();
+    services=all;servicesLoaded=true;populateStatuses();renderServices();
     message("servicesMessage",`Elenco aggiornato alle ${new Intl.DateTimeFormat("it-IT",{hour:"2-digit",minute:"2-digit"}).format(new Date())}.`);
     finish(`${services.length} servizi caricati`);
   }catch(error){
@@ -686,16 +647,12 @@ async function loadServices(){
       message("servicesMessage","Impossibile caricare i servizi. Verifica connessione, permessi SELECT/RLS e CONFIG.servicesTitleColumn.","error");
     }
   }finally{
-    if(current()){
-      $("#reloadServicesButton").disabled=false;
-      $("#servicesPanel").setAttribute("aria-busy","false");
-    }
+    if(current()){$("#reloadServicesButton").disabled=false;$("#servicesPanel").setAttribute("aria-busy","false");}
   }
 }
 $("#serviceFilters").addEventListener("submit",e=>e.preventDefault());
 $("#serviceSearch").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderServices,200);});
-$("#servicePeriod").addEventListener("change",renderServices);
-$("#serviceStatus").addEventListener("change",renderServices);
+$("#servicePeriod").addEventListener("change",renderServices);$("#serviceStatus").addEventListener("change",renderServices);
 $("#resetFiltersButton").addEventListener("click",()=>{
   $("#serviceSearch").value="";$("#servicePeriod").value="upcoming";$("#serviceStatus").value="all";renderServices();
 });
@@ -707,11 +664,8 @@ async function initialize(){
   if(initializing||signingOut||suspended||redirecting)return;
   initializing=true;
   const currentGeneration=++generation,finish=D.start("inizializzazione","Verifica accesso");
-  user=null;clearPersonalData();
-  $("#app").hidden=true;$("#authGate").hidden=false;
-  $("#gateActions").hidden=true;$("#retryButton").disabled=true;
-  $("#gateTitle").textContent="Verifica dell’accesso.";
-  $("#gateMessage").textContent="Stiamo verificando la tua sessione.";
+  user=null;clearPersonalData();$("#app").hidden=true;$("#authGate").hidden=false;$("#gateActions").hidden=true;$("#retryButton").disabled=true;
+  $("#gateTitle").textContent="Verifica dell’accesso.";$("#gateMessage").textContent="Stiamo verificando la tua sessione.";
   try{
     if(!["http:","https:"].includes(location.protocol))throw new Error("protocol");
     if(!client){
@@ -725,93 +679,61 @@ async function initialize(){
       const{data}=client.auth.onAuthStateChange((event,session)=>{
         if(["SIGNED_IN","SIGNED_OUT","TOKEN_REFRESHED"].includes(event))D.log("INFO","autenticazione",event);
         if(event==="SIGNED_OUT"&&!signingOut)redirectToMenu("Sessione terminata: ritorno al menu principale");
-        if(event==="SIGNED_IN"&&user&&session?.user.id!==user.id){
-          D.log("AVVISO","sessione","Cambio account rilevato");
-          redirectToMenu("Cambio account: ritorno al menu principale");
-        }
-      });
-      subscription=data.subscription;
+        if(event==="SIGNED_IN"&&user&&session?.user.id!==user.id)redirectToMenu("Cambio account: ritorno al menu principale");
+      });subscription=data.subscription;
     }
     const{data:sessionData,error:sessionError}=await client.auth.getSession();
-    if(currentGeneration!==generation)return;
-    if(sessionError)throw sessionError;
-    if(!sessionData.session){
-      finish("Sessione assente","AVVISO");
-      redirectToMenu("Sessione assente: ritorno al menu principale");return;
-    }
+    if(currentGeneration!==generation)return;if(sessionError)throw sessionError;
+    if(!sessionData.session){finish("Sessione assente","AVVISO");redirectToMenu("Sessione assente: ritorno al menu principale");return;}
     const{data,error:userError}=await client.auth.getUser();
-    if(currentGeneration!==generation)return;
-    if(userError)throw userError;
-    if(!data.user){
-      finish("Utente assente","AVVISO");
-      redirectToMenu("Utente assente: ritorno al menu principale");return;
-    }
-    user=data.user;
-    setAll("[data-user-email]",user.email||"Email non disponibile");
-    $("#userId").textContent=user.id;
-    $("#createdAt").textContent=formatDate(user.created_at);
-    updateToday();showView("calendar",false);
-    $("#authGate").hidden=true;$("#app").hidden=false;
+    if(currentGeneration!==generation)return;if(userError)throw userError;
+    if(!data.user){finish("Utente assente","AVVISO");redirectToMenu("Utente assente: ritorno al menu principale");return;}
+    user=data.user;setAll("[data-user-email]",user.email||"Email non disponibile");
+    $("#userId").textContent=user.id;$("#createdAt").textContent=formatDate(user.created_at);
+    updateToday();renderScreen(false);$("#authGate").hidden=true;$("#app").hidden=false;
     D.log("INFO","sessione","Utente verificato; applicazione visibile");
     await Promise.all([loadProfile(),loadQualifications(),loadServices()]);
     if(currentGeneration===generation)finish("Letture iniziali terminate");
   }catch(error){
     finish("Verifica accesso non riuscita","ERRORE");
     if(currentGeneration===generation){
-      if(error?.message==="protocol"){
-        gate("Apertura non supportata.","Apri il sito con un server HTTP locale o HTTPS, non con file://. Puoi tornare al menu principale.");
-      }else{
-        redirectToMenu("Errore nella verifica di accesso: ritorno al menu principale");
-      }
+      if(error?.message==="protocol")gate("Apertura non supportata.","Apri il sito con un server HTTP locale o HTTPS, non con file://. Puoi tornare al menu principale.");
+      else redirectToMenu("Errore nella verifica di accesso: ritorno al menu principale");
     }
-  }finally{
-    initializing=false;$("#retryButton").disabled=false;
-  }
+  }finally{initializing=false;$("#retryButton").disabled=false;}
 }
-
 $("#retryButton").addEventListener("click",initialize);
 $("#logoutButton").addEventListener("click",async()=>{
   if(!client||signingOut||redirecting)return;
   const finish=D.start("uscita","Avvio uscita dalla sessione locale");
-  signingOut=true;generation++;
-  $("#logoutButton").disabled=true;$("#logoutButton").textContent="Uscita…";
-  message("sessionMessage","");
+  signingOut=true;generation++;$("#logoutButton").disabled=true;$("#logoutButton").textContent="Uscita…";message("sessionMessage","");
   try{
-    const{error}=await client.auth.signOut({scope:"local"});
-    if(error)throw error;
-    finish("Uscita completata");
-    redirectToMenu("Uscita completata: ritorno al menu principale");
+    const{error}=await client.auth.signOut({scope:"local"});if(error)throw error;
+    finish("Uscita completata");redirectToMenu("Uscita completata: ritorno al menu principale");
   }catch{
     finish("Uscita non riuscita","ERRORE");
     message("sessionMessage","Uscita non riuscita. Riprova prima di lasciare il dispositivo.","error");
   }finally{
-    signingOut=false;
-    $("#logoutButton").disabled=false;$("#logoutButton").textContent="ESCI";
+    signingOut=false;$("#logoutButton").disabled=false;$("#logoutButton").textContent="ESCI";
     ["reloadProfileButton","reloadQualificationsButton","reloadServicesButton"].forEach(id=>$("#"+id).disabled=false);
     ["profilePanel","qualificationsPanel","servicesPanel"].forEach(id=>$("#"+id).setAttribute("aria-busy","false"));
     if(user&&!redirecting&&!suspended)await Promise.all([loadProfile(),loadQualifications(),loadServices()]);
   }
 });
 window.addEventListener("pagehide",()=>{
-  suspended=true;generation++;
-  clearTimeout(searchTimer);
-  subscription?.unsubscribe();subscription=null;
-  $("#app").hidden=true;
+  suspended=true;generation++;clearTimeout(searchTimer);subscription?.unsubscribe();subscription=null;$("#app").hidden=true;
   D.log("INFO","pagina","Pagina sospesa; richieste invalidate");
 });
 window.addEventListener("pageshow",event=>{
   suspended=false;
   if(event.persisted){
     redirecting=false;
-    D.log("INFO","pagina","Ripristino dalla cache del browser");
-    const resume=()=>{if(initializing||signingOut)setTimeout(resume,50);else initialize();};
-    resume();
+    const resume=()=>{if(initializing||signingOut)setTimeout(resume,50);else initialize();};resume();
   }
 });
 document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="visible"&&user&&!signingOut&&!suspended&&!redirecting){
-    updateToday();
-    if(servicesLoaded)renderServices();
+    updateToday();if(servicesLoaded)renderServices();
   }
 });
 initialize();
