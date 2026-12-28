@@ -85,6 +85,9 @@ summary{cursor:pointer;font-weight:700}.settings p{color:var(--muted);line-heigh
 <div class="field"><label for="confirmPassword">Conferma password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Ripeti la nuova password" required></div>
 <button class="primary" type="submit"><span>Salva la nuova password</span> →</button>
 </form>
+
+/* fin e parte 1 */
+
 <!-- Disponibile soltanto se la password è stata salvata ma l'uscita è fallita. -->
 <button class="primary" id="retryRecoveryLogout" type="button" hidden>Riprova l’uscita dalla sessione</button>
 <div class="invite"><strong>Non hai ancora un account?</strong><p>L’accesso è destinato ai volontari autorizzati. Contatta il coordinatore per ricevere le credenziali.</p></div>
@@ -107,6 +110,7 @@ summary{cursor:pointer;font-weight:700}.settings p{color:var(--muted);line-heigh
 <footer>Presenza · Coordinamento volontari<br>Non condividere la password. Su un dispositivo condiviso, esci al termine.</footer>
 </section>
 </main>
+
 
 <button id="debugToggle" class="debug-toggle" type="button" aria-controls="debugPanel" aria-expanded="false" hidden>Diagnostica</button>
 <section id="debugPanel" class="debug-panel" aria-labelledby="debugTitle" hidden>
@@ -213,6 +217,8 @@ window.PresenzaDebug = (() => {
       log(level,area,`${outcome} · ${Math.round(performance.now()-began)} ms`);
     };
   }
+
+/* file parte 2 */
 
   $("debugToggle").addEventListener("click",() => {
     opened = true; sync(); $("debugClose").focus();
@@ -340,6 +346,9 @@ function setMode(mode) {
   }[mode];
   message(""); D.log("INFO","vista",`Modalità ${mode}`);
 }
+
+/* fine parte 3 */
+
 function busy(form,enabled) {
   const button = form.querySelector('[type="submit"]');
   button.dataset.label ||= button.querySelector("span").textContent;
@@ -455,6 +464,8 @@ $("#loginForm").addEventListener("submit",async event => {
     operation = false; busy(form,false);
   }
 });
+
+/* fine parte 4 */
 
 $("#resetForm").addEventListener("submit",async event => {
   event.preventDefault();
@@ -591,3 +602,4 @@ initialize();
 </script>
 </body>
 </html>
+/* fine parte 5 */
