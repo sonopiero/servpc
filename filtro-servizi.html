@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<!--
+FILE: filtro-servizi.html
+
+MODULO AUTONOMO, IN SOLA LETTURA
+Salva questo file accanto a app.html, index.html e menu-principale.html.
+Usa la sessione Supabase già presente nel browser, sullo stesso sito.
+
+PER RICHIAMARLO DA UN'ALTRA PAGINA:
+<iframe
+  src="./filtro-servizi.html"
+  title="Filtro servizi"
+  style="width:100%;height:850px;border:0"
+  loading="lazy">
+</iframe>
+
+Per una versione senza intestazione:
+src="./filtro-servizi.html?embedded=1"
+
+Il modulo non salva disponibilità e non modifica servizi.
+Le autorizzazioni effettive sono sempre quelle del database (SELECT/RLS).
+Non inserire mai una chiave service_role in questo file.
+
+EVENTO FACOLTATIVO PER LA PAGINA OSPITANTE:
+window.addEventListener("message", event => {
+  const frame = document.querySelector('iframe[title="Filtro servizi"]');
+  if (event.origin !== location.origin ||
+      event.source !== frame?.contentWindow) return;
+  if (event.data?.type === "presenza:service-selected") {
+    console.log("Servizio selezionato:", event.data.serviceId);
+  }
+});
+-->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183a3b">
+<title>Filtro servizi — Presenza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#183a3b;--muted:#617570;--paper:#f5f6f2;--line:#dce4dc;--accent:#ad4b22;--sage:#e3ecdf}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+button,input,select{font:inherit}
+button,a,input,select{ -webkit-tap-highlight-color:transparent}
+button{cursor:pointer;transition:background .2s,transform .2s}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+main{max-width:1180px;margin:auto;padding:clamp(20px,4vw,52px)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:30px}
+.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--accent)}
+h1,h2,h3{font-family:"Manrope",sans-serif}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-1.8px;margin:10px 0}
+.intro{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+button,.access-link{border:1px solid var(--line);border-radius:6px;padding:11px 16px;background:transparent;color:var(--ink);font-size:12px;font-weight:700;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.access-link:hover{background:#e4eae1}
+.refresh{background:var(--ink);color:white;border-color:var(--ink)}
+.refresh:hover{background:#2c5553}
+.filters{display:grid;gap:18px;padding:24px 0;border-block:1px solid var(--line)}
+label{display:block;margin-bottom:8px;font-size:11px;font-weight:700}
+input,select{width:100%;min-height:46px;border:1px solid #cbd6cb;border-radius:6px;padding:11px 12px;background:white;color:var(--ink)}
+.results{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0;color:var(--muted);font-size:12px}
+.reset{border:0;padding:8px 0;color:var(--accent);min-height:44px}
+.reset:hover{background:transparent;text-decoration:underline;text-underline-offset:4px}
+.message{margin:18px 0;padding:16px 18px;border-left:3px solid #71957d;background:#eaf0e6;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.message[data-state="error"]{background:#fff0e7;border-color:var(--accent);color:#85431f}
+.access-link{margin-top:12px}
+ul{list-style:none;padding:0;margin:0}
+.service{padding:26px 0;border-top:1px solid var(--line);display:grid;gap:16px}
+.date{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.date strong{display:block;font:800 34px "Manrope",sans-serif;letter-spacing:-1px;color:var(--ink)}
+.service-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h2{font-size:21px;letter-spacing:-.6px;margin:0;overflow-wrap:anywhere}
+.badge{display:inline-flex;padding:5px 11px;border-radius:30px;background:var(--sage);color:#28573e;font-size:11px;font-weight:700}
+.badge.ongoing{background:#f8e7d9;color:#85431f}
+.badge.cancelled{background:#f5e2df;color:#913d35}
+.badge.completed,.badge.neutral{background:#e7eae5;color:#53635c}
+.meta{display:flex;gap:10px 25px;flex-wrap:wrap;margin:13px 0;color:var(--muted);font-size:12px}
+details{margin-top:16px}
+summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:12px;min-height:30px}
+.description{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.8;color:var(--muted)}
+dl{display:flex;flex-wrap:wrap;gap:20px 36px;margin:20px 0}
+dt{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+dd{margin:7px 0 0;font-size:12px}
+.choose{margin-top:12px}
+.empty{padding:32px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.8;color:var(--muted)}
+footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.8}
+main{animation:reveal .5s both}
+@keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:650px){.filters{grid-template-columns:2fr 1fr 1fr}.service{grid-template-columns:90px 1fr;gap:24px}}
+@media(max-width:500px){header{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header id="moduleHeader">
+<div>
+<div class="eyebrow">Presenza · Calendario operativo</div>
+<h1>Filtro servizi.</h1>
+<p class="intro">Trova gli impegni della squadra, secondo le autorizzazioni del tuo account.</p>
+</div>
+</header>
+
+<form class="filters" id="filters" role="search" aria-label="Filtra servizi">
+<div>
+<label for="search">Titolo, luogo o descrizione</label>
+<input id="search" type="search" placeholder="Es. presidio, formazione…" autocomplete="off" disabled>
+</div>
+<div>
+<label for="period">Periodo</label>
+<select id="period" disabled>
+<option value="upcoming">Da oggi</option>
+<option value="past">Passati</option>
+<option value="all">Tutti</option>
+</select>
+</div>
+<div>
+<label for="status">Stato</label>
+<select id="status" disabled><option value="all">Tutti gli stati</option></select>
+</div>
+</form>
+
+<div id="message" class="message" role="status" aria-live="polite">Verifica dell’accesso in corso…</div>
+<a id="accessLink" class="access-link" href="./index.html" target="_top" hidden>Vai alla pagina di accesso</a>
+
+<div class="results">
+<span id="count" role="status" aria-live="polite"></span>
+<button id="reset" class="reset" type="button" disabled>Reimposta filtri</button>
+</div>
+<section id="panel" aria-label="Risultati dei servizi" aria-busy="true">
+<ul id="list"></ul>
+<p id="empty" class="empty" hidden></p>
+</section>
+<button id="refresh" class="refresh" type="button" disabled>Aggiorna servizi ?</button>
+<footer>
+Consultazione in sola lettura. Nessuna disponibilità viene salvata.
+Gli orari e gli stati sono quelli registrati nel calendario.
+</footer>
+<noscript><p>Abilita JavaScript per utilizzare il filtro servizi.</p></noscript>
+</main>
+
+<script type="module">
+const CONFIG = Object.freeze({
+  supabaseUrl: "https://eknasouqfxnjrxgukebe.supabase.co",
+  supabasePublicKey: "sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q",
+  servicesTitleColumn: "title", // Imposta "name" se il database usa quel campo.
+  pageSize: 500
+});
+
+const $ = id => document.getElementById(id);
+const aliases = {
+  programmato:"planned", planned:"planned",
+  in_corso:"ongoing", ongoing:"ongoing",
+  completato:"completed", completed:"completed",
+  annullato:"cancelled", cancelled:"cancelled"
+};
+const labels = {
+  planned:"Programmato", ongoing:"In corso",
+  completed:"Completato", cancelled:"Annullato"
+};
+
+let client = null, records = [], ready = false, loading = false;
+let revision = 0, timer, subscription, disposed = false;
+const embedded = new URLSearchParams(location.search).get("embedded") === "1";
+$("moduleHeader").hidden = embedded;
+
+function node(tag, className = "", text) {
+  const result = document.createElement(tag);
+  result.className = className;
+  if (text !== undefined) result.textContent = text;
+  return result;
+}
+function text(value, fallback = "") {
+  return typeof value === "string" && value.trim() ? value.trim() : fallback;
+}
+function statusKey(value) {
+  const key = text(value).toLowerCase();
+  return aliases[key] || key;
+}
+function todayKey() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+}
+function dateOf(value) {
+  if (!value) return null;
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? value+"T00:00:00" : value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+function formattedDate(value) {
+  const date = dateOf(value);
+  return date ? new Intl.DateTimeFormat("it-IT",{dateStyle:"long"}).format(date) : "Non registrata";
+}
+function notify(message, state = "ready") {
+  $("message").textContent = message;
+  $("message").dataset.state = state;
+  $("message").hidden = !message;
+}
+function enableFilters(enabled) {
+  ["search","period","status","reset"].forEach(id => $(id).disabled = !enabled);
+}
+function clearRecords() {
+  clearTimeout(timer);
+  records = [];
+  ready = false;
+  $("list").replaceChildren();
+  $("count").textContent = "";
+  $("empty").hidden = true;
+  enableFilters(false);
+}
+function requireAccess(message) {
+  revision++;
+  clearRecords();
+  notify(message,"error");
+  $("accessLink").hidden = false;
+}
+function sortServices(a,b) {
+  return text(a.service_date,"9999").localeCompare(text(b.service_date,"9999"))
+    || text(a.start_time,"99").localeCompare(text(b.start_time,"99"))
+    || String(a.id ?? "").localeCompare(String(b.id ?? ""));
+}
+function announceSelection(record) {
+  const detail = { serviceId: record.id };
+  window.dispatchEvent(new CustomEvent("presenza:service-selected",{detail}));
+  if (window.parent !== window) {
+    window.parent.postMessage({
+      type:"presenza:service-selected",
+      serviceId:record.id
+    }, location.origin);
+  }
+}
+function renderRecord(record) {
+  const item = node("li","service");
+  const date = dateOf(record.service_date);
+  const block = node("div","date");
+  if (date) {
+    block.append(
+      node("strong","",String(date.getDate()).padStart(2,"0")),
+      document.createTextNode(new Intl.DateTimeFormat("it-IT",{month:"short",year:"numeric"}).format(date))
+    );
+  } else block.textContent = "Data non disponibile";
+
+  const article = node("article");
+  const head = node("div","service-head");
+  const key = statusKey(record.status);
+  head.append(
+    node("h2","",text(record.title,"Servizio senza titolo")),
+    node("span","badge "+(labels[key] ? key : "neutral"),labels[key] || text(record.status,"Non specificato"))
+  );
+  const start = record.start_time ? String(record.start_time).slice(0,5) : "";
+  const end = record.end_time ? String(record.end_time).slice(0,5) : "";
+  const metadata = node("div","meta");
+  metadata.append(
+    node("span","",start && end ? `${start} – ${end}` : start ? `Dalle ${start}` : end ? `Fino alle ${end}` : "Orario non indicato"),
+    node("span","",text(record.location,"Luogo non indicato"))
+  );
+  const details = node("details");
+  details.append(
+    node("summary","","Informazioni operative"),
+    node("p","description",text(record.description,"Nessuna descrizione registrata."))
+  );
+  const audit = node("dl");
+  [["Creato il",record.created_at],["Ultimo aggiornamento",record.updated_at]].forEach(([label,value]) => {
+    const group = node("div");
+    group.append(node("dt","",label),node("dd","",formattedDate(value)));
+    audit.append(group);
+  });
+  details.append(audit);
+  article.append(head,metadata,details);
+  if (window.parent !== window) {
+    const button = node("button","choose","Seleziona servizio ?");
+    button.type = "button";
+    button.setAttribute("aria-label",`Seleziona ${text(record.title,"servizio senza titolo")}`);
+    button.addEventListener("click",() => announceSelection(record));
+    article.append(button);
+  }
+  item.append(block,article);
+  return item;
+}
+function populateStatuses() {
+  const previous = $("status").value;
+  const keys = [...new Set(records.map(r => statusKey(r.status)).filter(Boolean))];
+  keys.sort((a,b) => (labels[a] || a).localeCompare(labels[b] || b,"it"));
+  $("status").replaceChildren(new Option("Tutti gli stati","all"));
+  keys.forEach(key => $("status").add(new Option(labels[key] || key,key)));
+  $("status").value = keys.includes(previous) ? previous : "all";
+}
+function render() {
+  if (!ready) return;
+  const search = $("search").value.trim().toLocaleLowerCase("it");
+  const period = $("period").value;
+  const status = $("status").value;
+  const today = todayKey();
+  const filtered = records.filter(record => {
+    if (period === "upcoming" && (!record.service_date || record.service_date < today)) return false;
+    if (period === "past" && (!record.service_date || record.service_date >= today)) return false;
+    if (status !== "all" && statusKey(record.status) !== status) return false;
+    return !search || [record.title,record.location,record.description]
+      .some(value => text(value).toLocaleLowerCase("it").includes(search));
+  }).sort((a,b) => period === "past" ? -sortServices(a,b) : sortServices(a,b));
+  const fragment = document.createDocumentFragment();
+  filtered.forEach(record => fragment.append(renderRecord(record)));
+  $("list").replaceChildren(fragment);
+  $("count").textContent = `${filtered.length} servizi visibili su ${records.length} caricati`;
+  $("empty").hidden = filtered.length > 0;
+  $("empty").textContent = records.length
+    ? "Nessun servizio corrisponde ai filtri."
+    : "Nessun servizio visibile. L’elenco vuoto può dipendere dalle autorizzazioni del tuo account.";
+}
+async function load() {
+  if (loading || disposed) return;
+  loading = true;
+  const current = ++revision;
+  clearRecords();
+  $("refresh").disabled = true;
+  $("panel").setAttribute("aria-busy","true");
+  $("accessLink").hidden = true;
+  notify("Verifica dell’accesso e caricamento del calendario…");
+  try {
+    if (!["http:","https:"].includes(location.protocol)) throw new Error("protocol");
+    if (!client) {
+      const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+      if (disposed || current !== revision) return;
+      client = createClient(CONFIG.supabaseUrl,CONFIG.supabasePublicKey,{
+        auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}
+      });
+      const {data} = client.auth.onAuthStateChange((event,session) => {
+        if (event === "SIGNED_OUT") {
+          requireAccess("La sessione è terminata. Accedi nuovamente per consultare i servizi.");
+        } else if (event === "SIGNED_IN") {
+          // Non eseguire chiamate auth direttamente nel callback Supabase.
+          setTimeout(() => {
+            if (!disposed && !loading) load();
+          },0);
+        }
+      });
+      subscription = data.subscription;
+    }
+    const {data:auth,error:authError} = await client.auth.getUser();
+    if (disposed || current !== revision) return;
+    if (authError || !auth.user) {
+      requireAccess("Accesso non verificabile. Accedi dalla pagina di accesso e poi riapri il filtro.");
+      return;
+    }
+    if (!["title","name"].includes(CONFIG.servicesTitleColumn)) throw new Error("config");
+    const title = CONFIG.servicesTitleColumn === "name" ? "title:name" : "title";
+    const all = [];
+    let offset = 0;
+    while (true) {
+      const {data,error} = await client.from("services")
+        .select(`id,${title},description,service_date,start_time,end_time,location,status,created_by,created_at,updated_at`)
+        .order("service_date",{ascending:true,nullsFirst:false})
+        .order("start_time",{ascending:true,nullsFirst:false})
+        .order("id",{ascending:true})
+        .range(offset,offset+CONFIG.pageSize-1);
+      if (disposed || current !== revision) return;
+      if (error) throw error;
+      const page = data || [];
+      if (!page.length) break;
+      all.push(...page);
+      offset += page.length;
+    }
+    // Verifica che l'account non sia cambiato durante il caricamento.
+    const {data:verified,error:verifyError} = await client.auth.getUser();
+    if (disposed || current !== revision) return;
+    if (verifyError || verified.user?.id !== auth.user.id) {
+      requireAccess("La sessione è cambiata. Premi “Aggiorna servizi” per verificare nuovamente l’accesso.");
+      return;
+    }
+    records = all;
+    ready = true;
+    populateStatuses();
+    enableFilters(true);
+    render();
+    notify(`Calendario aggiornato alle ${new Intl.DateTimeFormat("it-IT",{hour:"2-digit",minute:"2-digit"}).format(new Date())}.`);
+  } catch (error) {
+    if (disposed || current !== revision) return;
+    clearRecords();
+    const messages = {
+      protocol:"Apri questo file tramite un server HTTP locale o HTTPS, non con file://.",
+      config:"Configurazione non valida: servicesTitleColumn deve essere title oppure name.",
+      "42703":"Una colonna non esiste. Verifica lo schema di services e CONFIG.servicesTitleColumn.",
+      "42P01":"La tabella services non è disponibile. Verifica lo schema del database.",
+      "42501":"Permessi insufficienti. Verifica i privilegi SELECT e le policy RLS."
+    };
+    notify(messages[error?.code] || messages[error?.message]
+      || "Impossibile caricare i servizi. Verifica connessione, configurazione e permessi SELECT/RLS, poi riprova.","error");
+  } finally {
+    loading = false;
+    $("refresh").disabled = false;
+    $("panel").setAttribute("aria-busy","false");
+  }
+}
+$("filters").addEventListener("submit",event => event.preventDefault());
+$("search").addEventListener("input",() => {
+  clearTimeout(timer);
+  timer = setTimeout(render,200);
+});
+["period","status"].forEach(id => $(id).addEventListener("change",render));
+$("reset").addEventListener("click",() => {
+  clearTimeout(timer);
+  $("search").value = "";
+  $("period").value = "upcoming";
+  $("status").value = "all";
+  render();
+});
+$("refresh").addEventListener("click",load);
+document.addEventListener("visibilitychange",() => {
+  if (document.visibilityState === "visible" && !disposed) load();
+});
+window.addEventListener("pagehide",() => {
+  disposed = true;
+  revision++;
+  clearRecords();
+  subscription?.unsubscribe();
+  subscription = null;
+});
+window.addEventListener("pageshow",event => {
+  if (event.persisted) location.reload();
+});
+
+// API locale, utile quando il file viene aperto direttamente.
+window.PresenzaFiltroServizi = Object.freeze({
+  aggiorna:load,
+  reimposta() { $("reset").click(); },
+  impostaFiltri({ricerca="",periodo="upcoming",stato="all"} = {}) {
+    if (!ready) return false;
+    $("search").value = String(ricerca);
+    $("period").value = ["upcoming","past","all"].includes(periodo) ? periodo : "upcoming";
+    $("status").value = [...$("status").options].some(option => option.value === stato) ? stato : "all";
+    render();
+    return true;
+  }
+});
+load();
+</script>
+</body>
+</html>
