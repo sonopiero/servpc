@@ -1,443 +1,589 @@
 <!DOCTYPE html>
 <!--
 FILE: filtro-servizi.html
+Sostituisce la versione precedente.
 
-MODULO AUTONOMO, IN SOLA LETTURA
-Salva questo file accanto a app.html, index.html e menu-principale.html.
-Usa la sessione Supabase già presente nel browser, sullo stesso sito.
+Usa la stessa configurazione Supabase di app.html e la sessione autenticata
+presente sullo stesso dominio. I filtri vengono eseguiti direttamente
+su Supabase; nessun dato dimostrativo viene generato.
 
-PER RICHIAMARLO DA UN'ALTRA PAGINA:
-<iframe
-  src="./filtro-servizi.html"
-  title="Filtro servizi"
-  style="width:100%;height:850px;border:0"
-  loading="lazy">
-</iframe>
+Mostra e filtra tutte le colonne di services tranne id.
+id viene recuperato solo come identificativo tecnico e per ordinamento stabile.
 
-Per una versione senza intestazione:
-src="./filtro-servizi.html?embedded=1"
+ATTENZIONE: internal_note e gli altri campi interni vengono richiesti
+esplicitamente, come richiesto. Verificare che gli utenti autorizzati
+possano effettivamente leggerli secondo le regole della propria organizzazione.
+Le policy RLS rimangono attive.
 
-Il modulo non salva disponibilità e non modifica servizi.
-Le autorizzazioni effettive sono sempre quelle del database (SELECT/RLS).
-Non inserire mai una chiave service_role in questo file.
+Richiamo da app.html:
+<iframe src="./filtro-servizi.html?embedded=1"
+        title="Filtro completo servizi"
+        style="width:100%;height:950px;border:0"></iframe>
 
-EVENTO FACOLTATIVO PER LA PAGINA OSPITANTE:
-window.addEventListener("message", event => {
-  const frame = document.querySelector('iframe[title="Filtro servizi"]');
-  if (event.origin !== location.origin ||
-      event.source !== frame?.contentWindow) return;
-  if (event.data?.type === "presenza:service-selected") {
-    console.log("Servizio selezionato:", event.data.serviceId);
-  }
-});
+È possibile anche aprire questo file direttamente, dopo l'accesso.
 -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#183a3b">
-<title>Filtro servizi — Presenza</title>
+<title>Ricerca servizi — Presenza</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#183a3b;--muted:#617570;--paper:#f5f6f2;--line:#dce4dc;--accent:#ad4b22;--sage:#e3ecdf}
+:root{--ink:#183a3b;--muted:#63756d;--paper:#f5f6f2;--line:#d6dfd4;--accent:#a64422;--white:#fff}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+main{max-width:1400px;margin:auto;padding:clamp(18px,4vw,48px);animation:enter .4s both}
+h1,h2{font-family:"Manrope",sans-serif}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.7px;margin:12px 0}
+h2{font-size:20px;letter-spacing:-.6px;margin:0}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+header p,.help{color:var(--muted);font-size:13px;line-height:1.8}
+header{margin-bottom:28px}
 button,input,select{font:inherit}
-button,a,input,select{ -webkit-tap-highlight-color:transparent}
-button{cursor:pointer;transition:background .2s,transform .2s}
+button,a,input,select{min-height:44px}
+button{cursor:pointer;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink);padding:10px 16px;font-weight:700;font-size:12px;transition:background .2s,transform .2s}
+button:hover{background:#e3e9df}
 button:active{transform:scale(.98)}
-button:disabled{opacity:.55;cursor:wait}
-:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-main{max-width:1180px;margin:auto;padding:clamp(20px,4vw,52px)}
-header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:30px}
-.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--accent)}
-h1,h2,h3{font-family:"Manrope",sans-serif}
-h1{font-size:clamp(32px,5vw,52px);letter-spacing:-1.8px;margin:10px 0}
-.intro{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
-button,.access-link{border:1px solid var(--line);border-radius:6px;padding:11px 16px;background:transparent;color:var(--ink);font-size:12px;font-weight:700;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-button:hover,.access-link:hover{background:#e4eae1}
-.refresh{background:var(--ink);color:white;border-color:var(--ink)}
-.refresh:hover{background:#2c5553}
-.filters{display:grid;gap:18px;padding:24px 0;border-block:1px solid var(--line)}
-label{display:block;margin-bottom:8px;font-size:11px;font-weight:700}
-input,select{width:100%;min-height:46px;border:1px solid #cbd6cb;border-radius:6px;padding:11px 12px;background:white;color:var(--ink)}
-.results{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0;color:var(--muted);font-size:12px}
-.reset{border:0;padding:8px 0;color:var(--accent);min-height:44px}
-.reset:hover{background:transparent;text-decoration:underline;text-underline-offset:4px}
-.message{margin:18px 0;padding:16px 18px;border-left:3px solid #71957d;background:#eaf0e6;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
-.message[data-state="error"]{background:#fff0e7;border-color:var(--accent);color:#85431f}
-.access-link{margin-top:12px}
-ul{list-style:none;padding:0;margin:0}
-.service{padding:26px 0;border-top:1px solid var(--line);display:grid;gap:16px}
-.date{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
-.date strong{display:block;font:800 34px "Manrope",sans-serif;letter-spacing:-1px;color:var(--ink)}
-.service-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
-h2{font-size:21px;letter-spacing:-.6px;margin:0;overflow-wrap:anywhere}
-.badge{display:inline-flex;padding:5px 11px;border-radius:30px;background:var(--sage);color:#28573e;font-size:11px;font-weight:700}
-.badge.ongoing{background:#f8e7d9;color:#85431f}
-.badge.cancelled{background:#f5e2df;color:#913d35}
-.badge.completed,.badge.neutral{background:#e7eae5;color:#53635c}
-.meta{display:flex;gap:10px 25px;flex-wrap:wrap;margin:13px 0;color:var(--muted);font-size:12px}
-details{margin-top:16px}
-summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:12px;min-height:30px}
-.description{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.8;color:var(--muted)}
-dl{display:flex;flex-wrap:wrap;gap:20px 36px;margin:20px 0}
-dt{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
-dd{margin:7px 0 0;font-size:12px}
-.choose{margin-top:12px}
-.empty{padding:32px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.8;color:var(--muted)}
-footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.8}
-main{animation:reveal .5s both}
-@keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(min-width:650px){.filters{grid-template-columns:2fr 1fr 1fr}.service{grid-template-columns:90px 1fr;gap:24px}}
-@media(max-width:500px){header{align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.primary:hover{background:#315755}
+label{display:block;font-size:11px;font-weight:700;margin-bottom:8px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5c8;border-radius:5px;background:white;color:var(--ink);font-size:13px}
+fieldset{border:0;margin:0;padding:0}
+.quick{display:grid;gap:18px;padding:22px 0;border-block:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin:25px 0 8px}
+.conditions{list-style:none;margin:0;padding:0}
+.condition{display:grid;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.condition .remove{align-self:end;color:var(--accent)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0}
+.help{margin:8px 0}
+.message{padding:16px 18px;margin:18px 0;background:#e8eee3;border-left:3px solid #779378;font-size:13px;line-height:1.7}
+.message[data-state="error"]{background:#fff0e9;border-color:var(--accent);color:#873919}
+.results-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 16px}
+.count{font-size:12px;color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);background:var(--white);max-height:650px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+caption{text-align:left;padding:15px;font-weight:700;color:var(--muted)}
+th{background:#eaf0e5;position:sticky;top:0;text-align:left;font-size:10px;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;z-index:1}
+th,td{padding:15px;border-bottom:1px solid var(--line);vertical-align:top;min-width:150px}
+td{max-width:340px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.65}
+tbody tr:hover{background:#f7f9f4}
+td.empty-value{color:#8c968b}
+.pagination{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin:18px 0}
+.pagination span{font-size:12px;color:var(--muted)}
+.empty{padding:28px 0;color:var(--muted);font-size:14px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-size:11px;line-height:1.8;color:var(--muted)}
+.access{color:var(--accent);display:inline-flex;align-items:center;font-weight:700;font-size:13px}
+@media(min-width:700px){.quick{grid-template-columns:2fr 1fr 1fr}.condition{grid-template-columns:1.2fr 1fr 1.6fr auto}}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<header id="moduleHeader">
-<div>
-<div class="eyebrow">Presenza · Calendario operativo</div>
-<h1>Filtro servizi.</h1>
-<p class="intro">Trova gli impegni della squadra, secondo le autorizzazioni del tuo account.</p>
-</div>
+<header id="header">
+<div class="eyebrow">Presenza · Consultazione operativa</div>
+<h1>Tutti i campi. Una ricerca.</h1>
+<p>Filtra i servizi direttamente su Supabase. I risultati mostrano tutti i campi, escluso l’identificativo tecnico del servizio.</p>
 </header>
 
-<form class="filters" id="filters" role="search" aria-label="Filtra servizi">
+<form id="form">
+<fieldset id="controls" disabled>
+<div class="quick">
 <div>
-<label for="search">Titolo, luogo o descrizione</label>
-<input id="search" type="search" placeholder="Es. presidio, formazione…" autocomplete="off" disabled>
+<label for="quickSearch">Ricerca rapida nel titolo</label>
+<input id="quickSearch" type="search" placeholder="Es. presidio sanitario" autocomplete="off">
 </div>
 <div>
-<label for="period">Periodo</label>
-<select id="period" disabled>
+<label for="quickPeriod">Periodo · data del servizio</label>
+<select id="quickPeriod">
+<option value="all">Tutti i periodi</option>
 <option value="upcoming">Da oggi</option>
-<option value="past">Passati</option>
-<option value="all">Tutti</option>
+<option value="past">Prima di oggi</option>
 </select>
 </div>
 <div>
-<label for="status">Stato</label>
-<select id="status" disabled><option value="all">Tutti gli stati</option></select>
+<label for="quickStatus">Stato</label>
+<input id="quickStatus" list="statuses" placeholder="Tutti gli stati" autocomplete="off">
+<datalist id="statuses">
+<option value="planned"></option>
+<option value="ongoing"></option>
+<option value="completed"></option>
+<option value="cancelled"></option>
+<option value="programmato"></option>
+<option value="in_corso"></option>
+<option value="completato"></option>
+<option value="annullato"></option>
+</datalist>
 </div>
+</div>
+
+<div class="section-head">
+<h2>Filtri su tutti i campi</h2>
+<button id="addCondition" type="button">+ Aggiungi condizione</button>
+</div>
+<p class="help">Scegli campo, operatore e valore. Tutte le condizioni sono combinate con AND: devono essere soddisfatte insieme. Per un intervallo, aggiungi due condizioni sullo stesso campo.</p>
+<p class="help">Lo stato deve corrispondere al valore effettivo dell’enumerazione nel database. Gli identificativi richiedono un UUID completo.</p>
+<ul id="conditions" class="conditions"></ul>
+
+<div class="quick">
+<div>
+<label for="sortField">Ordina per</label>
+<select id="sortField"></select>
+</div>
+<div>
+<label for="sortDirection">Direzione</label>
+<select id="sortDirection">
+<option value="asc">Crescente</option>
+<option value="desc">Decrescente</option>
+</select>
+</div>
+<div>
+<label for="pageSize">Risultati per pagina</label>
+<select id="pageSize">
+<option value="25">25</option>
+<option value="50" selected>50</option>
+<option value="100">100</option>
+</select>
+</div>
+</div>
+<div class="actions">
+<button class="primary" type="submit">Cerca su Supabase ?</button>
+<button id="reset" type="button">Reimposta</button>
+<span class="help">Le modifiche vengono applicate premendo Cerca.</span>
+</div>
+</fieldset>
 </form>
 
-<div id="message" class="message" role="status" aria-live="polite">Verifica dell’accesso in corso…</div>
-<a id="accessLink" class="access-link" href="./index.html" target="_top" hidden>Vai alla pagina di accesso</a>
+<div id="message" class="message" role="status" aria-live="polite">Verifica della sessione…</div>
+<a id="access" class="access" href="./menu-principale.html" target="_top" hidden>Torna al menu principale per accedere ?</a>
+<button id="retry" type="button" hidden>Riprova accesso</button>
 
-<div class="results">
-<span id="count" role="status" aria-live="polite"></span>
-<button id="reset" class="reset" type="button" disabled>Reimposta filtri</button>
+<section id="results" aria-label="Risultati della ricerca" aria-busy="false">
+<div class="results-bar">
+<h2>Dati estratti da Supabase</h2>
+<span id="count" class="count" role="status" aria-live="polite">Nessuna ricerca completata.</span>
 </div>
-<section id="panel" aria-label="Risultati dei servizi" aria-busy="true">
-<ul id="list"></ul>
+<div id="tableWrap" class="table-wrap" role="region" aria-label="Tabella servizi, scorrimento orizzontale" tabindex="0" hidden>
+<table>
+<caption>Tutti i campi del servizio · scorri orizzontalmente per visualizzarli</caption>
+<thead><tr id="tableHead"></tr></thead>
+<tbody id="tableBody"></tbody>
+</table>
+</div>
 <p id="empty" class="empty" hidden></p>
+<div class="pagination">
+<button id="previous" type="button" disabled>? Precedente</button>
+<span id="pageLabel">Pagina —</span>
+<button id="next" type="button" disabled>Successiva ?</button>
+</div>
 </section>
-<button id="refresh" class="refresh" type="button" disabled>Aggiorna servizi ?</button>
+
 <footer>
-Consultazione in sola lettura. Nessuna disponibilità viene salvata.
-Gli orari e gli stati sono quelli registrati nel calendario.
+Modulo autonomo, in sola lettura. Non modifica servizi o disponibilità.
+Le autorizzazioni SELECT e RLS di Supabase rimangono applicate.
+I campi testuali e gli UUID vengono mostrati come registrati nel database.
 </footer>
-<noscript><p>Abilita JavaScript per utilizzare il filtro servizi.</p></noscript>
+<noscript>Abilita JavaScript per utilizzare il modulo.</noscript>
 </main>
 
 <script type="module">
-const CONFIG = Object.freeze({
+const CONFIG = {
   supabaseUrl: "https://eknasouqfxnjrxgukebe.supabase.co",
-  supabasePublicKey: "sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q",
-  servicesTitleColumn: "title", // Imposta "name" se il database usa quel campo.
-  pageSize: 500
-});
+  supabasePublicKey: "sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q"
+};
 
+const FIELDS = [
+  {key:"title",label:"Titolo",type:"text"},
+  {key:"description",label:"Descrizione",type:"text"},
+  {key:"service_date",label:"Data del servizio",type:"date"},
+  {key:"end_date",label:"Data di fine",type:"date"},
+  {key:"start_time",label:"Ora di inizio",type:"time"},
+  {key:"end_time",label:"Ora di fine",type:"time"},
+  {key:"location",label:"Luogo",type:"text"},
+  {key:"status",label:"Stato",type:"enum"},
+  {key:"created_by",label:"Creato da · UUID",type:"uuid"},
+  {key:"created_at",label:"Creato il",type:"datetime"},
+  {key:"updated_at",label:"Aggiornato il",type:"datetime"},
+  {key:"internal_note",label:"Nota interna",type:"text"},
+  {key:"requester_id",label:"Richiedente · UUID",type:"uuid"},
+  {key:"authorized_by",label:"Autorizzato da · UUID",type:"uuid"},
+  {key:"equipment",label:"Attrezzatura",type:"text"}
+];
+const FIELD_MAP = new Map(FIELDS.map(field => [field.key,field]));
+const OP_LABELS = {
+  contains:"Contiene",eq:"Uguale a",neq:"Diverso da",
+  gt:"Maggiore di",gte:"Maggiore o uguale",
+  lt:"Minore di",lte:"Minore o uguale",
+  isnull:"Non compilato (NULL)",notnull:"Compilato (non NULL)"
+};
 const $ = id => document.getElementById(id);
-const aliases = {
-  programmato:"planned", planned:"planned",
-  in_corso:"ongoing", ongoing:"ongoing",
-  completato:"completed", completed:"completed",
-  annullato:"cancelled", cancelled:"cancelled"
-};
-const labels = {
-  planned:"Programmato", ongoing:"In corso",
-  completed:"Completato", cancelled:"Annullato"
-};
+let client, subscription, userId, generation = 0, conditionSequence = 0;
+let activeQuery = null, page = 0, total = 0, busy = false, hasNext = false;
 
-let client = null, records = [], ready = false, loading = false;
-let revision = 0, timer, subscription, disposed = false;
-const embedded = new URLSearchParams(location.search).get("embedded") === "1";
-$("moduleHeader").hidden = embedded;
-
-function node(tag, className = "", text) {
-  const result = document.createElement(tag);
-  result.className = className;
-  if (text !== undefined) result.textContent = text;
-  return result;
+function create(tag,className="",text) {
+  const element = document.createElement(tag);
+  element.className = className;
+  if(text !== undefined) element.textContent = text;
+  return element;
 }
-function text(value, fallback = "") {
-  return typeof value === "string" && value.trim() ? value.trim() : fallback;
-}
-function statusKey(value) {
-  const key = text(value).toLowerCase();
-  return aliases[key] || key;
+function message(text,state="ready") {
+  $("message").textContent = text;
+  $("message").dataset.state = state;
+  $("message").hidden = !text;
 }
 function todayKey() {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+  const date = new Date();
+  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
 }
-function dateOf(value) {
-  if (!value) return null;
-  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? value+"T00:00:00" : value);
-  return Number.isNaN(date.getTime()) ? null : date;
+function updatePagination() {
+  $("previous").disabled = busy || !activeQuery || page === 0;
+  $("next").disabled = busy || !hasNext;
 }
-function formattedDate(value) {
-  const date = dateOf(value);
-  return date ? new Intl.DateTimeFormat("it-IT",{dateStyle:"long"}).format(date) : "Non registrata";
+function setBusy(value) {
+  busy = value;
+  $("controls").disabled = value || !userId;
+  $("results").setAttribute("aria-busy",String(value));
+  updatePagination();
 }
-function notify(message, state = "ready") {
-  $("message").textContent = message;
-  $("message").dataset.state = state;
-  $("message").hidden = !message;
-}
-function enableFilters(enabled) {
-  ["search","period","status","reset"].forEach(id => $(id).disabled = !enabled);
-}
-function clearRecords() {
-  clearTimeout(timer);
-  records = [];
-  ready = false;
-  $("list").replaceChildren();
-  $("count").textContent = "";
+function clearResults() {
+  $("tableBody").replaceChildren();
+  $("tableWrap").hidden = true;
   $("empty").hidden = true;
-  enableFilters(false);
+  $("count").textContent = "Nessuna ricerca completata.";
+  $("pageLabel").textContent = "Pagina —";
+  activeQuery = null;
+  hasNext = false;
+  updatePagination();
 }
-function requireAccess(message) {
-  revision++;
-  clearRecords();
-  notify(message,"error");
-  $("accessLink").hidden = false;
+function loseSession(text) {
+  generation++;
+  userId = null;
+  clearResults();
+  setBusy(false);
+  message(text,"error");
+  $("access").hidden = false;
+  $("retry").hidden = false;
 }
-function sortServices(a,b) {
-  return text(a.service_date,"9999").localeCompare(text(b.service_date,"9999"))
-    || text(a.start_time,"99").localeCompare(text(b.start_time,"99"))
-    || String(a.id ?? "").localeCompare(String(b.id ?? ""));
+function fillFields(select) {
+  FIELDS.forEach(field => select.add(new Option(field.label,field.key)));
 }
-function announceSelection(record) {
-  const detail = { serviceId: record.id };
-  window.dispatchEvent(new CustomEvent("presenza:service-selected",{detail}));
-  if (window.parent !== window) {
-    window.parent.postMessage({
-      type:"presenza:service-selected",
-      serviceId:record.id
-    }, location.origin);
-  }
-}
-function renderRecord(record) {
-  const item = node("li","service");
-  const date = dateOf(record.service_date);
-  const block = node("div","date");
-  if (date) {
-    block.append(
-      node("strong","",String(date.getDate()).padStart(2,"0")),
-      document.createTextNode(new Intl.DateTimeFormat("it-IT",{month:"short",year:"numeric"}).format(date))
-    );
-  } else block.textContent = "Data non disponibile";
+fillFields($("sortField"));
+$("sortField").value = "service_date";
+FIELDS.forEach(field => {
+  const th = create("th","",field.label);
+  th.scope = "col";
+  th.title = field.key;
+  $("tableHead").append(th);
+});
+$("header").hidden = new URLSearchParams(location.search).get("embedded") === "1";
 
-  const article = node("article");
-  const head = node("div","service-head");
-  const key = statusKey(record.status);
-  head.append(
-    node("h2","",text(record.title,"Servizio senza titolo")),
-    node("span","badge "+(labels[key] ? key : "neutral"),labels[key] || text(record.status,"Non specificato"))
-  );
-  const start = record.start_time ? String(record.start_time).slice(0,5) : "";
-  const end = record.end_time ? String(record.end_time).slice(0,5) : "";
-  const metadata = node("div","meta");
-  metadata.append(
-    node("span","",start && end ? `${start} – ${end}` : start ? `Dalle ${start}` : end ? `Fino alle ${end}` : "Orario non indicato"),
-    node("span","",text(record.location,"Luogo non indicato"))
-  );
-  const details = node("details");
-  details.append(
-    node("summary","","Informazioni operative"),
-    node("p","description",text(record.description,"Nessuna descrizione registrata."))
-  );
-  const audit = node("dl");
-  [["Creato il",record.created_at],["Ultimo aggiornamento",record.updated_at]].forEach(([label,value]) => {
-    const group = node("div");
-    group.append(node("dt","",label),node("dd","",formattedDate(value)));
-    audit.append(group);
+function addCondition(initialField="title") {
+  const id = ++conditionSequence;
+  const row = create("li","condition");
+  const fieldGroup = create("div");
+  const fieldLabel = create("label","","Campo");
+  const field = create("select");
+  field.id = `field-${id}`;
+  fieldLabel.htmlFor = field.id;
+  field.className = "field";
+  fillFields(field);
+  field.value = FIELD_MAP.has(initialField) ? initialField : "title";
+  fieldGroup.append(fieldLabel,field);
+
+  const operatorGroup = create("div");
+  const operatorLabel = create("label","","Operatore");
+  const operator = create("select","operator");
+  operator.id = `operator-${id}`;
+  operatorLabel.htmlFor = operator.id;
+  operatorGroup.append(operatorLabel,operator);
+
+  const valueGroup = create("div");
+  const valueLabel = create("label","","Valore");
+  const input = create("input","value");
+  input.id = `value-${id}`;
+  valueLabel.htmlFor = input.id;
+  valueGroup.append(valueLabel,input);
+
+  const remove = create("button","remove","Rimuovi");
+  remove.type = "button";
+  remove.setAttribute("aria-label",`Rimuovi condizione ${id}`);
+  remove.addEventListener("click",() => {
+    row.remove();
+    $("addCondition").focus();
   });
-  details.append(audit);
-  article.append(head,metadata,details);
-  if (window.parent !== window) {
-    const button = node("button","choose","Seleziona servizio ?");
-    button.type = "button";
-    button.setAttribute("aria-label",`Seleziona ${text(record.title,"servizio senza titolo")}`);
-    button.addEventListener("click",() => announceSelection(record));
-    article.append(button);
+  function updateValue() {
+    const type = FIELD_MAP.get(field.value).type;
+    const nullOperator = ["isnull","notnull"].includes(operator.value);
+    input.hidden = nullOperator;
+    valueLabel.hidden = nullOperator;
+    input.required = !nullOperator;
+    input.type = type === "date" ? "date" : type === "time" ? "time"
+      : type === "datetime" ? "datetime-local" : "text";
+    input.step = type === "time" || type === "datetime" ? "1" : "any";
+    input.placeholder = type === "uuid" ? "UUID completo"
+      : type === "enum" ? "Valore dello stato nel database" : "Inserisci un valore";
+    if(type === "enum") input.setAttribute("list","statuses");
+    else input.removeAttribute("list");
   }
-  item.append(block,article);
-  return item;
+  function updateField() {
+    const type = FIELD_MAP.get(field.value).type;
+    const operators = type === "text"
+      ? ["contains","eq","neq","isnull","notnull"]
+      : ["uuid","enum"].includes(type)
+        ? ["eq","neq","isnull","notnull"]
+        : ["eq","neq","gt","gte","lt","lte","isnull","notnull"];
+    operator.replaceChildren();
+    operators.forEach(key => operator.add(new Option(OP_LABELS[key],key)));
+    input.value = "";
+    updateValue();
+  }
+  field.addEventListener("change",updateField);
+  operator.addEventListener("change",updateValue);
+  row.append(fieldGroup,operatorGroup,valueGroup,remove);
+  $("conditions").append(row);
+  updateField();
+  return row;
 }
-function populateStatuses() {
-  const previous = $("status").value;
-  const keys = [...new Set(records.map(r => statusKey(r.status)).filter(Boolean))];
-  keys.sort((a,b) => (labels[a] || a).localeCompare(labels[b] || b,"it"));
-  $("status").replaceChildren(new Option("Tutti gli stati","all"));
-  keys.forEach(key => $("status").add(new Option(labels[key] || key,key)));
-  $("status").value = keys.includes(previous) ? previous : "all";
+
+function collectQuery() {
+  const conditions = [...$("conditions").children].map(row => {
+    const key = row.querySelector(".field").value;
+    const operator = row.querySelector(".operator").value;
+    let value = row.querySelector(".value").value.trim();
+    const field = FIELD_MAP.get(key);
+    if(!["isnull","notnull"].includes(operator)) {
+      if(!value) throw new Error(`Inserisci il valore per “${field.label}”.`);
+      if(field.type === "uuid" &&
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)) {
+        throw new Error(`“${field.label}” richiede un UUID completo valido.`);
+      }
+      if(field.type === "datetime") {
+        const parsed = new Date(value);
+        if(Number.isNaN(parsed.getTime())) throw new Error(`Data non valida: ${field.label}.`);
+        value = parsed.toISOString();
+      }
+    }
+    return {key,operator,value};
+  });
+  const quickTitle = $("quickSearch").value.trim();
+  if(quickTitle) conditions.push({key:"title",operator:"contains",value:quickTitle});
+  const period = $("quickPeriod").value;
+  if(period !== "all") conditions.push({
+    key:"service_date",operator:period === "upcoming" ? "gte" : "lt",value:todayKey()
+  });
+  const status = $("quickStatus").value.trim();
+  if(status) conditions.push({key:"status",operator:"eq",value:status});
+  return {
+    conditions,
+    sort:$("sortField").value,
+    ascending:$("sortDirection").value === "asc",
+    pageSize:Number($("pageSize").value)
+  };
 }
-function render() {
-  if (!ready) return;
-  const search = $("search").value.trim().toLocaleLowerCase("it");
-  const period = $("period").value;
-  const status = $("status").value;
-  const today = todayKey();
-  const filtered = records.filter(record => {
-    if (period === "upcoming" && (!record.service_date || record.service_date < today)) return false;
-    if (period === "past" && (!record.service_date || record.service_date >= today)) return false;
-    if (status !== "all" && statusKey(record.status) !== status) return false;
-    return !search || [record.title,record.location,record.description]
-      .some(value => text(value).toLocaleLowerCase("it").includes(search));
-  }).sort((a,b) => period === "past" ? -sortServices(a,b) : sortServices(a,b));
+function applyCondition(query,condition) {
+  const {key,operator,value} = condition;
+  if(operator === "isnull") return query.is(key,null);
+  if(operator === "notnull") return query.not(key,"is",null);
+  if(operator === "contains") {
+    // Cerca testo letterale, senza usare % e _ come wildcard dell'utente.
+    const escaped = value.replace(/\\/g,"\\\\").replace(/%/g,"\\%").replace(/_/g,"\\_");
+    return query.ilike(key,`%${escaped}%`);
+  }
+  return query[operator](key,value);
+}
+function formatValue(value,field) {
+  if(value === null || value === undefined) return "—";
+  if(field.type === "datetime") {
+    const date = new Date(value);
+    if(!Number.isNaN(date.getTime())) return new Intl.DateTimeFormat("it-IT",{
+      dateStyle:"short",timeStyle:"medium"
+    }).format(date);
+  }
+  if(field.type === "date") {
+    const date = new Date(`${value}T00:00:00`);
+    if(!Number.isNaN(date.getTime())) return new Intl.DateTimeFormat("it-IT",{
+      dateStyle:"short"
+    }).format(date);
+  }
+  return String(value);
+}
+function displayRows(rows) {
   const fragment = document.createDocumentFragment();
-  filtered.forEach(record => fragment.append(renderRecord(record)));
-  $("list").replaceChildren(fragment);
-  $("count").textContent = `${filtered.length} servizi visibili su ${records.length} caricati`;
-  $("empty").hidden = filtered.length > 0;
-  $("empty").textContent = records.length
-    ? "Nessun servizio corrisponde ai filtri."
-    : "Nessun servizio visibile. L’elenco vuoto può dipendere dalle autorizzazioni del tuo account.";
+  rows.forEach(record => {
+    const tr = create("tr");
+    FIELDS.forEach(field => {
+      const value = record[field.key];
+      const td = create("td",value == null ? "empty-value" : "",formatValue(value,field));
+      if(field.type === "datetime" && value) td.title = String(value);
+      tr.append(td);
+    });
+    fragment.append(tr);
+  });
+  $("tableBody").replaceChildren(fragment);
+  $("tableWrap").hidden = rows.length === 0;
+  $("empty").hidden = rows.length > 0;
+  $("empty").textContent = "Nessun servizio corrisponde alla ricerca tra le righe autorizzate per il tuo account. Non vengono mostrati dati dimostrativi.";
+  const first = rows.length ? page * activeQuery.pageSize + 1 : 0;
+  const last = rows.length ? page * activeQuery.pageSize + rows.length : 0;
+  $("count").textContent = `${total} risultati · visualizzati ${first}–${last}`;
+  $("pageLabel").textContent = `Pagina ${page+1} di ${Math.max(1,Math.ceil(total/activeQuery.pageSize))}`;
 }
-async function load() {
-  if (loading || disposed) return;
-  loading = true;
-  const current = ++revision;
-  clearRecords();
-  $("refresh").disabled = true;
-  $("panel").setAttribute("aria-busy","true");
-  $("accessLink").hidden = true;
-  notify("Verifica dell’accesso e caricamento del calendario…");
+function databaseMessage(error) {
+  const known = {
+    "42501":"Permessi insufficienti. Verifica SELECT, RLS e i permessi sulle funzioni utilizzate dalle policy.",
+    "42703":"Una colonna richiesta non esiste nella tabella services.",
+    "42P01":"La tabella services non è disponibile.",
+    "22P02":"Valore non valido: controlla lo stato del servizio e gli UUID.",
+    "22007":"Formato di data o ora non valido."
+  };
+  return `${known[error?.code] || "Lettura Supabase non riuscita. Verifica rete e autorizzazioni."}${error?.code ? ` Codice: ${error.code}.` : ""}`;
+}
+
+async function fetchPage(targetPage) {
+  if(busy || !userId || !activeQuery) return;
+  const request = ++generation;
+  const expectedUser = userId;
+  const snapshot = activeQuery;
+  setBusy(true);
+  message("Query in esecuzione su Supabase…");
+  // Non mantenere risultati di una ricerca precedente durante una nuova query.
+  $("tableBody").replaceChildren();
+  $("tableWrap").hidden = true;
+  $("empty").hidden = true;
+  $("count").textContent = "Caricamento…";
   try {
-    if (!["http:","https:"].includes(location.protocol)) throw new Error("protocol");
-    if (!client) {
-      const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
-      if (disposed || current !== revision) return;
+    const {data:auth,error:authError} = await client.auth.getUser();
+    if(request !== generation) return;
+    if(authError || auth.user?.id !== expectedUser) {
+      loseSession("La sessione non è più valida oppure l’account è cambiato. Accedi nuovamente.");
+      return;
+    }
+    let query = client.from("services")
+      .select(["id",...FIELDS.map(field => field.key)].join(","),{count:"exact"});
+    snapshot.conditions.forEach(condition => { query = applyCondition(query,condition); });
+    query = query.order(snapshot.sort,{ascending:snapshot.ascending,nullsFirst:false})
+      .order("id",{ascending:true})
+      .range(targetPage*snapshot.pageSize,(targetPage+1)*snapshot.pageSize-1);
+    const {data,error,count} = await query;
+    if(request !== generation) return;
+    if(error) throw error;
+
+    const {data:verified,error:verifyError} = await client.auth.getUser();
+    if(request !== generation) return;
+    if(verifyError || verified.user?.id !== expectedUser) {
+      loseSession("La sessione è cambiata durante la ricerca. Accedi nuovamente.");
+      return;
+    }
+    page = targetPage;
+    total = count ?? 0;
+    hasNext = (page+1)*snapshot.pageSize < total;
+    displayRows(data || []);
+    message(`Dati estratti da Supabase alle ${new Intl.DateTimeFormat("it-IT",{
+      hour:"2-digit",minute:"2-digit",second:"2-digit"
+    }).format(new Date())}. ${snapshot.conditions.length} condizioni applicate.`);
+  } catch(error) {
+    if(request !== generation) return;
+    hasNext = false;
+    $("count").textContent = "Ricerca non completata.";
+    $("pageLabel").textContent = "Pagina —";
+    message(databaseMessage(error),"error");
+  } finally {
+    if(request === generation) setBusy(false);
+  }
+}
+async function initialize() {
+  if(busy) return;
+  const request = ++generation;
+  setBusy(true);
+  message("Verifica della sessione autenticata…");
+  $("access").hidden = true;
+  $("retry").hidden = true;
+  try {
+    if(!["http:","https:"].includes(location.protocol)) {
+      throw new Error("Apri il modulo tramite HTTP o HTTPS, non tramite file://.");
+    }
+    if(!client) {
+      const {createClient} = await import("https://esm.sh/@supabase/supabase-js@2");
+      if(request !== generation) return;
       client = createClient(CONFIG.supabaseUrl,CONFIG.supabasePublicKey,{
         auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}
       });
-      const {data} = client.auth.onAuthStateChange((event,session) => {
-        if (event === "SIGNED_OUT") {
-          requireAccess("La sessione è terminata. Accedi nuovamente per consultare i servizi.");
-        } else if (event === "SIGNED_IN") {
-          // Non eseguire chiamate auth direttamente nel callback Supabase.
-          setTimeout(() => {
-            if (!disposed && !loading) load();
-          },0);
-        }
+      const {data} = client.auth.onAuthStateChange(event => {
+        if(event === "SIGNED_OUT") loseSession("Sessione terminata. Torna al menu principale per accedere.");
       });
       subscription = data.subscription;
     }
-    const {data:auth,error:authError} = await client.auth.getUser();
-    if (disposed || current !== revision) return;
-    if (authError || !auth.user) {
-      requireAccess("Accesso non verificabile. Accedi dalla pagina di accesso e poi riapri il filtro.");
+    const {data,error} = await client.auth.getUser();
+    if(request !== generation) return;
+    if(error || !data.user) {
+      loseSession("Nessuna sessione verificata. Accedi sullo stesso sito usato da app.html e riapri il modulo.");
       return;
     }
-    if (!["title","name"].includes(CONFIG.servicesTitleColumn)) throw new Error("config");
-    const title = CONFIG.servicesTitleColumn === "name" ? "title:name" : "title";
-    const all = [];
-    let offset = 0;
-    while (true) {
-      const {data,error} = await client.from("services")
-        .select(`id,${title},description,service_date,start_time,end_time,location,status,created_by,created_at,updated_at`)
-        .order("service_date",{ascending:true,nullsFirst:false})
-        .order("start_time",{ascending:true,nullsFirst:false})
-        .order("id",{ascending:true})
-        .range(offset,offset+CONFIG.pageSize-1);
-      if (disposed || current !== revision) return;
-      if (error) throw error;
-      const page = data || [];
-      if (!page.length) break;
-      all.push(...page);
-      offset += page.length;
-    }
-    // Verifica che l'account non sia cambiato durante il caricamento.
-    const {data:verified,error:verifyError} = await client.auth.getUser();
-    if (disposed || current !== revision) return;
-    if (verifyError || verified.user?.id !== auth.user.id) {
-      requireAccess("La sessione è cambiata. Premi “Aggiorna servizi” per verificare nuovamente l’accesso.");
-      return;
-    }
-    records = all;
-    ready = true;
-    populateStatuses();
-    enableFilters(true);
-    render();
-    notify(`Calendario aggiornato alle ${new Intl.DateTimeFormat("it-IT",{hour:"2-digit",minute:"2-digit"}).format(new Date())}.`);
-  } catch (error) {
-    if (disposed || current !== revision) return;
-    clearRecords();
-    const messages = {
-      protocol:"Apri questo file tramite un server HTTP locale o HTTPS, non con file://.",
-      config:"Configurazione non valida: servicesTitleColumn deve essere title oppure name.",
-      "42703":"Una colonna non esiste. Verifica lo schema di services e CONFIG.servicesTitleColumn.",
-      "42P01":"La tabella services non è disponibile. Verifica lo schema del database.",
-      "42501":"Permessi insufficienti. Verifica i privilegi SELECT e le policy RLS."
-    };
-    notify(messages[error?.code] || messages[error?.message]
-      || "Impossibile caricare i servizi. Verifica connessione, configurazione e permessi SELECT/RLS, poi riprova.","error");
-  } finally {
-    loading = false;
-    $("refresh").disabled = false;
-    $("panel").setAttribute("aria-busy","false");
+    userId = data.user.id;
+    setBusy(false);
+    activeQuery = collectQuery();
+    await fetchPage(0);
+  } catch(error) {
+    if(request !== generation) return;
+    userId = null;
+    setBusy(false);
+    message(error.message || "Impossibile verificare l’accesso.","error");
+    $("retry").hidden = false;
   }
 }
-$("filters").addEventListener("submit",event => event.preventDefault());
-$("search").addEventListener("input",() => {
-  clearTimeout(timer);
-  timer = setTimeout(render,200);
+$("addCondition").addEventListener("click",() => {
+  const row = addCondition();
+  row.querySelector("select").focus();
 });
-["period","status"].forEach(id => $(id).addEventListener("change",render));
-$("reset").addEventListener("click",() => {
-  clearTimeout(timer);
-  $("search").value = "";
-  $("period").value = "upcoming";
-  $("status").value = "all";
-  render();
-});
-$("refresh").addEventListener("click",load);
-document.addEventListener("visibilitychange",() => {
-  if (document.visibilityState === "visible" && !disposed) load();
-});
-window.addEventListener("pagehide",() => {
-  disposed = true;
-  revision++;
-  clearRecords();
-  subscription?.unsubscribe();
-  subscription = null;
-});
-window.addEventListener("pageshow",event => {
-  if (event.persisted) location.reload();
-});
-
-// API locale, utile quando il file viene aperto direttamente.
-window.PresenzaFiltroServizi = Object.freeze({
-  aggiorna:load,
-  reimposta() { $("reset").click(); },
-  impostaFiltri({ricerca="",periodo="upcoming",stato="all"} = {}) {
-    if (!ready) return false;
-    $("search").value = String(ricerca);
-    $("period").value = ["upcoming","past","all"].includes(periodo) ? periodo : "upcoming";
-    $("status").value = [...$("status").options].some(option => option.value === stato) ? stato : "all";
-    render();
-    return true;
+$("form").addEventListener("submit",async event => {
+  event.preventDefault();
+  if(busy) return;
+  try {
+    activeQuery = collectQuery();
+    await fetchPage(0);
+  } catch(error) {
+    message(error.message,"error");
   }
 });
-load();
+$("reset").addEventListener("click",async () => {
+  $("conditions").replaceChildren();
+  $("quickSearch").value = "";
+  $("quickPeriod").value = "all";
+  $("quickStatus").value = "";
+  $("sortField").value = "service_date";
+  $("sortDirection").value = "asc";
+  $("pageSize").value = "50";
+  addCondition("title");
+  // Nessuna condizione vuota nella query di ripristino.
+  activeQuery = {conditions:[],sort:"service_date",ascending:true,pageSize:50};
+  await fetchPage(0);
+});
+$("previous").addEventListener("click",() => fetchPage(page-1));
+$("next").addEventListener("click",() => fetchPage(page+1));
+$("retry").addEventListener("click",initialize);
+window.addEventListener("pagehide",() => {
+  generation++;
+  subscription?.unsubscribe();
+  clearResults();
+});
+window.addEventListener("pageshow",event => {
+  if(event.persisted) location.reload();
+});
+
+// Un campo avanzato è subito visibile; la prima query non applica filtri.
+addCondition("title");
+// initialize usa collectQuery: lascia vuota la lista per la prima lettura,
+// poi ripristina il selettore avanzato senza cambiare la query eseguita.
+$("conditions").replaceChildren();
+initialize().finally(() => {
+  if(!$("conditions").children.length) addCondition("title");
+});
 </script>
 </body>
 </html>
