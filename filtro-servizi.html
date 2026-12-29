@@ -1,31 +1,4 @@
 <!DOCTYPE html>
-<!--
-FILE: filtro-servizi.html
-
-Modulo in sola lettura con pulsante INDIETRO sempre visibile,
-anche quando viene aperto con ?embedded=1.
-
-Se incorporato in app.html, comunica al genitore la richiesta di ritorno.
-Se il genitore non gestisce il messaggio, torna a app.html.
-Se aperto autonomamente da app.html, utilizza la cronologia del browser.
-
-Per integrarlo nel genitore:
-window.addEventListener("message", event => {
-  if(event.origin !== location.origin) return;
-  const frame = document.querySelector('iframe');
-  if(!frame || event.source !== frame.contentWindow) return;
-  if(event.data?.type === "presenza:interrogazione:indietro") {
-    event.source.postMessage(
-      {type:"presenza:interrogazione:indietro:ack"},
-      location.origin
-    );
-    goBack();
-  }
-});
-
-I campi interni vengono richiesti esplicitamente.
-Verificare autorizzazioni SELECT, RLS e permessi sulle colonne.
--->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -36,19 +9,19 @@ Verificare autorizzazioni SELECT, RLS e permessi sulle colonne.
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#183a3b;--muted:#63756d;--paper:#f5f6f2;--line:#d6dfd4;--accent:#a64422;--white:#fff}
+:root{--ink:#183a3b;--muted:#63756d;--paper:#f5f6f2;--line:#d6dfd4;--accent:#a64422}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
-main{max-width:1400px;margin:auto;padding:clamp(18px,4vw,48px);animation:enter .4s both}
-h1,h2{font-family:"Manrope",sans-serif}
+main{max-width:1450px;margin:auto;padding:clamp(18px,4vw,48px)}
+h1,h2,h3{font-family:"Manrope",sans-serif}
 h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.7px;margin:12px 0;line-height:1.15}
 h2{font-size:20px;letter-spacing:-.6px;margin:0}
+h3{font-size:16px}
 .eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
 header p,.help{color:var(--muted);font-size:13px;line-height:1.8}
-header{margin-bottom:28px}
-button,input,select{font:inherit}
-button,a,input,select{min-height:44px}
+header{margin-bottom:28px;animation:enter .4s both}
+button,input,select{font:inherit;min-height:44px}
 button{cursor:pointer;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink);padding:10px 16px;font-weight:700;font-size:12px;transition:background .2s,transform .2s}
 button:hover{background:#e3e9df}
 button:active{transform:scale(.98)}
@@ -57,17 +30,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .primary{background:var(--ink);color:white;border-color:var(--ink)}
 .primary:hover{background:#315755}
 .navigation{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.back-button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:15px 23px;font-size:14px;letter-spacing:.5px;border:2px solid var(--ink);box-shadow:0 4px 0 #183a3b14}
+.back-button{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:15px 23px;font-size:14px;border:2px solid var(--ink)}
 .back-button:hover{transform:translateY(-2px)}
-.back-button span{font-size:22px;line-height:1}
 .navigation-label{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
 label{display:block;font-size:11px;font-weight:700;margin-bottom:8px}
 input,select{width:100%;padding:11px;border:1px solid #cbd5c8;border-radius:5px;background:white;color:var(--ink);font-size:13px}
-fieldset{border:0;margin:0;padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
 .quick{display:grid;gap:18px;padding:22px 0;border-block:1px solid var(--line)}
 .section-head{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin:25px 0 8px}
 .conditions{list-style:none;margin:0;padding:0}
 .condition{display:grid;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.condition>div{min-width:0}
 .condition .remove{align-self:end;color:var(--accent)}
 .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0}
 .help{margin:8px 0}
@@ -75,39 +48,86 @@ fieldset{border:0;margin:0;padding:0}
 .message[data-state="error"]{background:#fff0e9;border-color:var(--accent);color:#873919}
 .results-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 16px}
 .count{font-size:12px;color:var(--muted)}
-.table-wrap{overflow:auto;border:1px solid var(--line);background:var(--white);max-height:650px}
+.table-wrap{overflow:auto;border:1px solid var(--line);background:white;max-height:650px}
 table{border-collapse:collapse;width:100%;font-size:12px}
 caption{text-align:left;padding:15px;font-weight:700;color:var(--muted)}
 th{background:#eaf0e5;position:sticky;top:0;text-align:left;font-size:10px;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;z-index:1}
 th,td{padding:15px;border-bottom:1px solid var(--line);vertical-align:top;min-width:150px}
 td{max-width:340px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.65}
 tbody tr:hover{background:#f7f9f4}
-td.empty-value{color:#8c968b}
+.empty-value{color:#758171}
 .pagination{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;margin:18px 0}
 .pagination span{font-size:12px;color:var(--muted)}
 .empty{padding:28px 0;color:var(--muted);font-size:14px;line-height:1.7}
 footer{border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-size:11px;line-height:1.8;color:var(--muted)}
-.access{color:var(--accent);display:inline-flex;align-items:center;font-weight:700;font-size:13px}
-@media(min-width:700px){.quick{grid-template-columns:2fr 1fr 1fr}.condition{grid-template-columns:1.2fr 1fr 1.6fr auto}}
+.access{color:var(--accent);display:inline-block;font-weight:700;font-size:13px;padding:12px 0}
+details{border-block:1px solid var(--line);padding:18px 0;margin-bottom:24px;font-size:13px;line-height:1.8}
+summary{cursor:pointer;font-weight:700}
+details p{max-width:850px}
+pre{background:#e9eee5;padding:18px;overflow:auto;color:var(--ink);font-size:12px;line-height:1.7}
+code{font-family:monospace}
+form{animation:enter .5s .1s both}
+@media(min-width:700px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.sorting{grid-template-columns:2fr 1fr 1fr}.condition{grid-template-columns:1.2fr 1fr 1.6fr auto}}
+@media(min-width:1100px){.quick:not(.sorting){grid-template-columns:1.6fr 1fr 1fr 1.4fr}}
 @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<!-- Fuori dal fieldset: INDIETRO rimane utilizzabile durante il caricamento. -->
 <nav class="navigation" aria-label="Ritorno alla schermata precedente">
-<button id="backButton" class="primary back-button" type="button">
-<span aria-hidden="true">?</span> INDIETRO
-</button>
+<button id="backButton" class="primary back-button" type="button"><span aria-hidden="true">?</span> INDIETRO</button>
 <div class="navigation-label">Gestione servizi / Interrogazione</div>
 </nav>
 
 <header id="header">
 <div class="eyebrow">Presenza · Consultazione operativa</div>
 <h1>Tutti i campi. Una ricerca.</h1>
-<p>Filtra i servizi direttamente su Supabase. I risultati mostrano tutti i campi richiesti, escluso l’identificativo tecnico del servizio.</p>
+<p>Ricerca in sola lettura su tutti i 17 campi di services, identificativo compreso. Stato del record e stato del servizio sono indipendenti.</p>
 </header>
+
+<details id="installation">
+<summary>Istruzioni per sostituire il file e verificare il database</summary>
+<p><strong>File:</strong> salva questo documento completo come <strong>filtro-servizi.html</strong>, sostituendo quello precedente nella stessa cartella. Il nome del modulo rimane invariato: i collegamenti esistenti non devono cambiare. Non è necessario aggiungere nuovamente i vincoli CHECK o la chiave esterna: dai risultati che hai condiviso sono già presenti.</p>
+<p><strong>1. Nel SQL Editor di Supabase</strong>, esegui questa verifica. Il modulo usa le colonne <code>code</code> e <code>description</code> di <code>service_statuses</code>: la seconda non è stata ancora confermata dai risultati condivisi.</p>
+<pre><code>select column_name, data_type, is_nullable
+from information_schema.columns
+where table_schema = 'public'
+  and table_name = 'service_statuses'
+order by ordinal_position;
+
+select column_name, column_default, is_nullable
+from information_schema.columns
+where table_schema = 'public'
+  and table_name = 'services'
+  and column_name in ('status_record', 'status_servizio')
+order by column_name;</code></pre>
+<p><strong>2. Se description esiste</strong>, verifica le opzioni disponibili:</p>
+<pre><code>select code, description
+from public.service_statuses
+order by code;</code></pre>
+<p>Se <code>description</code> non esiste, non aggiungerla alla cieca: verifica se la descrizione è già memorizzata con un altro nome. Il modulo può usare i soli codici e segnala l'assenza dell'etichetta.</p>
+<p><strong>3. Solo se il default di status_record è assente o diverso da published</strong>, e vuoi mantenere quel valore predefinito per i nuovi servizi, esegui:</p>
+<pre><code>alter table public.services
+alter column status_record set default 'published';</code></pre>
+<p>Questo comando non modifica i servizi esistenti. Non è necessario per il funzionamento dei filtri.</p>
+<p><strong>4. Verifica dei permessi, senza modificarli:</strong></p>
+<pre><code>select
+  has_table_privilege(
+    'authenticated', 'public.services', 'SELECT'
+  ) as lettura_services,
+  has_table_privilege(
+    'authenticated', 'public.service_statuses', 'SELECT'
+  ) as lettura_stati;
+
+select tablename, policyname, roles, cmd, qual
+from pg_policies
+where schemaname = 'public'
+  and tablename in ('services', 'service_statuses')
+order by tablename, policyname;</code></pre>
+<p>Un permesso di tabella falso può coesistere con permessi su singole colonne. Le policy RLS determinano inoltre quali righe siano visibili. Non disabilitare RLS e non creare policy aperte senza verificare quali utenti devono accedere, soprattutto alle note interne. Se compare un errore, conserva il messaggio e i risultati di queste query per definire la modifica corretta.</p>
+<p><strong>Nota:</strong> la tabella ha 17 campi effettivi. Il salto nella numerazione delle posizioni non rappresenta una colonna aggiuntiva.</p>
+</details>
 
 <form id="form">
 <fieldset id="controls" disabled>
@@ -125,30 +145,30 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-si
 </select>
 </div>
 <div>
-<label for="quickStatus">Stato</label>
-<input id="quickStatus" list="statuses" placeholder="Tutti gli stati" autocomplete="off">
-<datalist id="statuses">
-<option value="planned"></option>
-<option value="ongoing"></option>
-<option value="completed"></option>
-<option value="cancelled"></option>
-<option value="programmato"></option>
-<option value="in_corso"></option>
-<option value="completato"></option>
-<option value="annullato"></option>
-</datalist>
+<label for="quickRecord">Stato del record</label>
+<select id="quickRecord">
+<option value="">Tutti i record</option>
+<option value="published">Pubblicato · published</option>
+<option value="cancelled">Annullato · cancelled</option>
+</select>
+</div>
+<div>
+<label for="quickService">Stato del servizio</label>
+<select id="quickService"><option value="">Tutti gli stati del servizio</option></select>
 </div>
 </div>
+
+<p id="statusNotice" class="help" role="status"></p>
 
 <div class="section-head">
 <h2>Filtri su tutti i campi</h2>
 <button id="addCondition" type="button">+ Aggiungi condizione</button>
 </div>
-<p class="help">Scegli campo, operatore e valore. Tutte le condizioni sono combinate con AND: devono essere soddisfatte insieme. Per un intervallo, aggiungi due condizioni sullo stesso campo.</p>
-<p class="help">Lo stato deve corrispondere al valore effettivo dell’enumerazione nel database. Gli identificativi richiedono un UUID completo. Una condizione senza valore viene ignorata.</p>
+<p class="help">Le condizioni sono combinate con AND. Per un intervallo aggiungi due condizioni sullo stesso campo. Le condizioni senza valore vengono ignorate.</p>
+<p class="help">Gli identificativi richiedono un UUID completo. Le date e gli orari di creazione e aggiornamento vengono interpretati nel fuso orario del browser. “Non compilato” indica NULL, non un testo vuoto.</p>
 <ul id="conditions" class="conditions"></ul>
 
-<div class="quick">
+<div class="quick sorting">
 <div><label for="sortField">Ordina per</label><select id="sortField"></select></div>
 <div>
 <label for="sortDirection">Direzione</label>
@@ -172,10 +192,13 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-si
 <button id="retry" type="button" hidden>Riprova accesso</button>
 
 <section id="results" aria-label="Risultati della ricerca" aria-busy="false">
-<div class="results-bar"><h2>Dati estratti da Supabase</h2><span id="count" class="count" role="status" aria-live="polite">Nessuna ricerca completata.</span></div>
+<div class="results-bar">
+<h2>Dati estratti da Supabase</h2>
+<span id="count" class="count" role="status" aria-live="polite">Nessuna ricerca completata.</span>
+</div>
 <div id="tableWrap" class="table-wrap" role="region" aria-label="Tabella servizi, scorrimento orizzontale" tabindex="0" hidden>
 <table>
-<caption>Tutti i campi del servizio · scorri orizzontalmente per visualizzarli</caption>
+<caption>Tutti i 17 campi del servizio · scorri orizzontalmente per visualizzarli</caption>
 <thead><tr id="tableHead"></tr></thead>
 <tbody id="tableBody"></tbody>
 </table>
@@ -187,22 +210,23 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-si
 <button id="next" type="button" disabled>Successiva ?</button>
 </div>
 </section>
-
 <footer>
 Modulo autonomo, in sola lettura. Non modifica servizi o disponibilità.
 Le autorizzazioni SELECT e RLS di Supabase rimangono applicate.
-I campi testuali e gli UUID vengono mostrati come registrati nel database.
+Gli stati del servizio mostrano la descrizione, quando disponibile, insieme al codice originale.
 </footer>
 <noscript>Abilita JavaScript per utilizzare il modulo.</noscript>
 </main>
 
 <script type="module">
-const CONFIG={
-  supabaseUrl:"https://eknasouqfxnjrxgukebe.supabase.co",
-  supabasePublicKey:"sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q",
-  appPath:"./app.html"
+const CONFIG = {
+  supabaseUrl: "https://eknasouqfxnjrxgukebe.supabase.co",
+  supabasePublicKey: "sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q",
+  appPath: "./app.html"
 };
-const FIELDS=[
+
+const FIELDS = [
+  {key:"id",label:"ID servizio · UUID",type:"uuid"},
   {key:"title",label:"Titolo",type:"text"},
   {key:"description",label:"Descrizione",type:"text"},
   {key:"service_date",label:"Data del servizio",type:"date"},
@@ -210,38 +234,83 @@ const FIELDS=[
   {key:"start_time",label:"Ora di inizio",type:"time"},
   {key:"end_time",label:"Ora di fine",type:"time"},
   {key:"location",label:"Luogo",type:"text"},
-  {key:"status",label:"Stato",type:"enum"},
   {key:"created_by",label:"Creato da · UUID",type:"uuid"},
   {key:"created_at",label:"Creato il",type:"datetime"},
   {key:"updated_at",label:"Aggiornato il",type:"datetime"},
   {key:"internal_note",label:"Nota interna",type:"text"},
   {key:"requester_id",label:"Richiedente · UUID",type:"uuid"},
   {key:"authorized_by",label:"Autorizzato da · UUID",type:"uuid"},
-  {key:"equipment",label:"Attrezzatura",type:"text"}
+  {key:"equipment",label:"Attrezzatura",type:"text"},
+  {key:"status_record",label:"Stato del record",type:"recordStatus"},
+  {key:"status_servizio",label:"Stato del servizio",type:"serviceStatus"}
 ];
-const FIELD_MAP=new Map(FIELDS.map(field=>[field.key,field]));
-const OP_LABELS={
+const FIELD_MAP = new Map(FIELDS.map(f => [f.key,f]));
+const RECORD_OPTIONS = [
+  {code:"published",label:"Pubblicato · published"},
+  {code:"cancelled",label:"Annullato · cancelled"}
+];
+const OP_LABELS = {
   contains:"Contiene",eq:"Uguale a",neq:"Diverso da",
   gt:"Maggiore di",gte:"Maggiore o uguale",
   lt:"Minore di",lte:"Minore o uguale",
   isnull:"Non compilato (NULL)",notnull:"Compilato (non NULL)"
 };
-const $=id=>document.getElementById(id);
-let client,subscription,userId,generation=0,conditionSequence=0;
-let activeQuery=null,page=0,total=0,busy=false,hasNext=false;
-let backPending=false,backTimer;
+const $ = id => document.getElementById(id);
+let client, subscription, userId;
+let generation=0, conditionSequence=0;
+let activeQuery=null, page=0, total=0, busy=false, hasNext=false;
+let backPending=false, backTimer;
+let serviceOptions=[], serviceOptionsLoaded=false;
+const conditionRefreshers = new Map();
 
-/* Il pulsante non effettua logout e non rimanda al menu principale. */
+function create(tag,className="",text){
+  const element=document.createElement(tag);
+  element.className=className;
+  if(text!==undefined)element.textContent=text;
+  return element;
+}
+function message(text,state="ready"){
+  $("message").textContent=text;
+  $("message").dataset.state=state;
+  $("message").hidden=!text;
+}
+function todayKey(){
+  const d=new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function updatePagination(){
+  $("previous").disabled=busy||!activeQuery||page===0;
+  $("next").disabled=busy||!hasNext;
+}
+function setBusy(value){
+  busy=value;
+  $("controls").disabled=value||!userId;
+  $("results").setAttribute("aria-busy",String(value));
+  updatePagination();
+}
+function clearResults(){
+  $("tableBody").replaceChildren();
+  $("tableWrap").hidden=true;
+  $("empty").hidden=true;
+  $("count").textContent="Nessuna ricerca completata.";
+  $("pageLabel").textContent="Pagina —";
+  activeQuery=null;hasNext=false;page=0;total=0;
+  updatePagination();
+}
+function loseSession(text){
+  generation++;userId=null;
+  clearResults();setBusy(false);
+  message(text,"error");
+  $("access").hidden=false;$("retry").hidden=false;
+}
 function fallbackBack(){
+  clearTimeout(backTimer);
   const destination=new URL(CONFIG.appPath,location.href);
   if(window.parent!==window){
     try{
-      const parentDocument=window.parent.document;
-      const parentBack=parentDocument.getElementById("backButton");
+      const parentBack=window.parent.document.getElementById("backButton");
       if(parentBack&&typeof parentBack.click==="function"){
-        parentBack.click();
-        backPending=false;
-        return;
+        parentBack.click();backPending=false;return;
       }
     }catch{}
     try{window.top.location.assign(destination.href);}
@@ -250,8 +319,7 @@ function fallbackBack(){
   }
   let referrer=null;
   try{referrer=new URL(document.referrer);}catch{}
-  if(referrer&&referrer.origin===location.origin&&
-     referrer.pathname===destination.pathname&&history.length>1){
+  if(referrer&&referrer.origin===location.origin&&history.length>1){
     history.back();
   }else{
     location.assign(destination.href);
@@ -261,14 +329,9 @@ $("backButton").addEventListener("click",()=>{
   if(backPending)return;
   backPending=true;
   if(window.parent!==window){
-    window.parent.postMessage(
-      {type:"presenza:interrogazione:indietro"},
-      location.origin
-    );
+    window.parent.postMessage({type:"presenza:interrogazione:indietro"},location.origin);
     backTimer=setTimeout(fallbackBack,350);
-  }else{
-    fallbackBack();
-  }
+  }else fallbackBack();
 });
 window.addEventListener("message",event=>{
   if(event.origin!==location.origin||event.source!==window.parent)return;
@@ -277,90 +340,127 @@ window.addEventListener("message",event=>{
   }
 });
 
-function create(tag,className="",text){
-  const element=document.createElement(tag);element.className=className;
-  if(text!==undefined)element.textContent=text;return element;
-}
-function message(text,state="ready"){
-  $("message").textContent=text;$("message").dataset.state=state;$("message").hidden=!text;
-}
-function todayKey(){
-  const date=new Date();
-  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
-}
-function updatePagination(){
-  $("previous").disabled=busy||!activeQuery||page===0;
-  $("next").disabled=busy||!hasNext;
-}
-function setBusy(value){
-  busy=value;$("controls").disabled=value||!userId;
-  $("results").setAttribute("aria-busy",String(value));updatePagination();
-}
-function clearResults(){
-  $("tableBody").replaceChildren();$("tableWrap").hidden=true;$("empty").hidden=true;
-  $("count").textContent="Nessuna ricerca completata.";$("pageLabel").textContent="Pagina —";
-  activeQuery=null;hasNext=false;page=0;total=0;updatePagination();
-}
-function loseSession(text){
-  generation++;userId=null;clearResults();setBusy(false);
-  message(text,"error");$("access").hidden=false;$("retry").hidden=false;
-}
 function fillFields(select){
-  FIELDS.forEach(field=>select.add(new Option(field.label,field.key)));
+  FIELDS.forEach(f=>select.add(new Option(f.label,f.key)));
 }
-fillFields($("sortField"));$("sortField").value="service_date";
-FIELDS.forEach(field=>{
-  const th=create("th","",field.label);th.scope="col";th.title=field.key;$("tableHead").append(th);
+function operatorsFor(field){
+  if(field.type==="text")return ["contains","eq","neq","isnull","notnull"];
+  if(["uuid","recordStatus","serviceStatus"].includes(field.type)){
+    return ["eq","neq","isnull","notnull"];
+  }
+  return ["eq","neq","gt","gte","lt","lte","isnull","notnull"];
+}
+function fillOptions(select,options,placeholder){
+  select.replaceChildren(new Option(placeholder,""));
+  options.forEach(o=>select.add(new Option(o.label,o.code)));
+}
+function refreshServiceControls(){
+  const current=$("quickService").value;
+  fillOptions($("quickService"),serviceOptions,"Tutti gli stati del servizio");
+  if(serviceOptions.some(o=>o.code===current))$("quickService").value=current;
+  $("quickService").disabled=!serviceOptionsLoaded||!serviceOptions.length;
+  conditionRefreshers.forEach(refresh=>refresh());
+}
+fillFields($("sortField"));
+$("sortField").value="service_date";
+FIELDS.forEach(f=>{
+  const th=create("th","",f.label);
+  th.scope="col";th.title=f.key;$("tableHead").append(th);
 });
-$("header").hidden=new URLSearchParams(location.search).get("embedded")==="1";
+if(new URLSearchParams(location.search).get("embedded")==="1"){
+  $("header").hidden=true;
+}
 
 function addCondition(initialField="title"){
-  const id=++conditionSequence,row=create("li","condition");
-  const fieldGroup=create("div"),fieldLabel=create("label","","Campo"),field=create("select","field");
-  field.id=`field-${id}`;fieldLabel.htmlFor=field.id;fillFields(field);
-  field.value=FIELD_MAP.has(initialField)?initialField:"title";fieldGroup.append(fieldLabel,field);
+  const id=++conditionSequence;
+  const row=create("li","condition");
+  const fieldGroup=create("div"),fieldLabel=create("label","","Campo");
+  const field=create("select","field");
+  field.id=`field-${id}`;fieldLabel.htmlFor=field.id;
+  fillFields(field);
+  field.value=FIELD_MAP.has(initialField)?initialField:"title";
+  fieldGroup.append(fieldLabel,field);
 
-  const operatorGroup=create("div"),operatorLabel=create("label","","Operatore"),operator=create("select","operator");
-  operator.id=`operator-${id}`;operatorLabel.htmlFor=operator.id;operatorGroup.append(operatorLabel,operator);
+  const operatorGroup=create("div"),operatorLabel=create("label","","Operatore");
+  const operator=create("select","operator");
+  operator.id=`operator-${id}`;operatorLabel.htmlFor=operator.id;
+  operatorGroup.append(operatorLabel,operator);
 
-  const valueGroup=create("div"),valueLabel=create("label","","Valore"),input=create("input","value");
-  input.id=`value-${id}`;valueLabel.htmlFor=input.id;valueGroup.append(valueLabel,input);
+  const valueGroup=create("div"),valueLabel=create("label","","Valore");
+  valueGroup.append(valueLabel);
+  let input;
 
-  const remove=create("button","remove","Rimuovi");remove.type="button";
-  remove.setAttribute("aria-label",`Rimuovi condizione ${id}`);
-  remove.addEventListener("click",()=>{row.remove();$("addCondition").focus();});
-  function updateValue(){
-    const type=FIELD_MAP.get(field.value).type,nullOperator=["isnull","notnull"].includes(operator.value);
-    input.hidden=nullOperator;input.disabled=nullOperator;valueLabel.hidden=nullOperator;
-    input.required=false;
-    input.type=type==="date"?"date":type==="time"?"time":type==="datetime"?"datetime-local":"text";
-    input.step=type==="time"||type==="datetime"?"1":"any";
-    input.placeholder=type==="uuid"?"UUID completo":type==="enum"?"Valore dello stato nel database":"Inserisci un valore";
-    if(type==="enum")input.setAttribute("list","statuses");
-    else input.removeAttribute("list");
+  function updateVisibility(){
+    const nullOperator=["isnull","notnull"].includes(operator.value);
+    input.hidden=nullOperator;
+    input.disabled=nullOperator;
+    valueLabel.hidden=nullOperator;
+  }
+  function buildValue(preserve=false){
+    const oldValue=preserve&&input?input.value:"";
+    const f=FIELD_MAP.get(field.value);
+    const options=f.type==="recordStatus"?RECORD_OPTIONS:serviceOptions;
+    const useSelect=f.type==="recordStatus"||
+      (f.type==="serviceStatus"&&serviceOptionsLoaded&&serviceOptions.length>0);
+    const next=create(useSelect?"select":"input","value");
+    next.id=`value-${id}`;valueLabel.htmlFor=next.id;
+    if(useSelect){
+      fillOptions(next,options,"Nessun filtro · scegli un valore");
+    }else{
+      next.type=f.type==="date"?"date":
+        f.type==="time"?"time":
+        f.type==="datetime"?"datetime-local":"text";
+      if(["time","datetime"].includes(f.type))next.step="1";
+      next.placeholder=f.type==="uuid"?"UUID completo":
+        f.type==="serviceStatus"?"Codice esatto dello stato":"Inserisci un valore";
+      next.autocomplete="off";
+    }
+    if(input)input.replaceWith(next);else valueGroup.append(next);
+    input=next;
+    if(oldValue)input.value=oldValue;
+    updateVisibility();
   }
   function updateField(){
-    const type=FIELD_MAP.get(field.value).type;
-    const operators=type==="text"?["contains","eq","neq","isnull","notnull"]:
-      ["uuid","enum"].includes(type)?["eq","neq","isnull","notnull"]:
-      ["eq","neq","gt","gte","lt","lte","isnull","notnull"];
-    operator.replaceChildren();operators.forEach(key=>operator.add(new Option(OP_LABELS[key],key)));
-    input.value="";updateValue();
+    operator.replaceChildren();
+    operatorsFor(FIELD_MAP.get(field.value)).forEach(key=>{
+      operator.add(new Option(OP_LABELS[key],key));
+    });
+    buildValue();
   }
-  field.addEventListener("change",updateField);operator.addEventListener("change",updateValue);
-  row.append(fieldGroup,operatorGroup,valueGroup,remove);$("conditions").append(row);updateField();return row;
+  const remove=create("button","remove","Rimuovi");
+  remove.type="button";
+  remove.setAttribute("aria-label",`Rimuovi condizione ${id}`);
+  remove.addEventListener("click",()=>{
+    conditionRefreshers.delete(id);row.remove();$("addCondition").focus();
+  });
+  field.addEventListener("change",updateField);
+  operator.addEventListener("change",updateVisibility);
+  conditionRefreshers.set(id,()=>{
+    if(field.value==="status_servizio")buildValue(true);
+  });
+  row.append(fieldGroup,operatorGroup,valueGroup,remove);
+  $("conditions").append(row);
+  updateField();
+  return row;
 }
+
 function collectQuery(){
   const conditions=[];
   for(const row of $("conditions").children){
-    const key=row.querySelector(".field").value,operator=row.querySelector(".operator").value;
+    const key=row.querySelector(".field").value;
+    const operator=row.querySelector(".operator").value;
     let value=row.querySelector(".value").value.trim();
     const field=FIELD_MAP.get(key);
-    if(!field)throw new Error("Campo di ricerca non valido.");
+    if(!field||!operatorsFor(field).includes(operator)){
+      throw new Error("Campo o operatore di ricerca non valido.");
+    }
     if(!["isnull","notnull"].includes(operator)){
       if(!value)continue;
       if(field.type==="uuid"&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)){
         throw new Error(`“${field.label}” richiede un UUID completo valido.`);
+      }
+      if(field.type==="recordStatus"&&!RECORD_OPTIONS.some(o=>o.code===value)){
+        throw new Error("Lo stato del record deve essere published o cancelled.");
       }
       if(field.type==="datetime"){
         const parsed=new Date(value);
@@ -370,19 +470,24 @@ function collectQuery(){
     }
     conditions.push({key,operator,value});
   }
-  const quickTitle=$("quickSearch").value.trim();
-  if(quickTitle)conditions.push({key:"title",operator:"contains",value:quickTitle});
+  const title=$("quickSearch").value.trim();
+  if(title)conditions.push({key:"title",operator:"contains",value:title});
   const period=$("quickPeriod").value;
-  if(period!=="all")conditions.push({key:"service_date",operator:period==="upcoming"?"gte":"lt",value:todayKey()});
-  const status=$("quickStatus").value.trim();
-  if(status)conditions.push({key:"status",operator:"eq",value:status});
-  return{
-    conditions,sort:$("sortField").value,
-    ascending:$("sortDirection").value==="asc",pageSize:Number($("pageSize").value)
-  };
+  if(period!=="all"){
+    conditions.push({key:"service_date",operator:period==="upcoming"?"gte":"lt",value:todayKey()});
+  }
+  const record=$("quickRecord").value;
+  if(record)conditions.push({key:"status_record",operator:"eq",value:record});
+  const service=$("quickService").value;
+  if(service)conditions.push({key:"status_servizio",operator:"eq",value:service});
+  const sort=$("sortField").value;
+  const pageSize=Number($("pageSize").value);
+  if(!FIELD_MAP.has(sort)||![25,50,100].includes(pageSize)){
+    throw new Error("Ordinamento o dimensione pagina non validi.");
+  }
+  return {conditions,sort,ascending:$("sortDirection").value==="asc",pageSize};
 }
-function applyCondition(query,condition){
-  const {key,operator,value}=condition;
+function applyCondition(query,{key,operator,value}){
   if(operator==="isnull")return query.is(key,null);
   if(operator==="notnull")return query.not(key,"is",null);
   if(operator==="contains"){
@@ -392,44 +497,94 @@ function applyCondition(query,condition){
   return query[operator](key,value);
 }
 function formatValue(value,field){
-  if(value===null||value===undefined)return "—";
+  if(value==null)return "—";
+  if(field.type==="recordStatus"){
+    return RECORD_OPTIONS.find(o=>o.code===value)?.label||String(value);
+  }
+  if(field.type==="serviceStatus"){
+    return serviceOptions.find(o=>o.code===value)?.label||String(value);
+  }
   if(field.type==="datetime"){
-    const date=new Date(value);
-    if(!Number.isNaN(date.getTime()))return new Intl.DateTimeFormat("it-IT",{dateStyle:"short",timeStyle:"medium"}).format(date);
+    const d=new Date(value);
+    if(!Number.isNaN(d.getTime())){
+      return new Intl.DateTimeFormat("it-IT",{dateStyle:"short",timeStyle:"medium"}).format(d);
+    }
   }
   if(field.type==="date"){
-    const date=new Date(`${value}T00:00:00`);
-    if(!Number.isNaN(date.getTime()))return new Intl.DateTimeFormat("it-IT",{dateStyle:"short"}).format(date);
+    const d=new Date(`${value}T00:00:00`);
+    if(!Number.isNaN(d.getTime())){
+      return new Intl.DateTimeFormat("it-IT",{dateStyle:"short"}).format(d);
+    }
   }
-  if(typeof value==="object")return JSON.stringify(value,null,2);
-  return String(value);
+  return typeof value==="object"?JSON.stringify(value):String(value);
 }
 function displayRows(rows){
   const fragment=document.createDocumentFragment();
   rows.forEach(record=>{
     const tr=create("tr");
     FIELDS.forEach(field=>{
-      const value=record[field.key],td=create("td",value==null?"empty-value":"",formatValue(value,field));
-      if(field.type==="datetime"&&value)td.title=String(value);tr.append(td);
+      const value=record[field.key];
+      const td=create("td",value==null?"empty-value":"",formatValue(value,field));
+      if(value!=null)td.title=String(value);
+      tr.append(td);
     });
     fragment.append(tr);
   });
-  $("tableBody").replaceChildren(fragment);$("tableWrap").hidden=rows.length===0;$("empty").hidden=rows.length>0;
+  $("tableBody").replaceChildren(fragment);
+  $("tableWrap").hidden=rows.length===0;
+  $("empty").hidden=rows.length>0;
   $("empty").textContent="Nessun servizio corrisponde alla ricerca tra le righe autorizzate per il tuo account. Non vengono mostrati dati dimostrativi.";
-  const first=rows.length?page*activeQuery.pageSize+1:0,last=rows.length?page*activeQuery.pageSize+rows.length:0;
+  const first=rows.length?page*activeQuery.pageSize+1:0;
+  const last=rows.length?page*activeQuery.pageSize+rows.length:0;
   $("count").textContent=`${total} risultati · visualizzati ${first}–${last}`;
   $("pageLabel").textContent=`Pagina ${page+1} di ${Math.max(1,Math.ceil(total/activeQuery.pageSize))}`;
 }
 function databaseMessage(error){
   const known={
-    "42501":"Permessi insufficienti. Verifica SELECT, RLS e i permessi sulle funzioni utilizzate dalle policy.",
-    "42703":"Una colonna richiesta non esiste nella tabella services.",
-    "42P01":"La tabella services non è disponibile.",
-    "22P02":"Valore non valido: controlla lo stato del servizio e gli UUID.",
+    "42501":"Permessi insufficienti: verifica SELECT e policy RLS.",
+    "42703":"Una colonna richiesta non esiste.",
+    "PGRST204":"Una colonna richiesta non è disponibile nello schema API.",
+    "42P01":"Una tabella richiesta non è disponibile.",
+    "22P02":"Valore non valido: controlla gli UUID e gli stati.",
     "22007":"Formato di data o ora non valido."
   };
-  return `${known[error?.code]||"Lettura Supabase non riuscita. Verifica rete e autorizzazioni."}${error?.code?` Codice: ${error.code}.`:""}`;
+  const heading=known[error?.code]||"Lettura Supabase non riuscita.";
+  return `${heading}${error?.code?` Codice: ${error.code}.`:""}${error?.message?` Dettaglio: ${error.message}`:" Verifica rete e autorizzazioni."}`;
 }
+
+async function loadServiceOptions(request){
+  serviceOptions=[];serviceOptionsLoaded=false;
+  $("statusNotice").textContent="Caricamento degli stati del servizio…";
+  let result=await client.from("service_statuses").select("code,description").order("code");
+  if(request!==generation)return;
+  let codesOnly=false;
+  if(result.error&&["42703","PGRST204"].includes(result.error.code)){
+    result=await client.from("service_statuses").select("code").order("code");
+    if(request!==generation)return;
+    codesOnly=true;
+  }
+  if(result.error){
+    $("statusNotice").textContent=
+      "Impossibile caricare l’elenco degli stati. Puoi comunque filtrare status_servizio inserendo il codice esatto nelle condizioni avanzate. "+databaseMessage(result.error);
+  }else{
+    const unique=new Map();
+    (result.data||[]).forEach(row=>{
+      if(row.code==null)return;
+      const code=String(row.code);
+      const description=String(row.description??"").trim();
+      unique.set(code,{code,label:description?`${description} · ${code}`:code});
+    });
+    serviceOptions=[...unique.values()];
+    serviceOptionsLoaded=true;
+    $("statusNotice").textContent=!serviceOptions.length
+      ?"Nessuno stato leggibile in service_statuses: la tabella può essere vuota o le righe possono essere nascoste dalle policy RLS. Nelle condizioni avanzate puoi inserire il codice esatto."
+      :codesOnly
+        ?"Stati caricati per codice. La colonna description non è disponibile: verifica le istruzioni database."
+        :`${serviceOptions.length} stati del servizio disponibili. I filtri utilizzano il codice, non la descrizione.`;
+  }
+  refreshServiceControls();
+}
+
 async function fetchPage(targetPage){
   if(busy||!userId||!activeQuery||targetPage<0)return;
   const request=++generation,expectedUser=userId,snapshot=activeQuery;
@@ -437,42 +592,53 @@ async function fetchPage(targetPage){
   $("tableBody").replaceChildren();$("tableWrap").hidden=true;$("empty").hidden=true;
   $("count").textContent="Caricamento…";$("pageLabel").textContent="Pagina —";
   try{
-    const{data:auth,error:authError}=await client.auth.getUser();
+    const {data:auth,error:authError}=await client.auth.getUser();
     if(request!==generation)return;
     if(authError||auth.user?.id!==expectedUser){
-      loseSession("La sessione non è più valida oppure l’account è cambiato. Accedi nuovamente.");return;
+      loseSession("La sessione non è più valida oppure l’account è cambiato. Accedi nuovamente.");
+      return;
     }
-    let query=client.from("services").select(["id",...FIELDS.map(field=>field.key)].join(","),{count:"exact"});
+    let query=client.from("services").select(FIELDS.map(f=>f.key).join(","),{count:"exact"});
     snapshot.conditions.forEach(condition=>{query=applyCondition(query,condition);});
-    query=query.order(snapshot.sort,{ascending:snapshot.ascending,nullsFirst:false})
-      .order("id",{ascending:true})
-      .range(targetPage*snapshot.pageSize,(targetPage+1)*snapshot.pageSize-1);
-    const{data,error,count}=await query;
-    if(request!==generation)return;if(error)throw error;
-    const{data:verified,error:verifyError}=await client.auth.getUser();
+    query=query.order(snapshot.sort,{ascending:snapshot.ascending,nullsFirst:false});
+    if(snapshot.sort!=="id")query=query.order("id",{ascending:true});
+    query=query.range(targetPage*snapshot.pageSize,(targetPage+1)*snapshot.pageSize-1);
+    const {data,error,count}=await query;
+    if(request!==generation)return;
+    if(error)throw error;
+    const {data:verified,error:verifyError}=await client.auth.getUser();
     if(request!==generation)return;
     if(verifyError||verified.user?.id!==expectedUser){
-      loseSession("La sessione è cambiata durante la ricerca. Accedi nuovamente.");return;
+      loseSession("La sessione è cambiata durante la ricerca. Accedi nuovamente.");
+      return;
     }
-    page=targetPage;total=count??0;hasNext=(page+1)*snapshot.pageSize<total;
+    page=targetPage;total=count??0;
+    hasNext=(page+1)*snapshot.pageSize<total;
     displayRows(data||[]);
     message(`Dati estratti da Supabase alle ${new Intl.DateTimeFormat("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date())}. ${snapshot.conditions.length} condizioni applicate.`);
   }catch(error){
     if(request!==generation)return;
-    hasNext=false;$("count").textContent="Ricerca non completata.";$("pageLabel").textContent="Pagina —";
+    hasNext=false;
+    $("count").textContent="Ricerca non completata.";
+    $("pageLabel").textContent="Pagina —";
     message(databaseMessage(error),"error");
-  }finally{if(request===generation)setBusy(false);}
+  }finally{
+    if(request===generation)setBusy(false);
+  }
 }
+
 function subscribeAuth(){
   if(subscription)return;
-  const{data}=client.auth.onAuthStateChange((event,session)=>{
-    if(event==="SIGNED_OUT")loseSession("Sessione terminata. Torna al menu principale per accedere.");
-    if(event==="SIGNED_IN"&&userId&&session?.user?.id!==userId){
+  const {data}=client.auth.onAuthStateChange((event,session)=>{
+    if(event==="SIGNED_OUT"){
+      loseSession("Sessione terminata. Torna al menu principale per accedere.");
+    }else if(userId&&session?.user?.id&&session.user.id!==userId){
       loseSession("L’account è cambiato. Verifica nuovamente l’accesso.");
     }
   });
   subscription=data.subscription;
 }
+
 async function initialize(){
   if(busy)return;
   const request=++generation;
@@ -483,20 +649,31 @@ async function initialize(){
       throw new Error("Apri il modulo tramite HTTP o HTTPS, non tramite file://.");
     }
     if(!client){
-      const{createClient}=await import("https://esm.sh/@supabase/supabase-js@2");
+      const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2");
       if(request!==generation)return;
       client=createClient(CONFIG.supabaseUrl,CONFIG.supabasePublicKey,{
         auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}
       });
     }
     subscribeAuth();
-    const{data,error}=await client.auth.getUser();
+    const {data,error}=await client.auth.getUser();
     if(request!==generation)return;
     if(error||!data.user){
-      loseSession("Nessuna sessione verificata. Accedi sullo stesso sito usato da app.html e riapri il modulo.");return;
+      loseSession("Nessuna sessione verificata. Accedi sullo stesso sito usato da app.html e riapri il modulo.");
+      return;
     }
-    userId=data.user.id;setBusy(false);
-    activeQuery=collectQuery();await fetchPage(0);
+    userId=data.user.id;
+    await loadServiceOptions(request);
+    if(request!==generation)return;
+    const {data:verified,error:verifyError}=await client.auth.getUser();
+    if(request!==generation)return;
+    if(verifyError||verified.user?.id!==userId){
+      loseSession("La sessione è cambiata durante l’inizializzazione. Accedi nuovamente.");
+      return;
+    }
+    activeQuery=collectQuery();
+    setBusy(false);
+    await fetchPage(0);
   }catch(error){
     if(request!==generation)return;
     userId=null;clearResults();setBusy(false);
@@ -504,19 +681,26 @@ async function initialize(){
     $("retry").hidden=false;$("access").hidden=false;
   }
 }
+
 $("addCondition").addEventListener("click",()=>{
-  const row=addCondition();row.querySelector("select").focus();
+  addCondition().querySelector(".field").focus();
 });
 $("form").addEventListener("submit",async event=>{
-  event.preventDefault();if(busy||!userId)return;
-  try{activeQuery=collectQuery();await fetchPage(0);}
-  catch(error){message(error.message,"error");}
+  event.preventDefault();
+  if(busy||!userId)return;
+  try{
+    const snapshot=collectQuery();
+    activeQuery=snapshot;
+    await fetchPage(0);
+  }catch(error){message(error.message,"error");}
 });
 $("reset").addEventListener("click",async()=>{
   if(busy||!userId)return;
-  $("conditions").replaceChildren();$("quickSearch").value="";
-  $("quickPeriod").value="all";$("quickStatus").value="";
-  $("sortField").value="service_date";$("sortDirection").value="asc";$("pageSize").value="50";
+  conditionRefreshers.clear();$("conditions").replaceChildren();
+  $("quickSearch").value="";$("quickPeriod").value="all";
+  $("quickRecord").value="";$("quickService").value="";
+  $("sortField").value="service_date";$("sortDirection").value="asc";
+  $("pageSize").value="50";
   addCondition("title");
   activeQuery={conditions:[],sort:"service_date",ascending:true,pageSize:50};
   await fetchPage(0);
@@ -525,13 +709,15 @@ $("previous").addEventListener("click",()=>fetchPage(page-1));
 $("next").addEventListener("click",()=>fetchPage(page+1));
 $("retry").addEventListener("click",initialize);
 window.addEventListener("pagehide",()=>{
-  generation++;clearTimeout(backTimer);subscription?.unsubscribe();subscription=null;
+  generation++;clearTimeout(backTimer);
+  subscription?.unsubscribe();subscription=null;
   userId=null;clearResults();setBusy(false);
 });
 window.addEventListener("pageshow",event=>{
   backPending=false;
   if(event.persisted)initialize();
 });
+refreshServiceControls();
 addCondition("title");
 initialize();
 </script>
