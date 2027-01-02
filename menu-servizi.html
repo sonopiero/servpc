@@ -9,131 +9,118 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg:#f4f5ef; --ink:#173a3c; --muted:#647775;
-      --line:#d5ded6; --green:#205c4e; --yellow:#efbd56;
+    :root{--bg:#f4f5ef;--ink:#173a3c;--muted:#647775;--line:#d5ded6;--green:#205c4e;--yellow:#efbd56}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+    button,a{-webkit-tap-highlight-color:transparent}
+    button{font:inherit;cursor:pointer}
+    a{color:inherit}
+    :focus-visible{outline:3px solid var(--green);outline-offset:5px}
+    h1,h2,h3,p{margin:0}
+    h1,h2,h3{font-family:"Barlow Condensed",sans-serif}
+    header{border-bottom:1px solid var(--line)}
+    .header-inner{max-width:1250px;margin:auto;padding:23px 36px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .brand svg{width:35px;height:42px}
+    .brand strong{font-family:"Barlow Condensed",sans-serif;font-size:29px;letter-spacing:2px}
+    .brand small{display:block;font-size:9px;letter-spacing:1.8px;margin-top:2px}
+    .header-actions{display:flex;align-items:center;gap:20px}
+    .environment{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+    .environment::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted);flex-shrink:0}
+    .environment.ready::before{background:var(--green)}
+    .logout,.back{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 16px;border:1px solid var(--green);border-radius:4px;background:transparent;color:var(--green);font-size:12px;font-weight:600;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+    .logout svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .logout:hover:not(:disabled),.back:hover{background:var(--green);color:white}
+    .logout:active:not(:disabled),.back:active{transform:scale(.97)}
+    button:disabled{cursor:not-allowed}
+    .logout:disabled{opacity:.55}
+    main{max-width:1250px;margin:auto;padding:55px 36px 30px}
+    .auth-notice{margin-bottom:26px;padding:14px 18px;border-left:3px solid var(--green);background:#e7ece2;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+    .auth-notice.error{border-color:#9b4936;background:#f4e8df;color:#713c30}
+    .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:50px;align-items:center;margin-bottom:48px}
+    .eyebrow{font-size:10px;letter-spacing:2px;font-weight:700;color:var(--green);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+    .eyebrow::before{content:"";width:25px;height:2px;background:var(--green)}
+    h1{font-size:clamp(48px,6.6vw,82px);line-height:.98;font-weight:600;letter-spacing:-1px}
+    h1 span{color:var(--green)}
+    .intro{font-size:14px;color:var(--muted);line-height:1.8;max-width:470px;margin-top:23px}
+    .visual{height:245px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at center,#e3eadd,transparent 70%)}
+    .visual svg{width:100%;height:230px}
+    .visual-label{position:absolute;bottom:5px;right:15px;font-size:9px;letter-spacing:2px;color:var(--muted)}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid var(--line);padding:23px 0}
+    h2{font-size:27px;font-weight:600}
+    .section-head span{font-size:11px;color:var(--muted)}
+    .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}
+    .menu li{min-width:0}
+    .module{display:flex;flex-direction:column;width:100%;height:100%;min-height:230px;padding:25px;background:var(--ink);color:white;border:1px solid var(--ink);border-radius:5px;text-decoration:none;text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s}
+    .module:hover:not(:disabled){transform:translateY(-4px);border-color:var(--green);box-shadow:0 10px 25px #173a3c18}
+    .module:active:not(:disabled){transform:translateY(-1px)}
+    .module:focus-visible{outline-color:var(--yellow)}
+    .module-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:24px}
+    .icon{width:30px;height:30px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .status{font-size:9px;letter-spacing:.7px;padding:5px 8px;border:1px solid #ffffff30;border-radius:3px;color:var(--yellow)}
+    h3,.module-title{font-family:"Barlow Condensed",sans-serif;font-size:28px;font-weight:600}
+    .module-description{display:block;font-size:12px;line-height:1.7;color:#c4d4ce;margin-top:8px;max-width:270px}
+    .module-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:21px;font-size:11px;font-weight:600}
+    .arrow{font-size:21px;transition:transform .2s}
+    .module:hover:not(:disabled) .arrow{transform:translateX(4px)}
+    .navigation-back{margin-top:26px}
+    .guide{margin-top:30px;padding:23px;background:#e7ece2;border-left:3px solid var(--green)}
+    .guide h3{font-size:22px;margin-bottom:6px}
+    .guide p{font-size:12px;line-height:1.8;color:var(--muted)}
+    footer{display:flex;justify-content:space-between;gap:25px;padding:28px 0 5px;margin-top:30px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.7}
+    .diagnostic-choice{display:flex;align-items:center;gap:8px}
+    .diagnostic-choice input{accent-color:var(--green);width:16px;height:16px}
+    .reveal{animation:reveal .55s both}
+    .menu li:nth-child(2){animation-delay:.07s}
+    .menu li:nth-child(3){animation-delay:.14s}
+    .menu li:nth-child(4){animation-delay:.21s}
+    @keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .debug-toggle{position:fixed;bottom:16px;right:16px;z-index:90;padding:11px 16px;background:var(--ink);color:white;border:1px solid #8daaa0;border-radius:7px;font-size:12px;box-shadow:0 4px 20px #0002}
+    .debug-toggle:hover{background:var(--green)}
+    .debug-panel{position:fixed;bottom:16px;right:16px;z-index:100;width:min(650px,calc(100vw - 32px));max-height:75svh;display:flex;flex-direction:column;background:white;border:1px solid #bacac0;border-radius:10px;box-shadow:0 15px 60px #0003}
+    .debug-head{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .debug-head h2{font-size:23px}
+    .debug-tools{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap}
+    .debug-tools button,.debug-head button{padding:8px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:5px;font-size:12px;transition:background .2s,transform .2s}
+    .debug-tools button:hover,.debug-head button:hover{background:#e3ecdf}
+    .debug-tools button:active,.debug-head button:active{transform:scale(.98)}
+    .debug-help,.debug-status{padding:0 16px 12px;font-size:11px;line-height:1.6;color:var(--muted)}
+    .debug-output{margin:0;padding:14px 16px;overflow:auto;border-top:1px solid var(--line);min-height:100px;font-family:"DM Sans",sans-serif;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+    @media(max-width:850px){.menu{grid-template-columns:repeat(2,1fr)}.hero{gap:20px}.header-actions{gap:12px}}
+    @media(max-width:560px){
+      .header-inner{padding:18px 22px;flex-wrap:wrap}
+      .header-actions{width:100%;justify-content:space-between}
+      .brand strong{font-size:24px}.brand small{font-size:8px}
+      main{padding:35px 22px 20px}
+      .hero{grid-template-columns:1fr;margin-bottom:30px}.visual{display:none}
+      .intro{font-size:13px}.menu{grid-template-columns:1fr}.module{min-height:205px}
+      .section-head span{font-size:10px;text-align:right}
+      footer{flex-direction:column;gap:12px;padding-bottom:60px}
     }
-    * { box-sizing:border-box; }
-    [hidden] { display:none!important; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:"DM Sans",sans-serif; }
-    button,a { -webkit-tap-highlight-color:transparent; }
-    button { font:inherit; cursor:pointer; }
-    a { color:inherit; }
-    :focus-visible { outline:3px solid var(--green); outline-offset:5px; }
-    h1,h2,h3,p { margin:0; }
-    h1,h2,h3 { font-family:"Barlow Condensed",sans-serif; }
-    header { border-bottom:1px solid var(--line); }
-    .header-inner { max-width:1250px; margin:auto; padding:23px 36px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
-    .brand svg { width:35px; height:42px; }
-    .brand strong { font-family:"Barlow Condensed",sans-serif; font-size:29px; letter-spacing:2px; }
-    .brand small { display:block; font-size:9px; letter-spacing:1.8px; margin-top:2px; }
-    .header-actions { display:flex; align-items:center; gap:20px; }
-    .environment { display:flex; align-items:center; gap:8px; font-size:11px; color:var(--muted); }
-    .environment::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--muted); flex-shrink:0; }
-    .environment.ready::before { background:var(--green); }
-    .logout,.back { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:11px 16px; border:1px solid var(--green); border-radius:4px; background:transparent; color:var(--green); font-size:12px; font-weight:600; text-decoration:none; transition:background .2s,color .2s,transform .2s; }
-    .logout svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-    .logout:hover:not(:disabled),.back:hover { background:var(--green); color:white; }
-    .logout:active:not(:disabled),.back:active { transform:scale(.97); }
-    button:disabled { cursor:not-allowed; }
-    .logout:disabled { opacity:.55; }
-    main { max-width:1250px; margin:auto; padding:55px 36px 30px; }
-    .auth-notice { margin-bottom:26px; padding:14px 18px; border-left:3px solid var(--green); background:#e7ece2; font-size:12px; line-height:1.7; overflow-wrap:anywhere; }
-    .auth-notice.error { border-color:#9b4936; background:#f4e8df; color:#713c30; }
-    .hero { display:grid; grid-template-columns:1.35fr 1fr; gap:50px; align-items:center; margin-bottom:48px; }
-    .eyebrow { font-size:10px; letter-spacing:2px; font-weight:700; color:var(--green); display:flex; align-items:center; gap:10px; margin-bottom:18px; }
-    .eyebrow::before { content:""; width:25px; height:2px; background:var(--green); }
-    h1 { font-size:clamp(48px,6.6vw,82px); line-height:.98; font-weight:600; letter-spacing:-1px; }
-    h1 span { color:var(--green); }
-    .intro { font-size:14px; color:var(--muted); line-height:1.8; max-width:470px; margin-top:23px; }
-    .visual { height:245px; display:grid; place-items:center; position:relative; background:radial-gradient(ellipse at center,#e3eadd,transparent 70%); }
-    .visual svg { width:100%; height:230px; }
-    .visual-label { position:absolute; bottom:5px; right:15px; font-size:9px; letter-spacing:2px; color:var(--muted); }
-    .section-head { display:flex; justify-content:space-between; align-items:center; gap:15px; border-top:1px solid var(--line); padding:23px 0; }
-    h2 { font-size:27px; font-weight:600; }
-    .section-head span { font-size:11px; color:var(--muted); }
-    .menu { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; list-style:none; padding:0; margin:0; }
-    .menu li { min-width:0; }
-    .module { display:flex; flex-direction:column; width:100%; height:100%; min-height:230px; padding:25px; background:var(--ink); color:white; border:1px solid var(--ink); border-radius:5px; text-decoration:none; text-align:left; transition:transform .2s,border-color .2s,box-shadow .2s; }
-    .module:hover:not(:disabled) { transform:translateY(-4px); border-color:var(--green); box-shadow:0 10px 25px #173a3c18; }
-    .module:active:not(:disabled) { transform:translateY(-1px); }
-    .module:focus-visible { outline-color:var(--yellow); }
-    .module-top { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:24px; }
-    .icon { width:30px; height:30px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
-    .status { font-size:9px; letter-spacing:.7px; padding:5px 8px; border:1px solid #ffffff30; border-radius:3px; color:var(--yellow); }
-    h3,.module-title { font-family:"Barlow Condensed",sans-serif; font-size:28px; font-weight:600; }
-    .module-description { display:block; font-size:12px; line-height:1.7; color:#c4d4ce; margin-top:8px; max-width:270px; }
-    .module-bottom { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:21px; font-size:11px; font-weight:600; }
-    .arrow { font-size:21px; transition:transform .2s; }
-    .module:hover:not(:disabled) .arrow { transform:translateX(4px); }
-    .navigation-back { margin-top:26px; }
-    .guide { margin-top:30px; padding:23px; background:#e7ece2; border-left:3px solid var(--green); }
-    .guide h3 { font-size:22px; margin-bottom:6px; }
-    .guide p { font-size:12px; line-height:1.8; color:var(--muted); }
-    footer { display:flex; justify-content:space-between; gap:25px; padding:28px 0 5px; margin-top:30px; border-top:1px solid var(--line); font-size:10px; color:var(--muted); line-height:1.7; }
-    .diagnostic-choice { display:flex; align-items:center; gap:8px; }
-    .diagnostic-choice input { accent-color:var(--green); width:16px; height:16px; }
-    .reveal { animation:reveal .55s both; }
-    .menu li:nth-child(2) { animation-delay:.07s; }
-    .menu li:nth-child(3) { animation-delay:.14s; }
-    .menu li:nth-child(4) { animation-delay:.21s; }
-    @keyframes reveal { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
-    .debug-toggle { position:fixed; bottom:16px; right:16px; z-index:90; padding:11px 16px; background:var(--ink); color:white; border:1px solid #8daaa0; border-radius:7px; font-size:12px; box-shadow:0 4px 20px #0002; }
-    .debug-toggle:hover { background:var(--green); }
-    .debug-panel { position:fixed; bottom:16px; right:16px; z-index:100; width:min(650px,calc(100vw - 32px)); max-height:75svh; display:flex; flex-direction:column; background:white; border:1px solid #bacac0; border-radius:10px; box-shadow:0 15px 60px #0003; }
-    .debug-head { padding:16px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:10px; }
-    .debug-head h2 { font-size:23px; }
-    .debug-tools { padding:12px 16px; display:flex; gap:8px; flex-wrap:wrap; }
-    .debug-tools button,.debug-head button { padding:8px 10px; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:5px; font-size:12px; transition:background .2s,transform .2s; }
-    .debug-tools button:hover,.debug-head button:hover { background:#e3ecdf; }
-    .debug-tools button:active,.debug-head button:active { transform:scale(.98); }
-    .debug-help,.debug-status { padding:0 16px 12px; font-size:11px; line-height:1.6; color:var(--muted); }
-    .debug-output { margin:0; padding:14px 16px; overflow:auto; border-top:1px solid var(--line); min-height:100px; font-family:"DM Sans",sans-serif; font-size:12px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
-    @media(max-width:850px) {
-      .menu { grid-template-columns:repeat(2,1fr); }
-      .hero { gap:20px; }
-      .header-actions { gap:12px; }
-    }
-    @media(max-width:560px) {
-      .header-inner { padding:18px 22px; flex-wrap:wrap; }
-      .header-actions { width:100%; justify-content:space-between; }
-      .brand strong { font-size:24px; }
-      .brand small { font-size:8px; }
-      main { padding:35px 22px 20px; }
-      .hero { grid-template-columns:1fr; margin-bottom:30px; }
-      .visual { display:none; }
-      .intro { font-size:13px; }
-      .menu { grid-template-columns:1fr; }
-      .module { min-height:205px; }
-      .section-head span { font-size:10px; text-align:right; }
-      footer { flex-direction:column; gap:12px; padding-bottom:60px; }
-    }
-    @media(prefers-reduced-motion:reduce) {
-      * { animation:none!important; transition:none!important; }
-    }
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
   <!--
-    FILE: menu-servizi.html
-    Layout allineato a menu-principale.html.
-    Sessione locale e logoff ripresi dal menu principale.
-    Aggiunta verifica server dell'utente con getUser() prima di mostrare le funzioni.
+    FILE: menu-servizi.html — completo aggiornato.
 
-    La verifica dell'utente NON attribuisce autorizzazioni.
-    Ogni pagina di destinazione deve verificare l'accesso e applicare RLS.
-    Nessuna regola di ruolo viene inventata in questo file.
+    Modifiche:
+    • Disponibilità abilitata e collegata a ./gest-disponibilita.html.
+    • Destinazione aggiunta al registro diagnostico della navigazione.
+    • Ripristinate le frecce precedentemente visualizzate come "?".
+    • Calendario e Mio profilo restano disattivati.
 
-    Diagnostica: registro condiviso presenza:diagnostics:logs:v1.
-    Preferenza dedicata "servizi" in presenza:diagnostics:v1.
-    Non riutilizza la preferenza "menu" e non modifica gli altri file.
-    Attivabile dalla casella nel footer; disattivata per impostazione predefinita.
+    Gest-disponibilita.html deve trovarsi nella stessa cartella.
+    Nessuna modifica alle policy RLS, ai ruoli o alla configurazione Auth.
+    Ogni pagina di destinazione deve verificare autonomamente l'accesso.
+    Il collegamento Gestione servizi in menu-principale.html non viene
+    modificato da questo file.
 
-    Mio profilo resta disattivato: percorso non ancora confermato.
-    Calendario e Disponibilità restano da sviluppare.
-    Il collegamento Gestione servizi in menu-principale.html resta invariato:
-    attualmente apre app.html. Questo file non modifica quel collegamento.
+    Diagnostica:
+    Registro condiviso presenza:diagnostics:logs:v1.
+    Preferenza "servizi" in presenza:diagnostics:v1.
+    Disattivata per impostazione predefinita.
   -->
   <header>
     <div class="header-inner">
@@ -157,9 +144,7 @@
 
   <main>
     <div class="auth-notice" id="authNotice" role="status" aria-live="polite">Verifica dell’accesso in corso…</div>
-    <noscript>
-      <div class="auth-notice error">Abilita JavaScript per verificare l’accesso e utilizzare il menu. Tornare alla pagina di accesso non termina la sessione.</div>
-    </noscript>
+    <noscript><div class="auth-notice error">Abilita JavaScript per verificare l’accesso e utilizzare il menu. Tornare alla pagina di accesso non termina la sessione.</div></noscript>
 
     <section class="hero reveal" aria-labelledby="title">
       <div>
@@ -185,10 +170,7 @@
 
     <div id="protectedContent" hidden>
       <section id="servicesView" aria-labelledby="servicesTitle">
-        <div class="section-head">
-          <h2 id="servicesTitle">Menu servizi</h2>
-          <span>Le funzioni dell’area servizi</span>
-        </div>
+        <div class="section-head"><h2 id="servicesTitle">Menu servizi</h2><span>Le funzioni dell’area servizi</span></div>
         <nav aria-label="Menu servizi">
           <ul class="menu">
             <li class="reveal">
@@ -214,15 +196,15 @@
               </button>
             </li>
             <li class="reveal">
-              <button class="module" type="button" disabled>
-                <span class="module-top">
+              <a class="module" href="./gest-disponibilita.html">
+                <div class="module-top">
                   <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 8v8l5 3"/></svg>
-                  <span class="status">DA SVILUPPARE</span>
-                </span>
-                <span class="module-title">Disponibilità</span>
-                <span class="module-description">Organizzazione delle disponibilità per le attività di servizio.</span>
-                <span class="module-bottom">Sezione non ancora disponibile</span>
-              </button>
+                  <span class="status">COLLEGATA</span>
+                </div>
+                <h3>Disponibilità</h3>
+                <p class="module-description">Consulta le disponibilità registrate per le attività di servizio.</p>
+                <div class="module-bottom"><span>Apri la sezione</span><span class="arrow" aria-hidden="true">?</span></div>
+              </a>
             </li>
             <li class="reveal">
               <button class="module" type="button" disabled>
@@ -241,10 +223,7 @@
       </section>
 
       <section id="movementsView" aria-labelledby="movementsTitle" hidden>
-        <div class="section-head">
-          <h2 id="movementsTitle" tabindex="-1">Gestione Movimenti</h2>
-          <span>Interrogazione e manutenzione</span>
-        </div>
+        <div class="section-head"><h2 id="movementsTitle" tabindex="-1">Gestione Movimenti</h2><span>Interrogazione e manutenzione</span></div>
         <nav aria-label="Gestione Movimenti">
           <ul class="menu">
             <li class="reveal">
@@ -279,7 +258,6 @@
       <h3 id="guideTitle">Accesso e navigazione.</h3>
       <p>Indietro torna al menu precedente senza terminare la sessione. Per uscire usa il pulsante Esci in alto. Ogni sezione deve applicare le proprie autorizzazioni: un collegamento nel menu non attribuisce permessi.</p>
     </section>
-
     <footer>
       <span>PRESENZA · Strumenti per la Protezione Civile<br>Menu servizi · Accesso tramite Supabase Auth</span>
       <label class="diagnostic-choice"><input id="enableDiagnostics" type="checkbox"> Diagnostica di questo file</label>
@@ -288,10 +266,7 @@
 
   <button id="debugToggle" class="debug-toggle" type="button" aria-controls="debugPanel" aria-expanded="false" hidden>Diagnostica</button>
   <section id="debugPanel" class="debug-panel" aria-labelledby="debugTitle" hidden>
-    <div class="debug-head">
-      <h2 id="debugTitle">Diagnostica · menu-servizi.html</h2>
-      <button id="debugClose" type="button">Chiudi</button>
-    </div>
+    <div class="debug-head"><h2 id="debugTitle">Diagnostica · menu-servizi.html</h2><button id="debugClose" type="button">Chiudi</button></div>
     <div class="debug-tools">
       <button id="debugCopy" type="button">Copia log</button>
       <button id="debugClear" type="button">Svuota log</button>
@@ -306,119 +281,116 @@
   <script>
     window.PresenzaDebug = (() => {
       'use strict';
-      const FILE = 'menu-servizi.html';
-      const SETTINGS = 'presenza:diagnostics:v1';
-      const LOGS = 'presenza:diagnostics:logs:v1';
-      const $ = id => document.getElementById(id);
-      let preferences = { servizi:false, visible:true };
-      let records = [];
-      let sequence = 0;
-      let opened = false;
+      const FILE='menu-servizi.html';
+      const SETTINGS='presenza:diagnostics:v1';
+      const LOGS='presenza:diagnostics:logs:v1';
+      const $=id=>document.getElementById(id);
+      let preferences={servizi:false,visible:true};
+      let records=[],sequence=0,opened=false;
 
-      function readPreferences() {
-        try {
-          const stored = JSON.parse(localStorage.getItem(SETTINGS) || '{}');
-          if (stored && typeof stored === 'object' && !Array.isArray(stored)) {
-            preferences = { servizi:false, visible:true, ...stored };
+      function readPreferences(){
+        try{
+          const stored=JSON.parse(localStorage.getItem(SETTINGS)||'{}');
+          if(stored && typeof stored==='object' && !Array.isArray(stored)){
+            preferences={servizi:false,visible:true,...stored};
           }
-        } catch {}
+        }catch{}
       }
-      function readRecords() {
-        try {
-          const stored = JSON.parse(sessionStorage.getItem(LOGS) || '[]');
-          if (Array.isArray(stored)) {
-            records = stored.filter(r => r && typeof r.text === 'string' && typeof r.time === 'string').slice(-300);
+      function readRecords(){
+        try{
+          const stored=JSON.parse(sessionStorage.getItem(LOGS)||'[]');
+          if(Array.isArray(stored)){
+            records=stored.filter(r=>r && typeof r.text==='string' && typeof r.time==='string').slice(-300);
           }
-        } catch {}
-        sequence = records.reduce((n,r) => Math.max(n,Number(r.number)||0),0);
+        }catch{}
+        sequence=records.reduce((n,r)=>Math.max(n,Number(r.number)||0),0);
       }
-      function saveRecords() {
-        try { sessionStorage.setItem(LOGS,JSON.stringify(records)); }
-        catch { $('debugStatus').textContent = 'Memoria non disponibile: i log restano solo nella pagina corrente.'; }
+      function saveRecords(){
+        try{sessionStorage.setItem(LOGS,JSON.stringify(records));}
+        catch{$('debugStatus').textContent='Memoria non disponibile: i log restano solo nella pagina corrente.';}
       }
-      function render() {
-        $('debugOutput').textContent = records.length
-          ? records.map(r => `${r.number}. ${r.time} [${r.file}] [${r.level}] ${r.text}`).join('\n')
-          : 'Nessun messaggio. Ripeti l’operazione o ricarica la pagina.';
-        $('debugOutput').scrollTop = $('debugOutput').scrollHeight;
+      function render(){
+        $('debugOutput').textContent=records.length
+          ?records.map(r=>`${r.number}. ${r.time} [${r.file}] [${r.level}] ${r.text}`).join('\n')
+          :'Nessun messaggio. Ripeti l’operazione o ricarica la pagina.';
+        $('debugOutput').scrollTop=$('debugOutput').scrollHeight;
       }
-      function sync() {
-        const visible = preferences.servizi === true && preferences.visible === true;
-        $('enableDiagnostics').checked = preferences.servizi === true;
-        $('debugToggle').hidden = !visible;
-        $('debugPanel').hidden = !visible || !opened;
+      function sync(){
+        const visible=preferences.servizi===true && preferences.visible===true;
+        $('enableDiagnostics').checked=preferences.servizi===true;
+        $('debugToggle').hidden=!visible;
+        $('debugPanel').hidden=!visible || !opened;
         $('debugToggle').setAttribute('aria-expanded',String(visible && opened));
         render();
       }
-      function configure(patch) {
+      function configure(patch){
         readPreferences();
-        preferences = { ...preferences, ...patch };
-        try { localStorage.setItem(SETTINGS,JSON.stringify(preferences)); }
-        catch { $('debugStatus').textContent = 'Preferenze valide solo per questa pagina: memoria non disponibile.'; }
+        preferences={...preferences,...patch};
+        try{localStorage.setItem(SETTINGS,JSON.stringify(preferences));}
+        catch{$('debugStatus').textContent='Preferenze valide solo per questa pagina: memoria non disponibile.';}
         sync();
       }
-      function log(level,area,text) {
-        if (preferences.servizi !== true) return;
+      function log(level,area,text){
+        if(preferences.servizi!==true)return;
         readRecords();
-        records.push({ number:++sequence, time:new Date().toISOString(), file:FILE, level, text:`${area} — ${text}` });
-        records = records.slice(-300);
-        saveRecords();
-        render();
+        records.push({number:++sequence,time:new Date().toISOString(),file:FILE,level,text:`${area} — ${text}`});
+        records=records.slice(-300);
+        saveRecords();render();
       }
-      function start(area,text) {
-        const began = performance.now();
-        let finished = false;
+      function start(area,text){
+        const began=performance.now();
+        let finished=false;
         log('INFO',area,text);
-        return (outcome='Operazione completata',level='INFO') => {
-          if (finished) return;
-          finished = true;
+        return(outcome='Operazione completata',level='INFO')=>{
+          if(finished)return;
+          finished=true;
           log(level,area,`${outcome} · ${Math.round(performance.now()-began)} ms`);
         };
       }
-      $('enableDiagnostics').addEventListener('change',event => {
-        configure({ servizi:event.target.checked, ...(event.target.checked ? { visible:true } : {}) });
+      $('enableDiagnostics').addEventListener('change',event=>{
+        configure({servizi:event.target.checked,...(event.target.checked?{visible:true}:{})});
         log('INFO','diagnostica','Diagnostica attivata per questo file');
       });
-      $('debugToggle').addEventListener('click',() => { opened=true; sync(); $('debugClose').focus(); });
-      function closePanel() { opened=false; sync(); $('debugToggle').focus(); }
+      $('debugToggle').addEventListener('click',()=>{opened=true;sync();$('debugClose').focus();});
+      function closePanel(){opened=false;sync();$('debugToggle').focus();}
       $('debugClose').addEventListener('click',closePanel);
-      $('debugPanel').addEventListener('keydown',event => { if (event.key==='Escape') closePanel(); });
-      $('debugClear').addEventListener('click',() => {
-        records=[]; sequence=0; saveRecords(); render();
+      $('debugPanel').addEventListener('keydown',event=>{if(event.key==='Escape')closePanel();});
+      $('debugClear').addEventListener('click',()=>{
+        records=[];sequence=0;saveRecords();render();
         $('debugStatus').textContent='Registro condiviso svuotato.';
       });
-      $('debugDisable').addEventListener('click',() => {
-        opened=false; configure({ servizi:false }); $('enableDiagnostics').focus();
+      $('debugDisable').addEventListener('click',()=>{
+        opened=false;configure({servizi:false});$('enableDiagnostics').focus();
       });
-      $('debugReload').addEventListener('click',() => location.reload());
-      $('debugCopy').addEventListener('click',async () => {
-        try {
+      $('debugReload').addEventListener('click',()=>location.reload());
+      $('debugCopy').addEventListener('click',async()=>{
+        try{
           await navigator.clipboard.writeText($('debugOutput').textContent);
           $('debugStatus').textContent='Log copiati. Controllali prima di condividerli.';
-        } catch {
-          const selection=window.getSelection(), range=document.createRange();
+        }catch{
+          const selection=window.getSelection(),range=document.createRange();
           range.selectNodeContents($('debugOutput'));
-          if (selection) { selection.removeAllRanges(); selection.addRange(range); }
+          if(selection){selection.removeAllRanges();selection.addRange(range);}
           $('debugStatus').textContent='Copia automatica non disponibile. Usa Copia sul testo selezionato.';
         }
       });
-      window.addEventListener('storage',event => {
-        if (event.key===SETTINGS || event.key===null) { readPreferences(); sync(); }
+      window.addEventListener('storage',event=>{
+        if(event.key===SETTINGS || event.key===null){readPreferences();sync();}
       });
-      window.addEventListener('pageshow',event => {
-        if (event.persisted) { readPreferences(); readRecords(); sync(); log('INFO','pagina','Ripristino dalla cache del browser'); }
+      window.addEventListener('pageshow',event=>{
+        if(event.persisted){readPreferences();readRecords();sync();log('INFO','pagina','Ripristino dalla cache del browser');}
       });
-      window.addEventListener('error',event => {
-        if (event.target instanceof HTMLScriptElement) {
+      window.addEventListener('error',event=>{
+        if(event.target instanceof HTMLScriptElement){
           log('ERRORE','browser','Caricamento di uno script non riuscito');
-        } else if (event instanceof ErrorEvent) {
+        }else if(event instanceof ErrorEvent){
           log('ERRORE','browser','Errore JavaScript non gestito; controllare la console.');
         }
       },true);
-      window.addEventListener('unhandledrejection',() => log('ERRORE','browser','Operazione asincrona non gestita; controllare la console.'));
-      readPreferences(); readRecords(); sync();
+      window.addEventListener('unhandledrejection',()=>log('ERRORE','browser','Operazione asincrona non gestita; controllare la console.'));
+      readPreferences();readRecords();sync();
       log('INFO','pagina','Avvio della pagina');
-      return { log,start,configure };
+      return{log,start,configure};
     })();
   </script>
 
@@ -426,113 +398,107 @@
   <script>
     (() => {
       'use strict';
-      const SUPABASE_URL = 'https://eknasouqfxnjrxgukebe.supabase.co';
-      const SUPABASE_ANON_KEY = 'sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q';
-      const AUTH_STORAGE_KEY = '';
-      const LOGIN_PAGE = './index.html';
-      const D = window.PresenzaDebug;
-      const $ = id => document.getElementById(id);
-      let authClient = null;
-      let signingOut = false;
-      let redirecting = false;
-      let checking = false;
-      let verified = false;
-      let revision = 0;
+      const SUPABASE_URL='https://eknasouqfxnjrxgukebe.supabase.co';
+      const SUPABASE_ANON_KEY='sb_publishable_pJlsKHACiE-NscVOdu8c8Q_E8JarX4Q';
+      const AUTH_STORAGE_KEY='';
+      const LOGIN_PAGE='./index.html';
+      const D=window.PresenzaDebug;
+      const $=id=>document.getElementById(id);
+      let authClient=null,signingOut=false,redirecting=false,checking=false,verified=false,revision=0;
 
-      function showNotice(text,isError=false) {
+      function showNotice(text,isError=false){
         $('authNotice').textContent=text;
         $('authNotice').classList.toggle('error',isError);
         $('authNotice').hidden=!text;
       }
-      function setVerified(value) {
+      function setVerified(value){
         verified=value;
         $('protectedContent').hidden=!value;
         $('sessionStatus').classList.toggle('ready',value);
       }
-      function diagnosticError(error) {
-        if (error?.status===429) return 'Limite tentativi raggiunto';
-        return {
+      function diagnosticError(error){
+        if(error?.status===429)return'Limite tentativi raggiunto';
+        return{
           session_not_found:'Sessione non trovata',
           refresh_token_not_found:'Token di rinnovo non disponibile',
           refresh_token_already_used:'Token di rinnovo già utilizzato',
           user_not_found:'Utente non disponibile'
-        }[error?.code] || 'Errore del servizio o della connessione';
+        }[error?.code]||'Errore del servizio o della connessione';
       }
-      function goToLogin(reason) {
-        if (redirecting) return;
+      function goToLogin(reason){
+        if(redirecting)return;
         redirecting=true;
         revision++;
         setVerified(false);
         D.log('INFO','redirect',`${reason}; apertura di index.html`);
         location.replace(LOGIN_PAGE);
       }
-      function showMovements(open) {
-        if (!verified || signingOut || redirecting) return;
+      function showMovements(open){
+        if(!verified || signingOut || redirecting)return;
         $('servicesView').hidden=open;
         $('movementsView').hidden=!open;
         $('openMovements').setAttribute('aria-expanded',String(open));
-        document.title=open ? 'Presenza | Gestione Movimenti' : 'Presenza | Menu servizi';
-        (open ? $('movementsTitle') : $('openMovements')).focus();
-        D.log('INFO','interfaccia',open ? 'Apertura Gestione Movimenti' : 'Ritorno al menu servizi');
+        document.title=open?'Presenza | Gestione Movimenti':'Presenza | Menu servizi';
+        (open?$('movementsTitle'):$('openMovements')).focus();
+        D.log('INFO','interfaccia',open?'Apertura Gestione Movimenti':'Ritorno al menu servizi');
       }
-      $('openMovements').addEventListener('click',() => showMovements(true));
-      $('backToServices').addEventListener('click',() => showMovements(false));
+      $('openMovements').addEventListener('click',()=>showMovements(true));
+      $('backToServices').addEventListener('click',()=>showMovements(false));
 
-      const destinations = new Map([
+      const destinations=new Map([
         ['./menu-principale.html','menu-principale.html'],
         ['./filtro-servizi.html','filtro-servizi.html'],
-        ['./gest-movimenti.html','gest-movimenti.html']
+        ['./gest-movimenti.html','gest-movimenti.html'],
+        ['./gest-disponibilita.html','gest-disponibilita.html']
       ]);
-      document.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click',event => {
-          if (link.classList.contains('module') && (!verified || signingOut || redirecting)) {
+      document.querySelectorAll('a').forEach(link=>{
+        link.addEventListener('click',event=>{
+          if(link.classList.contains('module') && (!verified || signingOut || redirecting)){
             event.preventDefault();
             return;
           }
           const destination=destinations.get(link.getAttribute('href'));
-          if (destination) D.log('INFO','navigazione',`Richiesta apertura di ${destination}`);
+          if(destination)D.log('INFO','navigazione',`Richiesta apertura di ${destination}`);
         });
       });
 
-      async function verifySession() {
-        if (!authClient || signingOut || redirecting || checking) return;
+      async function verifySession(){
+        if(!authClient || signingOut || redirecting || checking)return;
         checking=true;
         const current=revision;
         const finish=D.start('sessione','Lettura sessione locale e verifica server dell’utente');
         setVerified(false);
         $('sessionStatus').textContent='Verifica sessione…';
         showNotice('Verifica dell’accesso in corso…');
-        try {
-          const { data,error }=await authClient.auth.getSession();
-          if (current!==revision || signingOut || redirecting) { finish('Verifica superata da un nuovo evento','AVVISO'); return; }
-          if (error) throw error;
-          if (!data.session) {
+        try{
+          const{data,error}=await authClient.auth.getSession();
+          if(current!==revision || signingOut || redirecting){finish('Verifica superata da un nuovo evento','AVVISO');return;}
+          if(error)throw error;
+          if(!data.session){
             finish('Nessuna sessione presente');
             goToLogin('Sessione assente');
             return;
           }
-          const { data:result,error:verificationError }=await authClient.auth.getUser();
-          if (current!==revision || signingOut || redirecting) { finish('Verifica superata da un nuovo evento','AVVISO'); return; }
-          if (verificationError || !result.user) throw verificationError || new Error();
+          const{data:result,error:verificationError}=await authClient.auth.getUser();
+          if(current!==revision || signingOut || redirecting){finish('Verifica superata da un nuovo evento','AVVISO');return;}
+          if(verificationError || !result.user)throw verificationError || new Error();
           setVerified(true);
           $('sessionStatus').textContent='Utente verificato';
           $('logoutButton').disabled=false;
           showNotice('');
           finish('Utente verificato; menu disponibile');
-        } catch(error) {
+        }catch(error){
           finish(diagnosticError(error),'ERRORE');
-          if (current!==revision || signingOut || redirecting) return;
+          if(current!==revision || signingOut || redirecting)return;
           setVerified(false);
           $('sessionStatus').textContent='Accesso da verificare';
           $('logoutButton').disabled=false;
           showNotice('Impossibile verificare l’accesso. Controlla la connessione e ricarica la pagina. Puoi usare Esci per terminare la sessione corrente.',true);
-        } finally {
-          checking=false;
-        }
+        }finally{checking=false;}
       }
 
-      $('logoutButton').addEventListener('click',async () => {
-        if (!authClient || signingOut || redirecting) return;
+      $('logoutButton').addEventListener('click',async()=>{
+        if(!authClient || signingOut || redirecting)return;
         const finish=D.start('logoff','Chiusura della sessione corrente: scope local');
         signingOut=true;
         revision++;
@@ -541,17 +507,17 @@
         $('logoutButton').setAttribute('aria-busy','true');
         $('logoutText').textContent='Uscita…';
         showNotice('Chiusura della sessione corrente in corso…');
-        try {
-          const { error }=await authClient.auth.signOut({ scope:'local' });
-          if (error) throw error;
+        try{
+          const{error}=await authClient.auth.signOut({scope:'local'});
+          if(error)throw error;
           finish('Uscita completata');
           goToLogin('Logoff completato');
-        } catch(error) {
+        }catch(error){
           finish(diagnosticError(error),'ERRORE');
           $('sessionStatus').textContent='Uscita non completata';
           showNotice('Non è stato possibile completare il logoff. Verifica la connessione e riprova. Non considerare terminata la sessione finché l’uscita non riesce.',true);
-        } finally {
-          if (!redirecting) {
+        }finally{
+          if(!redirecting){
             signingOut=false;
             $('logoutButton').disabled=false;
             $('logoutButton').removeAttribute('aria-busy');
@@ -560,45 +526,44 @@
         }
       });
 
-      async function initializeAuth() {
+      async function initializeAuth(){
         const finish=D.start('inizializzazione','Preparazione del servizio di autenticazione');
-        try {
-          if (!['http:','https:'].includes(location.protocol)) throw new Error('protocol');
-          if (!window.supabase) throw new Error('library');
-          const authOptions={ persistSession:true,autoRefreshToken:true,detectSessionInUrl:false };
-          if (AUTH_STORAGE_KEY) authOptions.storageKey=AUTH_STORAGE_KEY;
-          authClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{ auth:authOptions });
+        try{
+          if(!['http:','https:'].includes(location.protocol))throw new Error('protocol');
+          if(!window.supabase)throw new Error('library');
+          const authOptions={persistSession:true,autoRefreshToken:true,detectSessionInUrl:false};
+          if(AUTH_STORAGE_KEY)authOptions.storageKey=AUTH_STORAGE_KEY;
+          authClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:authOptions});
           D.log('INFO','supabase','Client creato');
-          authClient.auth.onAuthStateChange(event => {
-            if (['INITIAL_SESSION','SIGNED_IN','SIGNED_OUT','PASSWORD_RECOVERY','TOKEN_REFRESHED','USER_UPDATED'].includes(event)) {
+          authClient.auth.onAuthStateChange(event=>{
+            if(['INITIAL_SESSION','SIGNED_IN','SIGNED_OUT','PASSWORD_RECOVERY','TOKEN_REFRESHED','USER_UPDATED'].includes(event)){
               D.log('INFO','autenticazione',event);
             }
-            if (event==='SIGNED_OUT' && !signingOut) {
+            if(event==='SIGNED_OUT' && !signingOut){
               goToLogin('Sessione terminata');
-            } else if (event==='SIGNED_OUT') {
+            }else if(event==='SIGNED_OUT'){
               D.log('INFO','logoff','Attesa completamento signOut');
-            } else if (event==='PASSWORD_RECOVERY') {
+            }else if(event==='PASSWORD_RECOVERY'){
               goToLogin('Recupero password da completare nella pagina di accesso');
-            } else if (event==='SIGNED_IN' || event==='USER_UPDATED') {
-              // Fuori dal callback Supabase, senza chiamate auth await nel callback.
-              setTimeout(() => verifySession(),0);
+            }else if(event==='SIGNED_IN' || event==='USER_UPDATED'){
+              // Nessuna chiamata auth await all'interno del callback Supabase.
+              setTimeout(()=>verifySession(),0);
             }
           });
           await verifySession();
           finish('Inizializzazione completata');
-        } catch(error) {
+        }catch(error){
           finish('Inizializzazione non riuscita','ERRORE');
           setVerified(false);
           $('sessionStatus').textContent='Autenticazione non disponibile';
           $('logoutButton').disabled=true;
           showNotice(error.message==='protocol'
-            ? 'Apri il sito tramite un server HTTP locale o HTTPS, non con file://.'
-            : 'Impossibile caricare il servizio di autenticazione. Controlla la connessione e ricarica. Il logoff non è stato effettuato.',true);
+            ?'Apri il sito tramite un server HTTP locale o HTTPS, non con file://.'
+            :'Impossibile caricare il servizio di autenticazione. Controlla la connessione e ricarica. Il logoff non è stato effettuato.',true);
         }
       }
-
-      window.addEventListener('pageshow',event => {
-        if (!event.persisted) return;
+      window.addEventListener('pageshow',event=>{
+        if(!event.persisted)return;
         revision++;
         redirecting=false;
         signingOut=false;
